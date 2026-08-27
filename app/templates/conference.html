@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ conf.acronym }} — ConfRadar{% endblock %}
+
+{% block content %}
+<a class="breadcrumb" href="/"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All conferences</a>
+
+<div class="conf-head">
+  <div class="conf-head-main">
+    <h1>{{ conf.acronym }} <span class="fullname">— {{ conf.name }}</span></h1>
+    <div class="badges">
+      {% for t in conf.field_tags %}<span class="tag">{{ t }}</span>{% endfor %}
+      {% if core %}<span class="badge-core" title="{{ core.edition }}">CORE {{ core.value }} <span class="ed">{{ core.edition | rank_ed }}</span></span>{% endif %}
+      {% if conf.uses_arr and conf.kind == "conference" %}<span class="tag tag-accent">submits via ARR</span>{% endif %}
+      {% if conf.kind == "platform" %}<span class="tag tag-accent">review platform</span>{% endif %}
+      {% if conf.kind == "journal" %}<span class="tag tag-accent">journal</span>{% endif %}
+    </div>
+  </div>
+  <div class="conf-head-actions">
+    {% if conf.series_url %}<a class="btn btn-primary" href="{{ conf.series_url | safe_url }}" target="_blank" rel="noopener">Official site
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>{% endif %}
+    {% if cycle and cycle.cfp_url %}<a class="btn btn-secondary" href="{{ cycle.cfp_url | safe_url }}" target="_blank" rel="noopener">Call for papers</a>{% endif %}
+    {% if event and event.proceedings_url %}<a class="btn btn-secondary" href="{{ event.proceedings_url | safe_url }}" target="_blank" rel="noopener">Proceedings</a>{% endif %}
+  </div>
+</div>
+
+{% if conf.uses_arr and conf.kind == "conference" %}
+<div class="callout">
+  <span class="kicker">How submission works</span>
+  <span>{{ conf.acronym }} takes no direct submissions — submit to an <strong>ACL Rolling Review (ARR)</strong> cycle, then commit your reviewed paper to {{ conf.acronym }} by the commitment deadline. <a href="/conference/arr">ARR cycles →</a></span>
+</div>
+{% endif %}
+
+{% if conf.kind == "journal" %}
+<div class="callout">
+  <span class="kicker">Why this page looks different</span>
+  <span>{{ conf.acronym }} is a <strong>journal</strong>, not a conference: submissions are reviewed on a rolling basis, so there are no yearly editions, event dates or camera-ready deadlines — and, like most journals, it does not publish acceptance statistics, so no rate is shown anywhere on this site. The submission rhythm is in the cycles below; accepted papers can be presented at ACL-family conferences.</span>
+</div>
+{% endif %}
+
+{% if conf.kind == "platform" %}
+<div class="callout">
+  <span class="kicker">Why this page looks different</span>
+  <span>{{ conf.acronym }} is a <strong>review platform</strong>, not a publication venue: papers are submitted and reviewed here, then committed to a participating conference, which makes the accept/reject decision. That is why {{ conf.acronym }} has no editions or acceptance rate of its own — see each conference’s page for those.</span>
+</div>
+{% endif %}
+
+{% if timeline %}
+<section class="roadmap">
+  <div class="section-head">
+    <h3>{% if tl_edition %}Road to {{ tl_edition.label }}{% else %}{{ cycle.name }}{% endif %}</h3>
+    <span class="muted num">{% if tba_label %}{{ tba_label }} deadlines TBA · {% endif %}countdowns as of {{ today | d }}</span>
+  </div>
+  <div class="timeline" style="--steps: {{ timeline | length }}">
+    <div class="tl-line"></div>
+    {% for s in timeline %}
+    <div class="tl-step {% if s.past %}past{% endif %}">
+      <div class="tl-node {% if s.next %}next{% elif s.past %}done{% endif %}"></div>
+      <div class="tl-label">{{ s.label }}</div>
+      <div class="tl-date num">{{ s.sub if s.sub else (s.date | d) ~ (" · " ~ cycle.tz_label if not s.past and cycle.tz_label else "") }}</div>
+      {% if s.next %}<span class="next-chip" data-deadline="{{ s.date.isoformat() }}" data-tz="{{ cycle.tz_label }}">NEXT · IN {{ (s.date - today).days }}D</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if cycle and cycle.source_url %}<div class="tl-src muted">Cycle: {{ cycle.name }} · <a href="{{ cycle.source_url | safe_url }}" target="_blank" rel="noopener">source</a>{% if cycle.last_verified %} · verified {{ cycle.last_verified | d }}{% endif %}</div>{% endif %}
+</section>
+{% endif %}
+
+{% if conf.kind != "conference" and conf.cycles %}
+<section class="roadmap">
+  <div class="section-head"><h3>Cycles</h3></div>
+  <table class="table">
+    <thead><tr><th>Cycle</th><th>Submission</th><th>Notification</th><th>Commitment</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for c in conf.cycles %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td class="num">{{ c.submission_deadline | d }}</td>
+        <td class="num">{{ c.notification | d }}</td>
+        <td class="num">{{ c.commitment_deadline | d }}</td>
+        <td><span class="status-{{ c.status }}">{{ c.status }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if chart or editions %}
+<div class="cards-2col">
+  {% if chart %}
+  <div class="card-surface">
+    <div class="section-head">
+      <h4>Acceptance rate{% if track and track != "main" %} ({{ track }}){% endif %}</h4>
+    </div>
+    {{ chart | safe }}
+    <div class="chart-caption muted">{{ track or "main" }} track · hover points for exact values · sources per edition below</div>
+  </div>
+  {% endif %}
+  {% if editions %}
+  <div class="card-surface">
+    <div class="section-head"><h4>Editions</h4></div>
+    <table class="table">
+      <thead><tr><th>Year</th><th>Dates</th><th>Location</th><th class="num">Acc. rate</th><th>Proceedings</th></tr></thead>
+      <tbody>
+      {% for e in editions %}
+        {% set stat = (e.acceptance_stats | selectattr("track", "equalto", track) | list | first) if track else none %}
+        <tr>
+          <td class="num"><strong>{{ e.year }}</strong></td>
+          <td class="num">{{ e.start_date | drange(e.end_date) if e.start_date else "TBA" }}</td>
+          <td>{{ e.city or "—" }}</td>
+          <td class="num">{% if stat and stat.rate is not none %}<span title="{{ stat.accepted }}/{{ stat.submissions }}">{{ "%.1f" | format(stat.rate) }}%</span>{% else %}—{% endif %}</td>
+          <td>
+            {% if e.proceedings_url %}<a href="{{ e.proceedings_url | safe_url }}" target="_blank" rel="noopener">{{ e.proceedings_venue or "link" }}</a>{% elif e.proceedings_venue %}<span class="muted">{{ e.proceedings_venue }}</span>{% else %}—{% endif %}
+            {% if e.proceedings_published_on %}<span class="muted"> · {{ e.proceedings_published_on | pmonth }}</span>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if conf.notes or conf.sources %}
+<details class="notes">
+  <summary>Data notes &amp; sources</summary>
+  {% if conf.notes %}<p>{{ conf.notes }}</p>{% endif %}
+  {% if conf.sources %}<ul>{% for s in conf.sources %}<li><a href="{{ s | safe_url }}" target="_blank" rel="noopener">{{ s }}</a></li>{% endfor %}</ul>{% endif %}
+</details>
+{% endif %}
+{% endblock %}
+
+{% block stamp %}{% if verified %}Last verified {{ verified | d }}{% endif %}{% endblock %}

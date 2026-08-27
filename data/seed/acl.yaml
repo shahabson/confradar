@@ -1,0 +1,161 @@
+slug: acl
+acronym: ACL
+name: Annual Meeting of the Association for Computational Linguistics
+kind: conference
+field_tags:
+- NLP
+organizer: Association for Computational Linguistics
+series_url: https://www.aclweb.org/portal/acl
+uses_arr: true
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE (current portal, 2026); via myhuiban mirror
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/411
+editions:
+- label: ACL 2027
+  year: 2027
+  city: Kyoto
+  country: Japan
+  start_date: 2027-08-17
+  end_date: 2027-08-22
+  website_url: https://2027.aclweb.org/
+  status: announced
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/venues/acl/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Commitment (via ARR)
+    cycle_type: arr_commitment
+    abstract_deadline: null
+    submission_deadline: null
+    notification: null
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://2027.aclweb.org/
+    status: announced
+    source_url: https://2027.aclweb.org/
+    last_verified: 2026-08-22
+- label: ACL 2026
+  year: 2026
+  city: San Diego
+  country: United States
+  start_date: 2026-07-02
+  end_date: 2026-07-07
+  website_url: https://2026.aclweb.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/acl-2026/
+  proceedings_published_on: 2026-07-01
+  acceptance:
+  - track: main
+    submissions: 12145
+    accepted: 2400
+    rate: 19.8
+    source_url: https://aiweekly.co/alerts/acl-2026-accepts-2400-main-track-papers-from-12145-submissions
+    note: approximate — news aggregator citing conference materials, no official tally
+      page found
+  cycles:
+  - name: Commitment (via ARR January 2026 cycle)
+    cycle_type: arr_commitment
+    abstract_deadline: null
+    submission_deadline: 2026-01-05
+    notification: 2026-04-04
+    camera_ready: null
+    commitment_deadline: 2026-03-14
+    tz_label: AoE
+    cfp_url: https://2026.aclweb.org/
+    status: decided
+    source_url: https://2026.aclweb.org/
+    last_verified: 2026-08-22
+- label: ACL 2025
+  year: 2025
+  city: Vienna
+  country: Austria
+  start_date: 2025-07-27
+  end_date: 2025-08-01
+  website_url: https://2025.aclweb.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/acl-2025/
+  proceedings_published_on: 2025-07-01
+  acceptance:
+  - track: main
+    submissions: 8360
+    accepted: 1699
+    rate: 20.3
+    source_url: https://csconfstats.xoveexu.com/conferences/acl/
+  cycles: []
+- label: ACL 2024
+  year: 2024
+  city: Bangkok
+  country: Thailand
+  start_date: 2024-08-11
+  end_date: 2024-08-16
+  website_url: https://2024.aclweb.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/acl-2024/
+  proceedings_published_on: 2024-08-01
+  acceptance:
+  - track: main
+    submissions: 4407
+    accepted: 943
+    rate: 21.4
+    source_url: https://csconfstats.xoveexu.com/conferences/acl/2024/
+  cycles: []
+- label: ACL 2023
+  year: 2023
+  city: Toronto
+  country: Canada
+  start_date: 2023-07-09
+  end_date: 2023-07-14
+  website_url: https://2023.aclweb.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/acl-2023/
+  proceedings_published_on: 2023-07-01
+  acceptance:
+  - track: main
+    submissions: 4864
+    accepted: 1074
+    rate: 22.1
+    source_url: https://csconfstats.xoveexu.com/conferences/acl/
+  cycles: []
+- label: ACL 2022
+  year: 2022
+  city: Dublin
+  country: Ireland
+  start_date: 2022-05-22
+  end_date: 2022-05-27
+  website_url: https://2022.aclweb.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/acl-2022/
+  proceedings_published_on: 2022-05-01
+  acceptance:
+  - track: main
+    submissions: 3378
+    accepted: 701
+    rate: 20.8
+    source_url: https://aclweb.org/aclwiki/Conference_acceptance_rates
+  cycles: []
+cycles: []
+sources:
+- https://2027.aclweb.org/
+- https://2026.aclweb.org/
+- https://aclrollingreview.org/dates
+- https://csconfstats.xoveexu.com/conferences/acl/
+- https://aclweb.org/aclwiki/Conference_acceptance_rates
+- https://www.myhuiban.com/conference/411
+notes: ACL 2027 (Kyoto, Aug 17-22, 2027) confirmed on official site but all CFP/ARR/commitment
+  deadlines listed as TBA as of 2026-08-22. ACL 2026 acceptance figures (12,145 submissions,
+  ~2,400 main-track accepted) are from a news aggregator citing conference materials,
+  not an official tally page — treat as approximate; official per-track breakdown
+  not found. Past-edition cities/dates per official conference sites; acceptance counts
+  are main-conference (Findings excluded). CORE A* obtained via myhuiban mirror because
+  portal.core.edu.au blocks automated fetching (robots.txt); portal page for ACL is
+  https://portal.core.edu.au/conf-ranks/196/.

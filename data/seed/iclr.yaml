@@ -1,0 +1,160 @@
+slug: iclr
+acronym: ICLR
+name: International Conference on Learning Representations
+kind: conference
+field_tags:
+- ML
+organizer: Independent conference governed by its own board; publishes via OpenReview
+series_url: https://iclr.cc
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/?search=learning+representations&by=all&source=all
+editions:
+- label: ICLR 2027
+  year: 2027
+  city: California
+  country: USA
+  start_date: 2027-04-26
+  end_date: 2027-04-30
+  website_url: https://iclr.cc/Conferences/2027
+  status: announced
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2026-09-18
+    submission_deadline: 2026-09-25
+    notification: 2026-12-16
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://iclr.cc/Conferences/2027/Dates
+    status: announced
+    source_url: https://iclr.cc/Conferences/2027/Dates
+    last_verified: 2026-08-22
+- label: ICLR 2026
+  year: 2026
+  city: Rio de Janeiro
+  country: Brazil
+  start_date: 2026-04-23
+  end_date: 2026-04-27
+  website_url: https://iclr.cc/Conferences/2026
+  status: completed
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 13763
+    accepted: 5355
+    rate: 38.9
+    source_url: https://github.com/emeryberger/csconferences
+    note: csconferences cites the official ICLR 2026 review-process retrospective
+      (blog.iclr.cc)
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2025-09-19
+    submission_deadline: 2025-09-24
+    notification: 2026-01-25
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://iclr.cc/Conferences/2026/Dates
+    status: decided
+    source_url: https://iclr.cc/Conferences/2026/Dates
+    last_verified: 2026-08-22
+- label: ICLR 2025
+  year: 2025
+  city: Singapore
+  country: Singapore
+  start_date: 2025-04-24
+  end_date: 2025-04-28
+  website_url: https://iclr.cc/Conferences/2025
+  status: completed
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 11672
+    accepted: 3706
+    rate: 31.8
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICLR 2024
+  year: 2024
+  city: Vienna
+  country: Austria
+  start_date: 2024-05-07
+  end_date: 2024-05-11
+  website_url: https://iclr.cc/Conferences/2024
+  status: completed
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 7304
+    accepted: 2250
+    rate: 30.8
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICLR 2023
+  year: 2023
+  city: Kigali
+  country: Rwanda
+  start_date: 2023-05-01
+  end_date: 2023-05-05
+  website_url: https://iclr.cc/Conferences/2023
+  status: completed
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 4956
+    accepted: 1574
+    rate: 31.8
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICLR 2022
+  year: 2022
+  city: Online
+  country: null
+  start_date: 2022-04-25
+  end_date: 2022-04-29
+  website_url: https://iclr.cc/Conferences/2022
+  status: completed
+  proceedings_venue: OpenReview
+  proceedings_url: https://openreview.net/group?id=ICLR.cc
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 3328
+    accepted: 1095
+    rate: 32.9
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+cycles: []
+sources:
+- https://iclr.cc/Conferences/2027/Dates
+- https://iclr.cc/Conferences/2026/Dates
+- https://iclr.cc/Conferences/2026
+- https://github.com/emeryberger/csconferences
+notes: ICLR 2027 official Dates page (fetched 2026-08-22) gives main conference Apr
+  26-28 2027 + workshops Apr 29-30 2027, but the venue/city is still 'to be announced'.
+  ICLR 2027 CFP deadlines (abstract 2026-09-18, papers 2026-09-25, notification 2026-12-16,
+  AoE) come from that official page; camera-ready not yet listed. Cycle marked 'announced'
+  because the page does not state whether the OpenReview portal is open yet. ICLR
+  2026 was Rio de Janeiro (Riocentro), Apr 23-27 2026. ICLR proceedings are the OpenReview
+  conference records (no PMLR/NeurIPS-style proceedings server). 2022 edition was
+  virtual (city null); cities for 2023-2025 from general knowledge, not re-verified
+  this session.

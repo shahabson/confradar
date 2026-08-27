@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Venue map — ConfRadar{% endblock %}
+
+{% block content %}
+<div class="map-intro">
+  <h1>Venue map</h1>
+  <p>Every tracked conference that publishes its numbers — {{ plotted }} of {{ n }} — on one chart:
+     how many <strong>submissions</strong> it receives (x, log scale), how many it <strong>accepts</strong> (y),
+     its <strong>CORE rank</strong> (color) and when the <strong>next edition</strong> happens (label).
+     Bottom-right means huge and harsh; top-left small and forgiving. Click any bubble or label to open the
+     venue page; hover for exact numbers.</p>
+</div>
+
+<section class="map-section">
+  <div class="section-head">
+    <h3>Selectivity vs size</h3>
+    <span class="muted num">as of {{ today | d }}</span>
+  </div>
+  <p class="map-caption">Bubble area = submissions in the latest edition with published statistics (year in the
+     tooltip). A dashed outline (≈) means the next edition’s dates are not announced yet — the label shows the
+     venue’s customary month.</p>
+  <div class="map-scroll">{{ selectivity | safe }}</div>
+</section>
+
+<p class="map-foot">Not plotted: <a href="/conference/satml">SaTML</a> publishes accepted counts but no submission
+  numbers, so no rate exists; <a href="/conference/arr">ARR</a> is a review platform and
+  <a href="/conference/tacl">TACL</a> a rolling journal, so neither has editions or acceptance statistics.
+  Nothing here is estimated.</p>
+{% endblock %}

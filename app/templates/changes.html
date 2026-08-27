@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Changelog — ConfRadar{% endblock %}
+
+{% block content %}
+<div class="page-narrow">
+  <a class="breadcrumb" style="margin: 0 0 4px; display: inline-flex;" href="/admin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Admin</a>
+  <h1 class="page-title">Changelog</h1>
+  <p class="lede">Every change the update agent (or Ahmad) applies to the data is recorded here, with its source. Nothing is ever silently overwritten. Admin-only page.</p>
+
+  {% if entries %}
+  <table class="table">
+    <thead><tr><th>When</th><th>What</th><th>Old → new</th><th>By</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+      <tr>
+        <td class="num">{{ e.applied_at.date() | d }}</td>
+        <td>{{ e.entity_ref }} · {{ e.field }}</td>
+        <td class="num">{{ e.old_value or "∅" }} → {{ e.new_value or "∅" }}</td>
+        <td>{{ "agent" if e.applied_by == "agent" else "maintainer" }}</td>
+        <td>{% if e.source_url %}<a href="{{ e.source_url | safe_url }}" target="_blank" rel="noopener">link</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p><strong>No changes recorded yet.</strong></p>
+    <p>The database was seeded on Aug 22, 2026 from official conference pages and community datasets (per-venue sources are on each conference page). The monthly update agent that keeps this data fresh — and fills this page — arrives in Phase 3.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block stamp %}Initial seed Aug 22, 2026{% endblock %}

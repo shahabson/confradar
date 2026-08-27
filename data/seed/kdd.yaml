@@ -1,0 +1,184 @@
+slug: kdd
+acronym: KDD
+name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+kind: conference
+field_tags:
+- DM
+- AI
+organizer: ACM SIGKDD
+series_url: https://kdd.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026 (value via myhuiban mirror)
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/136
+editions:
+- label: KDD 2027
+  year: 2027
+  city: San Jose
+  country: USA
+  start_date: 2027-08-01
+  end_date: 2027-08-05
+  website_url: https://kdd2027.kdd.org/
+  status: upcoming
+  proceedings_venue: ACM Digital Library
+  proceedings_url: null
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Research track cycle 1
+    cycle_type: direct
+    abstract_deadline: 2026-07-19
+    submission_deadline: 2026-07-26
+    notification: 2026-11-14
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    status: closed
+    source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    last_verified: 2026-08-22
+  - name: Research track cycle 2
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: null
+    notification: null
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    status: announced
+    source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    last_verified: 2026-08-22
+- label: KDD 2026
+  year: 2026
+  city: Jeju
+  country: South Korea
+  start_date: 2026-08-09
+  end_date: 2026-08-13
+  website_url: https://kdd2026.kdd.org/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3770854
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 3252
+    accepted: 602
+    rate: 18.5
+    source_url: https://csconfstats.xoveexu.com/conferences/kdd/
+    note: research track, both cycles combined
+  cycles:
+  - name: Research track cycle 1
+    cycle_type: direct
+    abstract_deadline: 2025-07-24
+    submission_deadline: 2025-07-31
+    notification: 2025-11-23
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://kdd2026.kdd.org/research-track-call-for-papers/
+    status: decided
+    source_url: https://kdd2026.kdd.org/research-track-call-for-papers/
+    last_verified: 2026-08-22
+  - name: Research track cycle 2
+    cycle_type: direct
+    abstract_deadline: 2026-02-01
+    submission_deadline: 2026-02-08
+    notification: 2026-05-16
+    camera_ready: 2026-06-01
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://kdd2026.kdd.org/research-track-call-for-papers/
+    status: decided
+    source_url: https://kdd2026.kdd.org/research-track-call-for-papers/
+    last_verified: 2026-08-22
+- label: KDD 2025
+  year: 2025
+  city: Toronto
+  country: Canada
+  start_date: 2025-08-03
+  end_date: 2025-08-07
+  website_url: https://kdd2025.kdd.org/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3690624
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 2955
+    accepted: 552
+    rate: 18.7
+    source_url: https://csconfstats.xoveexu.com/conferences/kdd/
+  cycles: []
+- label: KDD 2024
+  year: 2024
+  city: Barcelona
+  country: Spain
+  start_date: 2024-08-25
+  end_date: 2024-08-29
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3637528
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 2046
+    accepted: 411
+    rate: 20.1
+    source_url: https://csconfstats.xoveexu.com/conferences/kdd/
+  cycles: []
+- label: KDD 2023
+  year: 2023
+  city: Long Beach
+  country: USA
+  start_date: 2023-08-06
+  end_date: 2023-08-10
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3580305
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 1416
+    accepted: 313
+    rate: 22.1
+    source_url: https://csconfstats.xoveexu.com/conferences/kdd/
+  cycles: []
+- label: KDD 2022
+  year: 2022
+  city: Washington DC
+  country: USA
+  start_date: 2022-08-14
+  end_date: 2022-08-18
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3534678
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 1659
+    accepted: 254
+    rate: 15.3
+    source_url: https://csconfstats.xoveexu.com/conferences/kdd/
+  cycles: []
+cycles: []
+sources:
+- https://kdd2027.kdd.org/research-track-call-for-papers/
+- https://kdd2026.kdd.org/research-track-call-for-papers/
+- https://csconfstats.xoveexu.com/conferences/kdd/
+- https://dl.acm.org/doi/proceedings/10.1145/3770854
+- https://www.myhuiban.com/conference/136
+notes: 'KDD 2027: official CFP (fetched 2026-08-22) says conference is ''August 2027
+  in San Jose, California'' — exact start/end dates not yet published. Research track
+  cycle 1 closed 2026-07-26; cycle 2 is referenced on the same page only as ''a February
+  2027 deadline'' with no exact dates published yet — cycle 2 dates left null. KDD
+  acceptance figures are research-track only, both cycles combined, from csconfstats
+  aggregator. Minor discrepancy: lixin4ever lists KDD 2022 as 254/1695 vs csconfstats
+  254/1659 — csconfstats used consistently. KDD 2022 acceptance-rate lore varies because
+  of the sampled-review process that year.'

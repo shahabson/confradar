@@ -1,0 +1,159 @@
+slug: usenix-security
+acronym: USENIX Security
+name: USENIX Security Symposium
+kind: conference
+field_tags:
+- SEC
+organizer: USENIX Association
+series_url: https://www.usenix.org/conferences/byname/108
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/1841/
+editions:
+- label: USENIX Security '27
+  year: 2027
+  city: Denver
+  country: USA
+  start_date: 2027-08-11
+  end_date: 2027-08-13
+  website_url: https://www.usenix.org/conference/usenixsecurity27
+  status: upcoming
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/publications/proceedings
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Cycle 1
+    cycle_type: direct
+    abstract_deadline: 2026-08-18
+    submission_deadline: 2026-08-25
+    notification: 2026-12-03
+    camera_ready: 2027-01-14
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.usenix.org/conference/usenixsecurity27/call-for-papers
+    status: open
+    source_url: https://www.usenix.org/conference/usenixsecurity27
+    last_verified: 2026-08-22
+  - name: Cycle 2
+    cycle_type: direct
+    abstract_deadline: 2027-01-19
+    submission_deadline: 2027-01-26
+    notification: 2027-05-06
+    camera_ready: 2027-06-03
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.usenix.org/conference/usenixsecurity27/call-for-papers
+    status: announced
+    source_url: https://www.usenix.org/conference/usenixsecurity27
+    last_verified: 2026-08-22
+- label: USENIX Security '26
+  year: 2026
+  city: Baltimore
+  country: USA
+  start_date: 2026-08-12
+  end_date: 2026-08-14
+  website_url: https://www.usenix.org/conference/usenixsecurity26
+  status: completed
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/conference/usenixsecurity26/technical-sessions
+  proceedings_published_on: 2026-08-01
+  acceptance:
+  - track: main
+    submissions: 3028
+    accepted: 362
+    rate: 12.0
+    source_url: https://www.usenix.org/conference/usenixsecurity26/transparency-report
+    note: 'chairs'' transparency report: 1,278+1,750 submitted (2,750 valid), 166+196
+      accepted; per-cycle rates 14.0%/12.5% computed on valid submissions'
+  cycles: []
+- label: USENIX Security '25
+  year: 2025
+  city: Seattle
+  country: USA
+  start_date: 2025-08-13
+  end_date: 2025-08-15
+  website_url: null
+  status: completed
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/conference/usenixsecurity25/technical-sessions
+  proceedings_published_on: 2025-08-01
+  acceptance:
+  - track: main
+    submissions: 2385
+    accepted: 407
+    rate: 17.1
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: USENIX Security '24
+  year: 2024
+  city: Philadelphia
+  country: USA
+  start_date: 2024-08-14
+  end_date: 2024-08-16
+  website_url: null
+  status: completed
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/conference/usenixsecurity24/technical-sessions
+  proceedings_published_on: 2024-08-01
+  acceptance:
+  - track: main
+    submissions: 2276
+    accepted: 417
+    rate: 18.3
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: USENIX Security '23
+  year: 2023
+  city: Anaheim
+  country: USA
+  start_date: 2023-08-09
+  end_date: 2023-08-11
+  website_url: null
+  status: completed
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/conference/usenixsecurity23/technical-sessions
+  proceedings_published_on: 2023-08-01
+  acceptance:
+  - track: main
+    submissions: 1444
+    accepted: 422
+    rate: 29.2
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+    note: includes the majority-revision model of that year
+  cycles: []
+- label: USENIX Security '22
+  year: 2022
+  city: Boston
+  country: USA
+  start_date: 2022-08-10
+  end_date: 2022-08-12
+  website_url: null
+  status: completed
+  proceedings_venue: USENIX (open access)
+  proceedings_url: https://www.usenix.org/conference/usenixsecurity22/technical-sessions
+  proceedings_published_on: 2022-08-01
+  acceptance:
+  - track: main
+    submissions: 1414
+    accepted: 256
+    rate: 18.1
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+cycles: []
+sources:
+- https://www.usenix.org/conference/usenixsecurity27
+- https://www.usenix.org/conference/usenixsecurity27/call-for-papers
+- https://sec-deadlines.github.io/
+- https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+- https://portal.core.edu.au/conf-ranks/1841/
+notes: 36th edition, Aug 11-13 2027, Denver. Both cycles from official CFP (AoE);
+  camera_ready = 'final papers due'. Official CFP lists no abstract-registration deadline,
+  while sec-deadlines.github.io mentioned abstract registration one week prior — official
+  value (none) kept. '26 (Baltimore, Aug 12-14 2026) just concluded; acceptance stats
+  not yet published by the aggregators used. Past-edition cities from well-established
+  records; exact past dates not fetched, left null.

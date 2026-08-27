@@ -1,0 +1,135 @@
+slug: uai
+acronym: UAI
+name: Conference on Uncertainty in Artificial Intelligence
+kind: conference
+field_tags:
+- ML
+organizer: Association for Uncertainty in Artificial Intelligence (AUAI); PMLR-published
+series_url: https://www.auai.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/?search=uncertainty+in+artificial&by=all&source=all
+editions:
+- label: UAI 2026
+  year: 2026
+  city: Amsterdam
+  country: Netherlands
+  start_date: 2026-08-17
+  end_date: 2026-08-21
+  website_url: https://www.auai.org/uai2026/
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v337/
+  proceedings_published_on: 2026-08-06
+  acceptance:
+  - track: main
+    submissions: 1087
+    accepted: 332
+    rate: 30.5
+    source_url: https://openaccept.org/c/ai/uai/
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-02-25
+    notification: 2026-06-01
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.auai.org/uai2026/
+    status: decided
+    source_url: https://groups.google.com/g/uai-list/c/bO2BD6LKOC4
+    last_verified: 2026-08-22
+- label: UAI 2025
+  year: 2025
+  city: Rio de Janeiro
+  country: Brazil
+  start_date: 2025-07-21
+  end_date: 2025-07-25
+  website_url: https://www.auai.org/uai2025/
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v286/
+  proceedings_published_on: 2025-07-11
+  acceptance:
+  - track: main
+    submissions: 750
+    accepted: 230
+    rate: 30.7
+    source_url: https://openaccept.org/c/ai/uai/
+  cycles: []
+- label: UAI 2024
+  year: 2024
+  city: Barcelona
+  country: Spain
+  start_date: 2024-07-15
+  end_date: 2024-07-19
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v244/
+  proceedings_published_on: 2024-09-12
+  acceptance:
+  - track: main
+    submissions: 715
+    accepted: 200
+    rate: 28.0
+    source_url: https://openaccept.org/c/ai/uai/
+  cycles: []
+- label: UAI 2023
+  year: 2023
+  city: Pittsburgh
+  country: USA
+  start_date: 2023-07-31
+  end_date: 2023-08-04
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v216/
+  proceedings_published_on: 2023-07-02
+  acceptance:
+  - track: main
+    submissions: 778
+    accepted: 243
+    rate: 31.2
+    source_url: https://github.com/tranhungnghiep/AI-Conference-Info
+  cycles: []
+- label: UAI 2022
+  year: 2022
+  city: Eindhoven
+  country: Netherlands
+  start_date: 2022-08-01
+  end_date: 2022-08-05
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v180/
+  proceedings_published_on: 2022-08-17
+  acceptance:
+  - track: main
+    submissions: 712
+    accepted: 230
+    rate: 32.3
+    source_url: https://github.com/tranhungnghiep/AI-Conference-Info
+  cycles: []
+cycles: []
+sources:
+- https://www.auai.org/uai2026/
+- https://www.auai.org/
+- https://groups.google.com/g/uai-list/c/bO2BD6LKOC4
+- https://openaccept.org/c/ai/uai/
+- https://github.com/tranhungnghiep/AI-Conference-Info
+notes: 'UAI 2026 (42nd) was Amsterdam at KIT: tutorials Aug 17, main conference Aug
+  18-20, workshops Aug 21 2026 (official site) — ended the day before this research.
+  No UAI 2027 edition, venue, or CFP found anywhere (auai.org and searches, 2026-08-22).
+  UAI 2026 cycle dates from the official CFP posted to the uai-list mailing list (submissions
+  opened 2026-01-25, deadline 2026-02-25 23:59 AoE, notification 2026-06-01); no separate
+  abstract deadline; camera-ready not stated. auai.org''s main page still showed 2026
+  location as TBA — the edition site is authoritative. UAI acceptance stats for 2024-2026
+  from OpenAccept (community aggregator); its 2022/2023 figures match tranhungnghiep''s
+  repo. UAI proceedings in PMLR since 2020 (AUAI Press 2004-2019). CORE lists it as
+  ''Conference in Uncertainty in Artificial Intelligence''.'

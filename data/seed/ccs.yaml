@@ -1,0 +1,154 @@
+slug: ccs
+acronym: ACM CCS
+name: ACM Conference on Computer and Communications Security
+kind: conference
+field_tags:
+- SEC
+organizer: ACM SIGSAC
+series_url: https://www.sigsac.org/ccs.html
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: CORE2023
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/12/
+editions:
+- label: ACM CCS 2027
+  year: 2027
+  city: Atlanta
+  country: USA
+  start_date: null
+  end_date: null
+  website_url: https://www.sigsac.org/ccs/CCS2027/
+  status: announced
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/conference/CCS
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: ACM CCS 2026
+  year: 2026
+  city: The Hague
+  country: Netherlands
+  start_date: 2026-11-15
+  end_date: 2026-11-19
+  website_url: https://www.sigsac.org/ccs/CCS2026/
+  status: upcoming
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/conference/CCS
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: First review cycle
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-01-14
+    notification: 2026-04-09
+    camera_ready: 2026-08-09
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html
+    status: decided
+    source_url: https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html
+    last_verified: 2026-08-22
+  - name: Second review cycle
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-04-29
+    notification: 2026-07-17
+    camera_ready: 2026-09-13
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html
+    status: decided
+    source_url: https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html
+    last_verified: 2026-08-22
+- label: ACM CCS 2025
+  year: 2025
+  city: Taipei
+  country: Taiwan
+  start_date: 2025-10-13
+  end_date: 2025-10-17
+  website_url: https://www.sigsac.org/ccs/CCS2025/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3719027
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 2278
+    accepted: 316
+    rate: 13.9
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: ACM CCS 2024
+  year: 2024
+  city: Salt Lake City
+  country: USA
+  start_date: 2024-10-14
+  end_date: 2024-10-18
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3658644
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1964
+    accepted: 331
+    rate: 16.9
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: ACM CCS 2023
+  year: 2023
+  city: Copenhagen
+  country: Denmark
+  start_date: 2023-11-26
+  end_date: 2023-11-30
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3576915
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1222
+    accepted: 235
+    rate: 19.2
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: ACM CCS 2022
+  year: 2022
+  city: Los Angeles
+  country: USA
+  start_date: 2022-11-07
+  end_date: 2022-11-11
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3548606
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 971
+    accepted: 218
+    rate: 22.5
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+cycles: []
+sources:
+- https://sigsac.org/ccs/CCS2026/
+- https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html
+- https://www.sigsac.org/ccs/CCS2027/
+- https://sec-deadlines.github.io/
+- https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+- https://portal.core.edu.au/conf-ranks/12/
+notes: 'Next edition is CCS 2026 (Nov 15-19, World Forum, The Hague; hosted by TU
+  Delft and University of Turku); both 2026 review cycles are already decided. CCS
+  2027 site is live: ''Coming in October 2027'', Atlanta, USA — no dates or submission
+  deadlines released yet (checked 2026-08-22). CFP states abstract registration precedes
+  each submission deadline by one week, but exact abstract dates were not quoted on
+  the page — abstract_deadline left null. CORE portal entry (conf-ranks/12) shows
+  A* with CORE2023 as the latest edition listed there. 2021 edition was virtual (nominally
+  Seoul). Past dates not fetched, left null.'

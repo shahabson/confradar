@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}ConfRadar — NLP · ML · AI · Security conference deadlines{% endblock %}
+
+{% block content %}
+<div class="filterbar" role="group" aria-label="Filters">
+  <div class="chips" id="field-chips">
+    <button class="chip active" data-field="">All</button>
+    <button class="chip" data-field="NLP">NLP</button>
+    <button class="chip" data-field="ML">ML</button>
+    <button class="chip" data-field="AI">AI</button>
+    <button class="chip" data-field="SEC">Privacy/Sec</button>
+    <button class="chip" data-field="IR">IR</button>
+    <button class="chip" data-field="DM">DM</button>
+  </div>
+  <span class="vsep"></span>
+  <button class="toggle" id="astar-toggle" aria-pressed="false"><span class="track"><span class="knob"></span></span>A* only</button>
+  <div class="selectwrap">
+    <select id="within" aria-label="Deadline window">
+      <option value="">Deadline: any</option>
+      <option value="90">within 90 days</option>
+      <option value="60">within 60 days</option>
+      <option value="30">within 30 days</option>
+    </select>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="searchwrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" type="search" placeholder="Search conferences" aria-label="Search conferences">
+  </div>
+</div>
+
+<div class="countline">
+  <span id="countline">Showing {{ rows | length }} of {{ rows | length }} venues · sorted by next deadline</span>
+  <span class="aoe-note">All deadlines are 23:59 Anywhere on Earth (AoE) unless noted</span>
+</div>
+
+{% macro sortarrow() -%}
+<span class="arr"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 20V4"/><path d="m5 11 7-7 7 7"/></svg></span>
+{%- endmacro %}
+<div class="conf-table" id="conf-table" data-total="{{ rows | length }}">
+  <div class="thead">
+    <button type="button" class="th" data-sort="name" title="Sort by conference name">Conference{{ sortarrow() }}</button>
+    <button type="button" class="th" data-sort="field" title="Sort by field">Field{{ sortarrow() }}</button>
+    <button type="button" class="th sorted" data-sort="deadline" title="Sort by next deadline">Next deadline{{ sortarrow() }}</button>
+    <button type="button" class="th" data-sort="event" title="Sort by event date">Event{{ sortarrow() }}</button>
+    <button type="button" class="th" data-sort="rank" title="Sort by CORE rank">CORE rank{{ sortarrow() }}</button>
+    <button type="button" class="th num" data-sort="rate" title="Sort by acceptance rate">Acc. rate{{ sortarrow() }}</button>
+    <button type="button" class="th num" data-sort="subs" title="Sort by submissions (latest edition with published statistics)">Subm.{{ sortarrow() }}</button>
+    <div>Links</div>
+  </div>
+
+  {% for r in rows %}
+  {% set conf = r.conf %}
+  <a class="row" href="/conference/{{ conf.slug }}"
+     data-fields="{{ conf.field_tags | join(',') }}"
+     data-rank="{{ r.core.value if r.core else '' }}"
+     data-days="{{ r.days if r.days is not none else '' }}"
+     data-name="{{ conf.acronym | lower }}"
+     data-event="{{ r.event.start_date.isoformat() if r.event and r.event.start_date else '' }}"
+     data-rate="{{ r.acc.rate if r.acc else '' }}"
+     data-subs="{{ r.acc.submissions if r.acc and r.acc.submissions else '' }}"
+     data-search="{{ r.search }}">
+    <div class="c-name">
+      <div class="acr">{{ conf.acronym }}</div>
+      <div class="full">{{ conf.name }}</div>
+    </div>
+    <div class="c-field">{% for t in conf.field_tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <div class="c-deadline">
+      {% if r.nd %}
+        <span class="chip-dl {% if r.days < 7 %}chip-red{% elif r.days < 30 %}chip-amber{% else %}chip-neutral{% endif %}"
+              data-deadline="{{ r.nd.date.isoformat() }}" data-tz="{{ r.nd.tz }}">in {{ r.days }}d</span>
+        <div class="dl-meta">
+          {% set cl = r.nd.cycle | cycle_label(r.nd.kind) %}
+          <div class="dl-label">{{ r.nd.kind }}{% if cl %} · {{ cl }}{% endif %}</div>
+          <div class="dl-date">{{ r.nd.date | d }}
+            {% if r.nd.tz == "AoE" %}<span class="aoe">AOE</span>{% elif r.nd.tz %}<span class="aoe">{{ r.nd.tz | upper }}</span>{% endif %}
+          </div>
+        </div>
+      {% elif r.state %}
+        <span class="chip-dl chip-muted">{{ r.state.text }}{% if r.state.date %} {{ r.state.date | d }}{% endif %}</span>
+      {% endif %}
+    </div>
+    <div class="c-event">
+      {% if r.event and r.event.start_date %}
+        <div class="ev-dates">{{ r.event.start_date | drange(r.event.end_date) }}</div>
+        <div class="ev-city">{{ r.event.city or '' }}</div>
+      {% elif r.event %}
+        <div class="ev-dates">{{ r.event.label }}</div>
+        <div class="ev-city">dates TBA</div>
+      {% endif %}
+    </div>
+    <div class="c-rank">
+      {% if r.core %}<span class="rank-badge {% if r.core.value == 'A*' %}rank-astar{% else %}rank-a{% endif %}"
+        title="CORE {{ r.core.value }} · {{ r.core.edition }}">{{ r.core.value }}</span>{% endif %}
+    </div>
+    <div class="c-rate num">{% if r.acc %}<span title="{{ r.acc.edition }}{% if r.acc.track != 'main' %} · {{ r.acc.track }}{% endif %}{% if r.acc.accepted and r.acc.submissions %} · {{ r.acc.accepted }}/{{ r.acc.submissions }}{% endif %}">{{ "%.1f" | format(r.acc.rate) }}%</span>{% endif %}</div>
+    <div class="c-subs num">{% if r.acc and r.acc.submissions %}<span title="{{ '{:,}'.format(r.acc.submissions) }} submissions · {{ r.acc.edition }}{% if r.acc.track != 'main' %} · {{ r.acc.track }}{% endif %}">{{ "{:,}".format(r.acc.submissions) }}<span class="yr">’{{ "%02d" | format(r.acc.year % 100) }}</span></span>{% endif %}</div>
+    <div class="c-links">
+      {% if conf.series_url %}<span class="ico" title="Official site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>{% endif %}
+      {% if r.nd and r.nd.cfp_url %}<span class="ico" title="Call for papers"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>{% endif %}
+      {% if r.event and r.event.proceedings_url %}<span class="ico" title="Proceedings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+
+  <div class="norow" id="norow" hidden>No conferences match these filters. <button class="linkbtn" id="clear-filters">Clear filters</button></div>
+</div>
+{% endblock %}

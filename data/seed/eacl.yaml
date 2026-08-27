@@ -1,0 +1,141 @@
+slug: eacl
+acronym: EACL
+name: Conference of the European Chapter of the Association for Computational Linguistics
+kind: conference
+field_tags:
+- NLP
+organizer: European Chapter of the Association for Computational Linguistics
+series_url: https://eacl.org/
+uses_arr: true
+rankings:
+- system: CORE
+  value: A
+  system_edition: ICORE (current portal, 2026); via myhuiban search listing — weaker
+    evidence, see notes
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/2400
+editions:
+- label: EACL 2027
+  year: 2027
+  city: Athens
+  country: Greece
+  start_date: 2027-03-09
+  end_date: 2027-03-14
+  website_url: https://2027.eacl.org/
+  status: announced
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/venues/eacl/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Commitment (via ARR August 2026 cycle)
+    cycle_type: arr_commitment
+    abstract_deadline: null
+    submission_deadline: 2026-08-03
+    notification: null
+    camera_ready: null
+    commitment_deadline: 2026-10-11
+    tz_label: AoE
+    cfp_url: https://2027.eacl.org/
+    status: open
+    source_url: https://aclrollingreview.org/dates
+    last_verified: 2026-08-22
+- label: EACL 2026
+  year: 2026
+  city: Rabat
+  country: Morocco
+  start_date: 2026-03-24
+  end_date: 2026-03-29
+  website_url: https://2026.eacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/eacl-2026/
+  proceedings_published_on: 2026-03-01
+  acceptance:
+  - track: main
+    submissions: 2200
+    accepted: 445
+    rate: 20.2
+    source_url: https://aclanthology.org/2026.eacl-long.0.pdf
+    note: 'program chairs'' preface: 2,200 submissions basis, 445 main (20.2%)'
+  - track: findings
+    submissions: 2200
+    accepted: 355
+    rate: 16.1
+    source_url: https://aclanthology.org/2026.eacl-long.0.pdf
+    note: 'program chairs'' preface: 355 papers (16.1%) selected for EACL Findings'
+  cycles: []
+- label: EACL 2024
+  year: 2024
+  city: St. Julian's
+  country: Malta
+  start_date: 2024-03-17
+  end_date: 2024-03-22
+  website_url: https://2024.eacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/eacl-2024/
+  proceedings_published_on: 2024-03-01
+  acceptance:
+  - track: main
+    submissions: 1114
+    accepted: 226
+    rate: 20.3
+    source_url: https://openaccept.org/c/ai/eacl/
+  cycles: []
+- label: EACL 2023
+  year: 2023
+  city: Dubrovnik
+  country: Croatia
+  start_date: 2023-05-02
+  end_date: 2023-05-06
+  website_url: https://2023.eacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/eacl-2023/
+  proceedings_published_on: 2023-05-01
+  acceptance:
+  - track: main
+    submissions: 1166
+    accepted: 281
+    rate: 24.1
+    source_url: https://openaccept.org/c/ai/eacl/
+  cycles: []
+- label: EACL 2021
+  year: 2021
+  city: Online
+  country: null
+  start_date: 2021-04-19
+  end_date: 2021-04-23
+  website_url: https://2021.eacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/eacl-2021/
+  proceedings_published_on: 2021-04-01
+  acceptance:
+  - track: main
+    submissions: 1320
+    accepted: 326
+    rate: 24.7
+    source_url: https://openaccept.org/c/ai/eacl/
+  cycles: []
+cycles: []
+sources:
+- https://2027.eacl.org/
+- https://2026.eacl.org/
+- https://aclrollingreview.org/dates
+- https://openaccept.org/c/ai/eacl/
+- https://aclweb.org/aclwiki/Conference_acceptance_rates
+notes: 'Next edition EACL 2027: Athens, Greece, March 9-14, 2027 (official site);
+  site lists ARR submission deadline Aug 3, 2026 (AoE, now passed); commitment deadline
+  2026-10-11 from official ARR dates page; notification/camera-ready not yet published.
+  EACL 2026 (Rabat, Mar 24-29, 2026) completed; no sourced acceptance stats found
+  for it (official site publishes none; aggregators lack 2026). EACL skips years irregularly
+  (no 2018-2020, 2022, 2025 editions); previous completed editions before 2026 are
+  2024, 2023, 2021, 2017 (EACL 2017: Valencia, Spain; 441 submissions/119 accepted
+  per openaccept.org and ACL wiki). Submission-count discrepancies: ACL wiki lists
+  EACL 2023 as 1,550 submissions/281 main accepted and EACL 2021 as 1,400/326 vs OpenAccept''s
+  ARR-original counts used above. series_url eacl.org (chapter site) not fetched this
+  session. CORE rank A: portal robots-blocked (portal page https://portal.core.edu.au/conf-ranks/468/);
+  value taken from myhuiban listing title ''EACL 2027 (ICORE A)'' — verify against
+  portal manually.'

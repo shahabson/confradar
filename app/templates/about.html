@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}About — ConfRadar{% endblock %}
+
+{% block content %}
+<div class="page-narrow">
+  <h1 class="page-title">About ConfRadar</h1>
+  <p class="lede">One trustworthy view of the conferences that matter to NLP, ML, AI, and privacy &amp; security researchers: CFP cycles, event dates, proceedings, CORE ranks, and acceptance-rate history.</p>
+
+  <h3>Methodology</h3>
+  <p>Every deadline in this database carries the URL it was taken from and a <em>last verified</em> date. Facts come from official conference pages first; community datasets are used to cross-check and to seed history. Unknown values are shown as unknown — never estimated. Deadlines are stored as dates with a timezone label; almost all venues use 23:59 <strong>Anywhere on Earth</strong> (AoE, UTC−12), and countdowns here are computed against that instant.</p>
+  <p>ACL-family venues (ACL, EMNLP, NAACL, EACL) don't run their own review cycles: papers are reviewed on <a href="/conference/arr">ACL Rolling Review</a>, then <em>committed</em> to a conference by its commitment deadline. Conference pages show both steps. Security venues (IEEE S&amp;P, USENIX Security, CCS, NDSS) run several submission cycles per event, and PETS publishes through quarterly PoPETs issues — each cycle is tracked separately.</p>
+  <p>Acceptance rates are reported per track (main / research / full papers) because venues count differently — Findings, short papers, and revision models make a single "acceptance rate" misleading. Hover a rate to see accepted/submitted counts; each figure links to its source on the conference page.</p>
+
+  <h3>Data sources &amp; credits</h3>
+  <p>Alongside the official conference sites and <a href="https://aclrollingreview.org/dates" target="_blank" rel="noopener">aclrollingreview.org</a>, ConfRadar gratefully builds on community-maintained datasets:
+  <a href="https://github.com/huggingface/ai-deadlines" target="_blank" rel="noopener">ai-deadlines</a>,
+  <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccf-deadlines</a>,
+  <a href="https://sec-deadlines.github.io/" target="_blank" rel="noopener">sec-deadlines</a>,
+  <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener">ICORE rankings</a>,
+  <a href="https://github.com/emeryberger/csconferences" target="_blank" rel="noopener">csconferences</a>,
+  <a href="https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate" target="_blank" rel="noopener">security acceptance rates</a>,
+  <a href="https://www.aclweb.org/aclwiki/Conference_acceptance_rates" target="_blank" rel="noopener">ACL wiki</a>,
+  <a href="https://aclanthology.org/" target="_blank" rel="noopener">ACL Anthology</a>, and others credited in each venue's data notes.</p>
+
+  <h3>Privacy</h3>
+  <p>No accounts, no cookies, no analytics, no third-party requests — fonts are self-hosted. This site stores only public facts about conferences.</p>
+
+  <h3>Disclaimer</h3>
+  <p>Deadlines change, sites get updated late, and mistakes happen. <strong>Always verify against the official call for papers before planning a submission.</strong> Found an error? Corrections are welcome — every applied change is recorded internally with its source and date.</p>
+</div>
+{% endblock %}
+{% block stamp %}Initial seed Aug 22, 2026{% endblock %}

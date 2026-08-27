@@ -1,0 +1,143 @@
+slug: neurips
+acronym: NeurIPS
+name: Conference on Neural Information Processing Systems
+kind: conference
+field_tags:
+- ML
+organizer: NeurIPS Foundation
+series_url: https://neurips.cc
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/?search=neural+information+processing&by=all&source=all
+editions:
+- label: NeurIPS 2027
+  year: 2027
+  city: null
+  country: null
+  start_date: null
+  end_date: null
+  website_url: null
+  status: announced
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://proceedings.neurips.cc/
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: NeurIPS 2026
+  year: 2026
+  city: Sydney
+  country: Australia
+  start_date: 2026-12-06
+  end_date: 2026-12-12
+  website_url: https://neurips.cc/Conferences/2026
+  status: upcoming
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://proceedings.neurips.cc/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2026-05-04
+    submission_deadline: 2026-05-06
+    notification: 2026-09-24
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://neurips.cc/Conferences/2026/Dates
+    status: closed
+    source_url: https://neurips.cc/Conferences/2026/Dates
+    last_verified: 2026-08-22
+- label: NeurIPS 2025
+  year: 2025
+  city: San Diego / Mexico City (dual-site)
+  country: USA / Mexico
+  start_date: 2025-11-30
+  end_date: 2025-12-07
+  website_url: https://neurips.cc/Conferences/2025
+  status: completed
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://papers.nips.cc/paper_files/paper/2025/vol38-main-conference
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 21575
+    accepted: 5290
+    rate: 24.5
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: NeurIPS 2024
+  year: 2024
+  city: Vancouver
+  country: Canada
+  start_date: 2024-12-10
+  end_date: 2024-12-15
+  website_url: https://neurips.cc/Conferences/2024
+  status: completed
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://papers.nips.cc/paper_files/paper/2024
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 15671
+    accepted: 4035
+    rate: 25.7
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: NeurIPS 2023
+  year: 2023
+  city: New Orleans
+  country: USA
+  start_date: 2023-12-10
+  end_date: 2023-12-16
+  website_url: https://neurips.cc/Conferences/2023
+  status: completed
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://papers.nips.cc/paper_files/paper/2023
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 12343
+    accepted: 3218
+    rate: 26.1
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: NeurIPS 2022
+  year: 2022
+  city: New Orleans
+  country: USA
+  start_date: 2022-11-28
+  end_date: 2022-12-09
+  website_url: https://neurips.cc/Conferences/2022
+  status: completed
+  proceedings_venue: proceedings.neurips.cc
+  proceedings_url: https://papers.nips.cc/paper_files/paper/2022
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 10411
+    accepted: 2671
+    rate: 25.7
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+cycles: []
+sources:
+- https://neurips.cc/Conferences/2026/Dates
+- https://neurips.cc/Conferences/FutureMeetings
+- https://neurips.cc/Conferences/2025
+- https://github.com/emeryberger/csconferences
+notes: 'NeurIPS 2026 is Sydney, Australia (official FutureMeetings page fetched 2026-08-22:
+  ''Sydney Dec 6th-12th + 2 Satellite Meetings''); the 2026 Dates page shows Sydney
+  main sessions Dec 8-10 plus satellite sites Atlanta (Dec 9-12) and Paris (Dec 9-11).
+  Camera-ready deadline not listed on the official Dates page. Notification 2026-09-24
+  is still pending, so cycle status=closed. NeurIPS 2027 announced only as ''Europe''
+  (no city/dates); 2028 announced as ''Western United States''. 2025 was dual-site
+  San Diego (Dec 2-7) + Mexico City (Nov 30-Dec 5); combined span given. Cities for
+  2021-2024 editions are well-known historical facts, not re-verified this session.
+  Acceptance stats from csconferences CSV (which cites papercopilot/lixin4ever for
+  2022-2025). CORE listing name is ''Advances in Neural Information Processing Systems
+  (was NIPS)''.'

@@ -1,0 +1,147 @@
+slug: icml
+acronym: ICML
+name: International Conference on Machine Learning
+kind: conference
+field_tags:
+- ML
+organizer: International Machine Learning Society (IMLS); proceedings published via
+  PMLR
+series_url: https://icml.cc
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/?search=international+conference+on+machine+learning&by=all&source=all
+editions:
+- label: ICML 2027
+  year: 2027
+  city: null
+  country: null
+  start_date: null
+  end_date: null
+  website_url: null
+  status: announced
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: ICML 2026
+  year: 2026
+  city: Seoul
+  country: South Korea
+  start_date: 2026-07-06
+  end_date: 2026-07-11
+  website_url: https://icml.cc/Conferences/2026
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 23918
+    accepted: 6352
+    rate: 26.6
+    source_url: https://github.com/emeryberger/csconferences
+    note: opening-day figures; 23,918 = submissions entering review after desk-rejects/withdrawals;
+      no official fact sheet yet
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2026-01-23
+    submission_deadline: 2026-01-28
+    notification: 2026-04-30
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://icml.cc/Conferences/2026/Dates
+    status: decided
+    source_url: https://icml.cc/Conferences/2026/Dates
+    last_verified: 2026-08-22
+- label: ICML 2025
+  year: 2025
+  city: Vancouver
+  country: Canada
+  start_date: 2025-07-13
+  end_date: 2025-07-19
+  website_url: https://icml.cc/Conferences/2025
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v267/
+  proceedings_published_on: 2025-10-06
+  acceptance:
+  - track: main
+    submissions: 12107
+    accepted: 3260
+    rate: 26.9
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICML 2024
+  year: 2024
+  city: Vienna
+  country: Austria
+  start_date: 2024-07-21
+  end_date: 2024-07-27
+  website_url: https://icml.cc/Conferences/2024
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v235/
+  proceedings_published_on: 2024-07-08
+  acceptance:
+  - track: main
+    submissions: 9473
+    accepted: 2610
+    rate: 27.6
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICML 2023
+  year: 2023
+  city: Honolulu
+  country: USA
+  start_date: 2023-07-23
+  end_date: 2023-07-29
+  website_url: https://icml.cc/Conferences/2023
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v202/
+  proceedings_published_on: 2023-07-03
+  acceptance:
+  - track: main
+    submissions: 6538
+    accepted: 1827
+    rate: 27.9
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+- label: ICML 2022
+  year: 2022
+  city: Baltimore
+  country: USA
+  start_date: 2022-07-17
+  end_date: 2022-07-23
+  website_url: https://icml.cc/Conferences/2022
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v162/
+  proceedings_published_on: 2022-06-28
+  acceptance:
+  - track: main
+    submissions: 5630
+    accepted: 1235
+    rate: 21.9
+    source_url: https://github.com/emeryberger/csconferences
+  cycles: []
+cycles: []
+sources:
+- https://icml.cc/
+- https://icml.cc/Conferences/2026/Dates
+- https://icml.cc/Conferences/FutureMeetings
+- https://github.com/emeryberger/csconferences
+notes: ICML 2026 (43rd, Seoul, COEX, July 6-11 2026) is completed as of 2026-08-22;
+  its Dates page lists main conference sessions Jul 7-9 within the Jul 6-11 span.
+  Next edition ICML 2027 is announced only as 'South America' on the official FutureMeetings
+  page (no city/dates yet); 2028 announced as 'Eastern United States' — no ICML 2027
+  CFP published yet. Camera-ready deadline not listed on the official 2026 Dates page.
+  Cities for 2022-2025 editions from general knowledge, not re-verified this session.
+  Organizer commonly credited as IMLS (not re-verified this session).

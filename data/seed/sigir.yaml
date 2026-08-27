@@ -1,0 +1,150 @@
+slug: sigir
+acronym: SIGIR
+name: International ACM SIGIR Conference on Research and Development in Information
+  Retrieval
+kind: conference
+field_tags:
+- IR
+organizer: ACM SIGIR
+series_url: https://sigir.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026 (value via myhuiban mirror)
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/141
+editions:
+- label: SIGIR 2027
+  year: 2027
+  city: null
+  country: null
+  start_date: null
+  end_date: null
+  website_url: https://sigir2027.org/
+  status: announced
+  proceedings_venue: ACM Digital Library
+  proceedings_url: null
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: SIGIR 2026
+  year: 2026
+  city: Melbourne
+  country: Australia
+  start_date: 2026-07-20
+  end_date: 2026-07-24
+  website_url: https://sigir2026.org/en-AU
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3805712
+  proceedings_published_on: null
+  acceptance:
+  - track: full-papers
+    submissions: 1271
+    accepted: 234
+    rate: 18.4
+    source_url: https://openaccept.org/c/dm/sigir/
+  cycles:
+  - name: Full papers track
+    cycle_type: direct
+    abstract_deadline: 2026-01-15
+    submission_deadline: 2026-01-22
+    notification: null
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://sigir2026.org/en-AU/pages/submissions/full-papers-track
+    status: decided
+    source_url: https://mldeadlines.com/conference/sigir-2026/
+    last_verified: 2026-08-22
+- label: SIGIR 2025
+  year: 2025
+  city: Padua
+  country: Italy
+  start_date: 2025-07-13
+  end_date: 2025-07-18
+  website_url: https://sigir2025.dei.unipd.it/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3726302
+  proceedings_published_on: null
+  acceptance:
+  - track: full-papers
+    submissions: 1071
+    accepted: 239
+    rate: 22.3
+    source_url: https://openaccept.org/c/dm/sigir/
+  cycles: []
+- label: SIGIR 2024
+  year: 2024
+  city: Washington DC
+  country: USA
+  start_date: 2024-07-14
+  end_date: 2024-07-18
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3626772
+  proceedings_published_on: null
+  acceptance:
+  - track: full-papers
+    submissions: 791
+    accepted: 160
+    rate: 20.2
+    source_url: https://openaccept.org/c/dm/sigir/
+  cycles: []
+- label: SIGIR 2023
+  year: 2023
+  city: Taipei
+  country: Taiwan
+  start_date: 2023-07-23
+  end_date: 2023-07-27
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3539618
+  proceedings_published_on: null
+  acceptance:
+  - track: full-papers
+    submissions: 822
+    accepted: 165
+    rate: 20.1
+    source_url: https://openaccept.org/c/dm/sigir/
+  cycles: []
+- label: SIGIR 2022
+  year: 2022
+  city: Madrid
+  country: Spain
+  start_date: 2022-07-11
+  end_date: 2022-07-15
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3477495
+  proceedings_published_on: null
+  acceptance:
+  - track: full-papers
+    submissions: 793
+    accepted: 161
+    rate: 20.3
+    source_url: https://openaccept.org/c/dm/sigir/
+  cycles: []
+cycles: []
+sources:
+- https://sigir2026.org/en-AU
+- https://openaccept.org/c/dm/sigir/
+- https://sigir.org/general-information/history/
+- https://sigir.org/futures/
+- https://mldeadlines.com/conference/sigir-2026/
+- https://www.myhuiban.com/conference/141
+notes: 'SIGIR 2026 (Melbourne, 20-24 July 2026) completed ~1 month before verification;
+  SIGIR 2027 is next but sigir.org lists no location/dates yet — sigir.org/futures
+  only notes 2027 activities aligning with the conference''s 50th anniversary. Social-media
+  posts from SIGIR 2025 report SIGIR 2027 will be in Silicon Valley, California —
+  unofficial, so city/country left null. SIGIR 2026 cycle deadlines (abstract 2026-01-15,
+  papers 2026-01-22): community-feed only (mldeadlines); the official sigir2026.org
+  site is JS-rendered and its key-dates page returned 404 to the fetcher. Notification/camera-ready
+  for that closed cycle not sourced. Acceptance figures are full-paper (main) track
+  from OpenAccept; historical cities cross-checked against sigir.org history page
+  (2021 edition was virtual).'

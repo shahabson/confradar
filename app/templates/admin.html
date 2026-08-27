@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Review queue — ConfRadar admin{% endblock %}
+
+{% block content %}
+<div class="page-narrow" style="max-width: 1100px;">
+  <h1 class="page-title">Review queue</h1>
+  {% if auth_off %}<div class="flash">Admin is open (no password set) — fine on localhost. Before deploying, set CONFRADAR_ADMIN_PASSWORD in .env.</div>{% endif %}
+  <p class="lede">Changes the agent found in the community feeds and on official pages. Nothing goes live without your approval; approvals land in the <a href="/changes">changelog</a>. Need to fix something yourself? <a href="/admin/edit">Manual edit →</a></p>
+
+  {% if rows %}
+  <div class="proposals">
+    {% for r in rows %}
+    {% set p = r.p %}
+    <div class="proposal">
+      <div class="prop-main">
+        <div class="prop-ctx">{{ r.context }}</div>
+        <div class="prop-change num">
+          <span class="prop-field">{{ p.field }}</span>
+          {% if p.field.startswith("new_") %}
+            <code class="payload">{{ p.new_value | truncate(160) }}</code>
+          {% else %}
+            <span class="old">{{ p.old_value or "∅" }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            <strong>{{ p.new_value }}</strong>
+          {% endif %}
+        </div>
+        <div class="prop-meta muted">
+          confidence {{ "%.2f" | format(p.confidence or 0) }}
+          {% if p.evidence_quote %} · {{ p.evidence_quote }}{% endif %}
+          {% if p.source_url %} · <a href="{{ p.source_url | safe_url }}" target="_blank" rel="noopener">source</a>{% endif %}
+        </div>
+      </div>
+      <div class="prop-actions">
+        <form method="post" action="/admin/proposals/{{ p.id }}/approve"><button class="btn btn-primary" type="submit">Approve</button></form>
+        <form method="post" action="/admin/proposals/{{ p.id }}/reject"><button class="btn btn-secondary" type="submit">Reject</button></form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p><strong>Queue is empty.</strong></p><p>Run <code>make agent</code> (or wait for the monthly run) to check the feeds again.</p></div>
+  {% endif %}
+
+  <h3>Agent runs</h3>
+  {% if runs %}
+  <table class="table">
+    <thead><tr><th>#</th><th>Started</th><th>Status</th><th class="num">Feeds</th><th class="num">Proposals</th><th>Report</th></tr></thead>
+    <tbody>
+    {% for run in runs %}
+      <tr>
+        <td class="num">{{ run.id }}</td>
+        <td class="num">{{ run.started_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td><span class="status-{{ 'open' if run.status == 'ok' else 'closed' }}">{{ run.status }}</span></td>
+        <td class="num">{{ run.pages_fetched }}</td>
+        <td class="num">{{ run.proposals_created }}</td>
+        <td class="muted">{{ run.report_path or "—" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No runs recorded yet.</p>{% endif %}
+
+  {% if decided %}
+  <h3>Recently decided</h3>
+  <table class="table">
+    <tbody>
+    {% for p in decided %}
+      <tr>
+        <td>{{ p.evidence_quote or p.entity_ref }}</td>
+        <td class="num">{{ p.field }}</td>
+        <td><span class="status-{{ 'open' if p.status == 'approved' else 'closed' }}">{{ p.status }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}
+{% block stamp %}admin{% endblock %}

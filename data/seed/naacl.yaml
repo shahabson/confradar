@@ -1,0 +1,149 @@
+slug: naacl
+acronym: NAACL
+name: Annual Conference of the Nations of the Americas Chapter of the Association
+  for Computational Linguistics
+kind: conference
+field_tags:
+- NLP
+organizer: Nations of the Americas Chapter of the Association for Computational Linguistics
+  (formerly North American Chapter; renamed by member vote Sept 2024)
+series_url: https://naacl.org/
+uses_arr: true
+rankings:
+- system: CORE
+  value: A
+  system_edition: CORE 2018 (via Resurchify mirror; current portal edition not verifiable
+    — robots-blocked)
+  retrieved_at: 2026-08-22
+  source_url: https://www.resurchify.com/conference_ranking_details.php?id=199
+editions:
+- label: NAACL 2027
+  year: 2027
+  city: San Francisco
+  country: United States
+  start_date: 2027-06-01
+  end_date: 2027-06-05
+  website_url: https://2027.naacl.org/
+  status: announced
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/venues/naacl/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Commitment (via ARR October 2026 cycle)
+    cycle_type: arr_commitment
+    abstract_deadline: null
+    submission_deadline: 2026-10-12
+    notification: null
+    camera_ready: null
+    commitment_deadline: 2026-12-20
+    tz_label: AoE
+    cfp_url: https://aclrollingreview.org/dates
+    status: announced
+    source_url: https://aclrollingreview.org/dates
+    last_verified: 2026-08-22
+- label: NAACL 2025
+  year: 2025
+  city: Albuquerque
+  country: United States
+  start_date: 2025-04-29
+  end_date: 2025-05-04
+  website_url: https://2025.naacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/naacl-2025/
+  proceedings_published_on: 2025-04-01
+  acceptance:
+  - track: main
+    submissions: 3185
+    accepted: 719
+    rate: 22.6
+    source_url: https://openaccept.org/c/ai/naacl/
+  cycles: []
+- label: NAACL 2024
+  year: 2024
+  city: Mexico City
+  country: Mexico
+  start_date: 2024-06-16
+  end_date: 2024-06-21
+  website_url: https://2024.naacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/naacl-2024/
+  proceedings_published_on: 2024-06-01
+  acceptance:
+  - track: main
+    submissions: 2434
+    accepted: 565
+    rate: 23.2
+    source_url: https://openaccept.org/c/ai/naacl/
+  cycles: []
+- label: NAACL 2022
+  year: 2022
+  city: Seattle
+  country: United States
+  start_date: 2022-07-10
+  end_date: 2022-07-15
+  website_url: https://2022.naacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/naacl-2022/
+  proceedings_published_on: 2022-07-01
+  acceptance:
+  - track: main
+    submissions: 2103
+    accepted: 442
+    rate: 21.0
+    source_url: https://openaccept.org/c/ai/naacl/
+  cycles: []
+- label: NAACL 2021
+  year: 2021
+  city: Online
+  country: null
+  start_date: 2021-06-06
+  end_date: 2021-06-11
+  website_url: https://2021.naacl.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/venues/naacl/
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1797
+    accepted: 477
+    rate: 26.5
+    source_url: https://openaccept.org/c/ai/naacl/
+  cycles: []
+- label: NAACL 2019
+  year: 2019
+  city: Minneapolis
+  country: United States
+  start_date: 2019-06-02
+  end_date: 2019-06-07
+  website_url: null
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/naacl-2019/
+  proceedings_published_on: 2019-06-01
+  acceptance:
+  - track: main
+    submissions: 1733
+    accepted: 423
+    rate: 24.4
+    source_url: https://openaccept.org/c/ai/naacl/
+  cycles: []
+cycles: []
+sources:
+- https://naacl.org/
+- https://aclrollingreview.org/dates
+- https://openaccept.org/c/ai/naacl/
+- https://www.resurchify.com/conference_ranking_details.php?id=199
+notes: 'There is NO NAACL 2026 edition (naacl.org lists only NAACL 2027; NAACL traditionally
+  skips years when ACL is in North America — ACL 2026 was San Diego). Next edition:
+  NAACL 2027, San Francisco, June 1-5, 2027 (naacl.org). Its commitment deadline 2026-12-20
+  comes from the official ARR dates page (October 2026 cycle); no CFP dates on naacl.org
+  yet; later ARR-cycle details TBA. NAACL also skipped 2020 and 2023. 2021 stats note:
+  ACL-wiki lists 1,245 submissions/350 accepted for NAACL 2021 vs OpenAccept''s 1,797/477
+  (differing counting bases); OpenAccept used for consistency. CORE rank A is from
+  the CORE 2018 edition via Resurchify; the current ICORE portal value could not be
+  fetched (robots-blocked; portal page https://portal.core.edu.au/conf-ranks/1648/).'

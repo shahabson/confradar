@@ -1,0 +1,162 @@
+slug: thewebconf
+acronym: WWW
+name: The Web Conference (formerly International World Wide Web Conference, WWW)
+kind: conference
+field_tags:
+- IR
+- DM
+organizer: IW3C2 / ACM
+series_url: https://thewebconf.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026 (value via myhuiban mirror)
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/137?lang=en_us
+editions:
+- label: The Web Conference 2027 (ACM Web 2027)
+  year: 2027
+  city: Dublin
+  country: Ireland
+  start_date: 2027-05-10
+  end_date: 2027-05-14
+  website_url: https://acmweb2027.org/
+  status: upcoming
+  proceedings_venue: ACM Digital Library
+  proceedings_url: null
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Research & Industry track
+    cycle_type: direct
+    abstract_deadline: 2026-10-11
+    submission_deadline: 2026-10-18
+    notification: 2026-12-10
+    camera_ready: 2027-01-31
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://acmweb2027.org/important-dates/
+    status: announced
+    source_url: https://acmweb2027.org/important-dates/
+    last_verified: 2026-08-22
+- label: The Web Conference 2026
+  year: 2026
+  city: Dubai
+  country: United Arab Emirates
+  start_date: 2026-06-29
+  end_date: 2026-07-03
+  website_url: https://www2026.thewebconf.org/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3774904
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 3370
+    accepted: 678
+    rate: 20.1
+    source_url: https://csconfstats.xoveexu.com/conferences/www/
+  cycles:
+  - name: Research tracks
+    cycle_type: direct
+    abstract_deadline: 2025-09-30
+    submission_deadline: 2025-10-07
+    notification: 2026-01-13
+    camera_ready: 2026-01-25
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www2026.thewebconf.org/calls.html
+    status: decided
+    source_url: https://www2026.thewebconf.org/calls.html
+    last_verified: 2026-08-22
+- label: The Web Conference 2025
+  year: 2025
+  city: Sydney
+  country: Australia
+  start_date: 2025-04-28
+  end_date: 2025-05-02
+  website_url: https://www2025.thewebconf.org/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3696410
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 2062
+    accepted: 409
+    rate: 19.8
+    source_url: https://csconfstats.xoveexu.com/conferences/www/
+  cycles: []
+- label: The Web Conference 2024
+  year: 2024
+  city: Singapore
+  country: Singapore
+  start_date: 2024-05-13
+  end_date: 2024-05-17
+  website_url: https://www2024.thewebconf.org/
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3589334
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 2008
+    accepted: 405
+    rate: 20.2
+    source_url: https://csconfstats.xoveexu.com/conferences/www/
+  cycles: []
+- label: The Web Conference 2023
+  year: 2023
+  city: Austin
+  country: USA
+  start_date: 2023-04-30
+  end_date: 2023-05-04
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3543507
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 1783
+    accepted: 365
+    rate: 20.5
+    source_url: https://csconfstats.xoveexu.com/conferences/www/
+  cycles: []
+- label: The Web Conference 2022
+  year: 2022
+  city: Online
+  country: null
+  start_date: 2022-04-25
+  end_date: 2022-04-29
+  website_url: null
+  status: completed
+  proceedings_venue: ACM Digital Library
+  proceedings_url: https://dl.acm.org/doi/proceedings/10.1145/3485447
+  proceedings_published_on: null
+  acceptance:
+  - track: research
+    submissions: 1822
+    accepted: 323
+    rate: 17.7
+    source_url: https://csconfstats.xoveexu.com/conferences/www/
+  cycles: []
+cycles: []
+sources:
+- https://thewebconf.org/
+- https://acmweb2027.org/
+- https://acmweb2027.org/important-dates/
+- https://www2026.thewebconf.org/calls.html
+- https://csconfstats.xoveexu.com/conferences/www/
+- https://www.myhuiban.com/conference/137?lang=en_us
+notes: '2027 edition is branded ''ACM Web 2027'' (acmweb2027.org), Dublin, 10-14 May
+  2027 — same series (The Web Conference / WWW, IW3C2/ACM). Its Research & Industry
+  CFP dates are published (fetched 2026-08-22); cycle marked ''announced'' because
+  the page does not state that the submission site is already open. Caution: ''Notification
+  of Results 10 December 2026'' is listed BEFORE a ''Rebuttal Period 12-19 December
+  2026'' — Dec 10 may be first-round results rather than final acceptance; final-decision
+  date not separately stated. WWW 2026 (Dubai) ran 29 June - 3 July 2026, not the
+  traditional April slot. WWW 2022 was held online (nominally Lyon). Acceptance figures
+  are research-track from csconfstats; lixin4ever lists WWW 2023 as 365/1900 vs csconfstats
+  365/1783 — csconfstats used consistently.'

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ conf.acronym }} — ConfRadar admin{% endblock %}
+
+{% macro input_row(fields, obj) %}
+  {% for field, kind in fields %}
+  {% set v = obj | attr(field) %}
+  <label class="ef">
+    <span>{{ field | replace("_", " ") }}</span>
+    <input class="input-line" name="{{ field }}"
+           value="{{ v if v is not none else '' }}"
+           {% if kind == 'date' %}placeholder="YYYY-MM-DD" inputmode="numeric"{% endif %}>
+  </label>
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+<div class="page-narrow" style="max-width: 1100px;">
+  <a class="breadcrumb" style="margin: 16px 0 0;" href="/admin/edit">← All venues</a>
+  <h1 class="page-title">Edit {{ conf.acronym }}</h1>
+  {% if msg %}<div class="flash">{{ msg }}</div>{% endif %}
+  <p class="lede">Empty field = unknown (null). Dates as YYYY-MM-DD. Changes are logged as yours; edited cycles get today's <em>last verified</em> stamp. Optional: put a source URL in the “edit source” box to record where the correction came from.</p>
+
+  {% if conf.cycles | selectattr("edition_id", "none") | list %}
+  <h3>Platform-level cycles</h3>
+  {% for cycle in conf.cycles if cycle.edition_id is none %}
+  <form class="edit-form" method="post" action="/admin/edit/cycle/{{ cycle.id }}">
+    <div class="ef-head">{{ cycle.name }}</div>
+    <div class="ef-grid">{{ input_row(cycle_fields, cycle) }}
+      <label class="ef"><span>edit source (optional)</span><input class="input-line" name="edit_source" placeholder="https://…"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save cycle</button>
+  </form>
+  {% endfor %}
+  {% endif %}
+
+  {% for e in conf.editions %}
+  <h3>{{ e.label }}</h3>
+  <form class="edit-form" method="post" action="/admin/edit/edition/{{ e.id }}">
+    <div class="ef-grid">{{ input_row(edition_fields, e) }}
+      <label class="ef"><span>edit source (optional)</span><input class="input-line" name="edit_source" placeholder="https://…"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save edition</button>
+  </form>
+  {% for cycle in e.cycles %}
+  <form class="edit-form ef-nested" method="post" action="/admin/edit/cycle/{{ cycle.id }}">
+    <div class="ef-head">{{ cycle.name }}</div>
+    <div class="ef-grid">{{ input_row(cycle_fields, cycle) }}
+      <label class="ef"><span>edit source (optional)</span><input class="input-line" name="edit_source" placeholder="https://…"></label>
+    </div>
+    <button class="btn btn-secondary" type="submit">Save cycle</button>
+  </form>
+  {% endfor %}
+  <details class="addbox">
+    <summary>+ add cycle to {{ e.label }}</summary>
+    <form class="edit-form" method="post" action="/admin/edit/{{ conf.slug }}/add-cycle">
+      <input type="hidden" name="edition_id" value="{{ e.id }}">
+      <div class="ef-grid">
+        <label class="ef"><span>name *</span><input class="input-line" name="name" placeholder="e.g. Cycle 2"></label>
+        <label class="ef"><span>cycle type</span><input class="input-line" name="cycle_type" value="direct"></label>
+        <label class="ef"><span>status</span><input class="input-line" name="status" value="announced"></label>
+        <label class="ef"><span>submission deadline</span><input class="input-line" name="submission_deadline" placeholder="YYYY-MM-DD"></label>
+        <label class="ef"><span>abstract deadline</span><input class="input-line" name="abstract_deadline" placeholder="YYYY-MM-DD"></label>
+        <label class="ef"><span>cfp url</span><input class="input-line" name="cfp_url" placeholder="https://…"></label>
+      </div>
+      <button class="btn btn-secondary" type="submit">Add cycle</button>
+    </form>
+  </details>
+  {% endfor %}
+
+  <details class="addbox">
+    <summary>+ add edition to {{ conf.acronym }}</summary>
+    <form class="edit-form" method="post" action="/admin/edit/{{ conf.slug }}/add-edition">
+      <div class="ef-grid">
+        <label class="ef"><span>year *</span><input class="input-line" name="year" placeholder="2028"></label>
+        <label class="ef"><span>label</span><input class="input-line" name="label" placeholder="{{ conf.acronym }} 2028"></label>
+        <label class="ef"><span>city</span><input class="input-line" name="city"></label>
+        <label class="ef"><span>country</span><input class="input-line" name="country"></label>
+        <label class="ef"><span>start date</span><input class="input-line" name="start_date" placeholder="YYYY-MM-DD"></label>
+        <label class="ef"><span>end date</span><input class="input-line" name="end_date" placeholder="YYYY-MM-DD"></label>
+        <label class="ef"><span>website url</span><input class="input-line" name="website_url" placeholder="https://…"></label>
+      </div>
+      <button class="btn btn-secondary" type="submit">Add edition</button>
+    </form>
+  </details>
+</div>
+{% endblock %}
+{% block stamp %}admin{% endblock %}

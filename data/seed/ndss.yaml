@@ -1,0 +1,162 @@
+slug: ndss
+acronym: NDSS
+name: Network and Distributed System Security Symposium
+kind: conference
+field_tags:
+- SEC
+organizer: Internet Society
+series_url: https://www.ndss-symposium.org/
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/1840/
+editions:
+- label: NDSS 2027
+  year: 2027
+  city: Seoul
+  country: South Korea
+  start_date: 2027-03-22
+  end_date: 2027-03-26
+  website_url: https://www.ndss-symposium.org/ndss2027/
+  status: upcoming
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Summer cycle
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-05-06
+    notification: 2026-07-29
+    camera_ready: 2026-09-30
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/
+    status: decided
+    source_url: https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/
+    last_verified: 2026-08-22
+  - name: Fall cycle
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-08-19
+    notification: 2026-11-04
+    camera_ready: 2027-01-06
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/
+    status: closed
+    source_url: https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/
+    last_verified: 2026-08-22
+- label: NDSS 2026
+  year: 2026
+  city: San Diego
+  country: USA
+  start_date: 2026-02-23
+  end_date: 2026-02-27
+  website_url: https://www.ndss-symposium.org/ndss2026/
+  status: completed
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/ndss2026/accepted-papers/
+  proceedings_published_on: 2026-02-01
+  acceptance:
+  - track: main
+    submissions: 1481
+    accepted: 265
+    rate: 17.9
+    source_url: https://www.ndss-symposium.org/ndss2026/accepted-papers/
+    note: accepted verified on the official accepted-papers page (113 summer + 152
+      fall); submissions figure from the csconfstats aggregator (no official statement
+      found)
+  cycles: []
+- label: NDSS 2025
+  year: 2025
+  city: San Diego
+  country: USA
+  start_date: 2025-02-24
+  end_date: 2025-02-28
+  website_url: null
+  status: completed
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/ndss2025/accepted-papers/
+  proceedings_published_on: 2025-02-01
+  acceptance:
+  - track: main
+    submissions: 1311
+    accepted: 211
+    rate: 16.1
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: NDSS 2024
+  year: 2024
+  city: San Diego
+  country: USA
+  start_date: 2024-02-26
+  end_date: 2024-03-01
+  website_url: null
+  status: completed
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/ndss2024/accepted-papers/
+  proceedings_published_on: 2024-02-01
+  acceptance:
+  - track: main
+    submissions: 694
+    accepted: 140
+    rate: 20.2
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: NDSS 2023
+  year: 2023
+  city: San Diego
+  country: USA
+  start_date: 2023-02-27
+  end_date: 2023-03-03
+  website_url: null
+  status: completed
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/ndss2023/accepted-papers/
+  proceedings_published_on: 2023-02-01
+  acceptance:
+  - track: main
+    submissions: 581
+    accepted: 94
+    rate: 16.2
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: NDSS 2022
+  year: 2022
+  city: San Diego
+  country: USA
+  start_date: 2022-04-24
+  end_date: 2022-04-28
+  website_url: null
+  status: completed
+  proceedings_venue: NDSS Symposium (open access)
+  proceedings_url: https://www.ndss-symposium.org/ndss2022/accepted-papers/
+  proceedings_published_on: 2022-04-01
+  acceptance:
+  - track: main
+    submissions: 512
+    accepted: 83
+    rate: 16.2
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+cycles: []
+sources:
+- https://www.ndss-symposium.org/
+- https://www.ndss-symposium.org/ndss2027/
+- https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/
+- https://sec-deadlines.github.io/
+- https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+- https://portal.core.edu.au/conf-ranks/1840/
+notes: 'NDSS 2027 is the first NDSS outside San Diego in years: Seoul, Mar 22-26 2027
+  (official site; sec-deadlines agrees). Summer-cycle author notification (2026-07-29)
+  was marked ''(tentative)'' on the CFP; major-revision decisions for summer land
+  2026-09-16 and fall major-revision decisions 2026-12-16. Fall submissions closed
+  2026-08-19. CFP lists no separate abstract deadline. CORE portal entry (conf-ranks/1840)
+  is titled ''Usenix Network and Distributed System Security Symposium'' — a legacy
+  portal title; NDSS is Internet Society-run. NDSS 2026 acceptance stats not in the
+  aggregator fetched. Past dates not fetched (NDSS runs late Feb in San Diego historically).'

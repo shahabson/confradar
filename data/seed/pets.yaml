@@ -1,0 +1,191 @@
+slug: pets
+acronym: PETS
+name: Privacy Enhancing Technologies Symposium
+kind: conference
+field_tags:
+- SEC
+organizer: PETS community (Proceedings on Privacy Enhancing Technologies)
+series_url: https://petsymposium.org/
+uses_arr: false
+rankings:
+- system: CORE
+  value: A
+  system_edition: community feeds 2026
+  retrieved_at: 2026-08-22
+  source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/SC/pets.yml
+editions:
+- label: PETS 2027
+  year: 2027
+  city: Delft
+  country: Netherlands
+  start_date: 2027-07-19
+  end_date: 2027-07-24
+  website_url: https://petsymposium.org/
+  status: upcoming
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: PoPETs 2027 Issue 1
+    cycle_type: journal_rolling
+    abstract_deadline: null
+    submission_deadline: 2026-05-31
+    notification: 2026-08-01
+    camera_ready: 2026-09-15
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://petsymposium.org/cfp27.php
+    status: decided
+    source_url: https://petsymposium.org/cfp27.php
+    last_verified: 2026-08-22
+  - name: PoPETs 2027 Issue 2
+    cycle_type: journal_rolling
+    abstract_deadline: null
+    submission_deadline: 2026-08-31
+    notification: 2026-11-01
+    camera_ready: 2026-12-15
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://petsymposium.org/cfp27.php
+    status: open
+    source_url: https://petsymposium.org/cfp27.php
+    last_verified: 2026-08-22
+  - name: PoPETs 2027 Issue 3
+    cycle_type: journal_rolling
+    abstract_deadline: null
+    submission_deadline: 2026-11-30
+    notification: 2027-02-01
+    camera_ready: 2027-03-15
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://petsymposium.org/cfp27.php
+    status: announced
+    source_url: https://petsymposium.org/cfp27.php
+    last_verified: 2026-08-22
+  - name: PoPETs 2027 Issue 4
+    cycle_type: journal_rolling
+    abstract_deadline: null
+    submission_deadline: 2027-02-28
+    notification: 2027-05-01
+    camera_ready: 2027-06-15
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://petsymposium.org/cfp27.php
+    status: announced
+    source_url: https://petsymposium.org/cfp27.php
+    last_verified: 2026-08-22
+- label: PETS 2026
+  year: 2026
+  city: Calgary
+  country: Canada
+  start_date: 2026-07-20
+  end_date: 2026-07-25
+  website_url: https://petsymposium.org/2026/
+  status: completed
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/2026/
+  proceedings_published_on: null
+  acceptance:
+  - track: popets
+    submissions: 706
+    accepted: 160
+    rate: 22.7
+    source_url: https://petsymposium.org/popets/2026/
+    note: submissions from Editors' Introductions; accepted = articles published in
+      the volume (counted on the official volume page)
+  cycles: []
+- label: PETS 2025
+  year: 2025
+  city: Washington, DC
+  country: USA
+  start_date: 2025-07-14
+  end_date: 2025-07-19
+  website_url: null
+  status: completed
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/2025/
+  proceedings_published_on: null
+  acceptance:
+  - track: popets
+    submissions: 644
+    accepted: 169
+    rate: 26.2
+    source_url: https://petsymposium.org/popets/2025/
+    note: submissions from Editors' Introductions; accepted = articles published in
+      the volume (counted on the official volume page)
+  cycles: []
+- label: PETS 2024
+  year: 2024
+  city: Bristol
+  country: United Kingdom
+  start_date: 2024-07-15
+  end_date: 2024-07-20
+  website_url: null
+  status: completed
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/2024/
+  proceedings_published_on: null
+  acceptance:
+  - track: popets
+    submissions: 708
+    accepted: 147
+    rate: 20.8
+    source_url: https://petsymposium.org/popets/2024/
+    note: summed from the four official Editors' Introductions; matches DBLP article
+      count; revision caveat
+  cycles: []
+- label: PETS 2023
+  year: 2023
+  city: Lausanne
+  country: Switzerland
+  start_date: 2023-07-10
+  end_date: 2023-07-15
+  website_url: null
+  status: completed
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/2023/
+  proceedings_published_on: null
+  acceptance:
+  - track: popets
+    submissions: 563
+    accepted: 123
+    rate: 21.8
+    source_url: https://petsymposium.org/popets/2023/
+    note: summed from the four official Editors' Introductions; revision-resubmission
+      double-count caveat
+  cycles: []
+- label: PETS 2022
+  year: 2022
+  city: Sydney
+  country: Australia
+  start_date: 2022-07-11
+  end_date: 2022-07-15
+  website_url: null
+  status: completed
+  proceedings_venue: PoPETs (open access)
+  proceedings_url: https://petsymposium.org/popets/2022/
+  proceedings_published_on: null
+  acceptance:
+  - track: popets
+    submissions: 533
+    accepted: 128
+    rate: 24.0
+    source_url: https://petsymposium.org/popets/2022/
+    note: summed from the four official PoPETs Editors' Introductions; per-issue submission
+      counts include invited revision resubmissions (possible double counting)
+  cycles: []
+cycles: []
+sources:
+- https://petsymposium.org/
+- https://petsymposium.org/cfp27.php
+- https://petsymposium.org/2026/
+- https://sec-deadlines.github.io/
+notes: 'Journal-hybrid: papers submit to the PoPETs 2027 volume across four rolling
+  issue deadlines (all firm, 23:59:59 AoE), presented at PETS 2027 (Jul 19-24, Delft).
+  2027 issue dates match sec-deadlines. Issue rows also carry a revision deadline
+  between notification and camera-ready (e.g. Issue 2: 2026-12-01) not modeled in
+  this schema. Per-volume acceptance statistics are not published on the pages fetched
+  — acceptance empty for all editions. Pre-2026 edition cities from well-established
+  records (2022 Sydney was hybrid); exact past dates not fetched. No CORE conference
+  entry located for PETS this session — rankings empty.'

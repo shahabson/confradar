@@ -1,0 +1,150 @@
+slug: aistats
+acronym: AISTATS
+name: International Conference on Artificial Intelligence and Statistics
+kind: conference
+field_tags:
+- ML
+organizer: Society for Artificial Intelligence and Statistics; PMLR-published
+series_url: https://aistats.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A
+  system_edition: ICORE2026
+  retrieved_at: 2026-08-22
+  source_url: https://portal.core.edu.au/conf-ranks/?search=AISTATS&by=all&source=all
+editions:
+- label: AISTATS 2027
+  year: 2027
+  city: null
+  country: null
+  start_date: null
+  end_date: null
+  website_url: https://virtual.aistats.org/
+  status: announced
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: AISTATS 2026
+  year: 2026
+  city: Tangier
+  country: Morocco
+  start_date: 2026-05-02
+  end_date: 2026-05-05
+  website_url: https://aistats.org/aistats2026/
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 609
+    rate: null
+    source_url: https://virtual.aistats.org/virtual/2026/papers.html
+    note: accepted counted on the conference's own virtual site; no official stats
+      published yet (no PMLR volume as of 2026-08)
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2025-09-25
+    submission_deadline: 2025-10-02
+    notification: 2026-01-22
+    camera_ready: 2026-03-31
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://virtual.aistats.org/Conferences/2026/Dates
+    status: decided
+    source_url: https://virtual.aistats.org/Conferences/2026/Dates
+    last_verified: 2026-08-22
+- label: AISTATS 2025
+  year: 2025
+  city: Mai Khao
+  country: Thailand
+  start_date: 2025-05-03
+  end_date: 2025-05-05
+  website_url: https://aistats.org/aistats2025/
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v258/
+  proceedings_published_on: 2025-04-23
+  acceptance:
+  - track: main
+    submissions: 1861
+    accepted: 583
+    rate: 31.3
+    source_url: https://papercopilot.com/statistics/aistats-statistics/
+  cycles: []
+- label: AISTATS 2024
+  year: 2024
+  city: Valencia
+  country: Spain
+  start_date: 2024-05-02
+  end_date: 2024-05-04
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v238/
+  proceedings_published_on: 2024-04-18
+  acceptance:
+  - track: main
+    submissions: 1980
+    accepted: 546
+    rate: 27.6
+    source_url: https://papercopilot.com/statistics/aistats-statistics/
+  cycles: []
+- label: AISTATS 2023
+  year: 2023
+  city: Valencia
+  country: Spain
+  start_date: 2023-04-25
+  end_date: 2023-04-27
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v206/
+  proceedings_published_on: 2023-04-11
+  acceptance:
+  - track: main
+    submissions: 1686
+    accepted: 496
+    rate: 29.4
+    source_url: https://papercopilot.com/statistics/aistats-statistics/
+    note: papercopilot lists accepted only for 2023 · submissions per lixin4ever/myhuiban
+      aggregators (no official preface stats)
+  cycles: []
+- label: AISTATS 2022
+  year: 2022
+  city: Online
+  country: null
+  start_date: 2022-03-28
+  end_date: 2022-03-30
+  website_url: null
+  status: completed
+  proceedings_venue: PMLR
+  proceedings_url: https://proceedings.mlr.press/v151/
+  proceedings_published_on: 2022-05-03
+  acceptance:
+  - track: main
+    submissions: 1685
+    accepted: 493
+    rate: 29.3
+    source_url: https://github.com/tranhungnghiep/AI-Conference-Info
+  cycles: []
+cycles: []
+sources:
+- https://aistats.org/aistats2026/
+- https://virtual.aistats.org/Conferences/2026/Dates
+- https://virtual.aistats.org/
+- https://papercopilot.com/statistics/aistats-statistics/
+- https://github.com/tranhungnghiep/AI-Conference-Info
+notes: 'AISTATS 2026 (29th) was Tangier, Morocco, May 2-5 2026 (official aistats.org
+  edition page), completed. AISTATS 2027 (30th): virtual.aistats.org (fetched 2026-08-22)
+  says planning is underway with ''dates & venue coming soon'' and no CFP/deadlines
+  posted. No acceptance stats found yet for AISTATS 2026. Minor discrepancy: papercopilot
+  shows 492 accepted for 2022 vs 493/1685 in tranhungnghiep''s repo (used the latter,
+  which has both numbers). Cities for 2023-2025 from general knowledge, not re-verified
+  this session; 2022 was virtual. papercopilot/tranhungnghiep are community stat aggregators
+  (historical stats only).'

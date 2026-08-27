@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Manual edit — ConfRadar admin{% endblock %}
+{% block content %}
+<div class="page-narrow">
+  <h1 class="page-title">Manual edit</h1>
+  {% if auth_off %}<div class="flash">Admin is open (no password set) — fine on localhost. Before deploying, set CONFRADAR_ADMIN_PASSWORD in .env.</div>{% endif %}
+  <p class="lede">Pick a venue to edit its editions and cycles by hand. Every change is recorded in the <a href="/changes">changelog</a> — after editing, run <code>make export-seed</code> so the seed files stay in sync. <a href="/admin">← Review queue</a></p>
+  <div class="edit-grid">
+    {% for c in confs %}
+    <a class="edit-card" href="/admin/edit/{{ c.slug }}">
+      <span class="acr">{{ c.acronym }}</span>
+      <span class="muted">{{ c.editions | length }} editions · {{ c.cycles | length }} cycles</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block stamp %}admin{% endblock %}

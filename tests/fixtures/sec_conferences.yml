@@ -1,0 +1,26 @@
+- name: S&P (Oakland)
+  year: 2027
+  date: May 17-20
+  description: IEEE Symposium on Security and Privacy
+  link: https://sp2027.ieee-security.org/
+  deadline:
+    - "2026-06-11 23:59"
+    - "2026-11-17 23:59"
+  place: Montreal, Canada
+  tags: [SEC, PRIV, CONF]
+
+- name: PETS
+  description: Privacy Enhancing Technologies Symposium
+  year: 2027
+  link: https://www.petsymposium.org/cfp27.php
+  deadline:
+    - "%Y-05-31 23:59"
+    - "%Y-08-31 23:59"
+  date: July 19-24
+  place: Delft, Netherlands
+  tags: [PRIV, CONF]
+
+- name: NotOurConf
+  year: 2026
+  link: https://example.org
+  deadline: ["2026-09-01 23:59"]

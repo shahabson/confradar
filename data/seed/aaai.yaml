@@ -1,0 +1,147 @@
+slug: aaai
+acronym: AAAI
+name: AAAI Conference on Artificial Intelligence
+kind: conference
+field_tags:
+- AI
+organizer: Association for the Advancement of Artificial Intelligence
+series_url: https://aaai.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026 (value via myhuiban mirror)
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/408?lang=en_us
+editions:
+- label: AAAI 2027 (AAAI-27)
+  year: 2027
+  city: Montréal
+  country: Canada
+  start_date: 2027-02-16
+  end_date: 2027-02-23
+  website_url: https://aaai.org/conference/aaai/aaai-27/
+  status: upcoming
+  proceedings_venue: AAAI Press
+  proceedings_url: https://ojs.aaai.org/index.php/AAAI/index
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2026-07-21
+    submission_deadline: 2026-07-28
+    notification: 2026-11-30
+    camera_ready: 2026-12-14
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
+    status: closed
+    source_url: https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
+    last_verified: 2026-08-22
+- label: AAAI 2026 (AAAI-26)
+  year: 2026
+  city: Singapore
+  country: Singapore
+  start_date: 2026-01-20
+  end_date: 2026-01-27
+  website_url: https://aaai.org/conference/aaai/aaai-26/
+  status: completed
+  proceedings_venue: AAAI Press
+  proceedings_url: https://aaai.org/proceeding/aaai-40-2026/
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 23680
+    accepted: 4167
+    rate: 17.6
+    source_url: https://eu.36kr.com/en/p/3546803868545153
+    note: press coverage, not an AAAI page; official page says 'almost 29,000 received',
+      ~23,000 after compliance screening
+  cycles: []
+- label: AAAI 2025
+  year: 2025
+  city: Philadelphia
+  country: USA
+  start_date: 2025-02-25
+  end_date: 2025-03-04
+  website_url: null
+  status: completed
+  proceedings_venue: AAAI Press
+  proceedings_url: https://ojs.aaai.org/index.php/AAAI/index
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 12957
+    accepted: 3032
+    rate: 23.4
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+- label: AAAI 2024
+  year: 2024
+  city: Vancouver
+  country: Canada
+  start_date: 2024-02-20
+  end_date: 2024-02-27
+  website_url: null
+  status: completed
+  proceedings_venue: AAAI Press
+  proceedings_url: https://ojs.aaai.org/index.php/AAAI/index
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 9862
+    accepted: 2342
+    rate: 23.7
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+- label: AAAI 2023
+  year: 2023
+  city: Washington DC
+  country: USA
+  start_date: 2023-02-07
+  end_date: 2023-02-14
+  website_url: null
+  status: completed
+  proceedings_venue: AAAI Press
+  proceedings_url: https://ojs.aaai.org/index.php/AAAI/index
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 8777
+    accepted: 1721
+    rate: 19.6
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+- label: AAAI 2022
+  year: 2022
+  city: Online
+  country: null
+  start_date: 2022-02-22
+  end_date: 2022-03-01
+  website_url: null
+  status: completed
+  proceedings_venue: AAAI Press
+  proceedings_url: https://ojs.aaai.org/index.php/AAAI/index
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 9020
+    accepted: 1349
+    rate: 15.0
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+cycles: []
+sources:
+- https://aaai.org/conference/aaai/aaai-27/
+- https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
+- https://aaai.org/conference/aaai/aaai-26/review-process-update/
+- https://eu.36kr.com/en/p/3546803868545153
+- https://github.com/lixin4ever/Conference-Acceptance-Rate
+- https://www.myhuiban.com/conference/408?lang=en_us
+notes: AAAI-27 main-track submissions CLOSED in July 2026 (abstracts 2026-07-21, papers
+  2026-07-28 per official CFP fetched 2026-08-22); Phase 1 rejection notifications
+  2026-09-24, final notifications 2026-11-30. AAAI-26 took place Jan 2026 (Singapore)
+  vs AAAI-27 Feb 2027 (Montreal). AAAI 2022 was held virtually. CORE portal blocks
+  automated fetching; A* value via myhuiban mirror; portal search-result title confirms
+  ICORE2026 is the current portal edition.

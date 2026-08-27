@@ -1,0 +1,161 @@
+slug: ieee-sp
+acronym: IEEE S&P
+name: IEEE Symposium on Security and Privacy
+kind: conference
+field_tags:
+- SEC
+organizer: IEEE Computer Society
+series_url: https://www.ieee-security.org/
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: unverified edition (via ivySCI mirror; portal entry conf-ranks/750)
+  retrieved_at: 2026-08-22
+  source_url: https://www.ivysci.com/en/conferences/165
+editions:
+- label: IEEE S&P 2027
+  year: 2027
+  city: Montreal
+  country: Canada
+  start_date: 2027-05-17
+  end_date: 2027-05-20
+  website_url: https://www.sp2027.ieee-security.org/
+  status: upcoming
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/1000646/all-proceedings
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Cycle 1
+    cycle_type: direct
+    abstract_deadline: 2026-06-04
+    submission_deadline: 2026-06-11
+    notification: 2026-09-11
+    camera_ready: 2026-10-16
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.sp2027.ieee-security.org/cfpapers.html
+    status: closed
+    source_url: https://www.sp2027.ieee-security.org/cfpapers.html
+    last_verified: 2026-08-22
+  - name: Cycle 2
+    cycle_type: direct
+    abstract_deadline: 2026-11-10
+    submission_deadline: 2026-11-17
+    notification: 2027-03-05
+    camera_ready: 2027-04-08
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.sp2027.ieee-security.org/cfpapers.html
+    status: announced
+    source_url: https://www.sp2027.ieee-security.org/cfpapers.html
+    last_verified: 2026-08-22
+- label: IEEE S&P 2026
+  year: 2026
+  city: San Francisco
+  country: USA
+  start_date: 2026-05-18
+  end_date: 2026-05-21
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/11573355/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1994
+    accepted: 253
+    rate: 12.7
+    source_url: https://csconfstats.xoveexu.com/conferences/ieee-s-p/
+    note: csconfstats only; not yet confirmed against an official chairs' message
+  cycles: []
+- label: IEEE S&P 2025
+  year: 2025
+  city: San Francisco
+  country: USA
+  start_date: 2025-05-12
+  end_date: 2025-05-15
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/11023178/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1739
+    accepted: 256
+    rate: 14.7
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: IEEE S&P 2024
+  year: 2024
+  city: San Francisco
+  country: USA
+  start_date: 2024-05-19
+  end_date: 2024-05-23
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/10646615/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1449
+    accepted: 258
+    rate: 17.8
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: IEEE S&P 2023
+  year: 2023
+  city: San Francisco
+  country: USA
+  start_date: 2023-05-21
+  end_date: 2023-05-25
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/10179215/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1147
+    accepted: 196
+    rate: 17.1
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+- label: IEEE S&P 2022
+  year: 2022
+  city: San Francisco
+  country: USA
+  start_date: 2022-05-22
+  end_date: 2022-05-26
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/9833550/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 1012
+    accepted: 147
+    rate: 14.5
+    source_url: https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+  cycles: []
+cycles: []
+sources:
+- https://www.sp2027.ieee-security.org/
+- https://www.sp2027.ieee-security.org/cfpapers.html
+- https://cycle1.sp2027.ieee-security.org/deadlines
+- https://sec-deadlines.github.io/
+- https://github.com/puzhuoliu/Computer-Security-Conference-Acceptance-Rate/blob/main/README.md
+- https://csconfstats.xoveexu.com/conferences/ieee-s-p/
+- https://www.ivysci.com/en/conferences/165
+notes: '2027 dates: main conference May 17-19, workshops May 20 (Montreal). Cycle
+  deadlines verified on official CFP page; sec-deadlines.github.io agrees (Jun 11
+  / Nov 17, AoE). CORE: portal entry exists at conf-ranks/750 but portal.core.edu.au
+  blocked fetches (robots.txt), so A* value is via ivySCI mirror and the system edition
+  is unverified; sibling venues fetched from the portal show A* at ICORE2026. Acceptance
+  aggregators disagree slightly (2024: 258/1449 puzhuoliu vs 261/1466 csconfstats).
+  Past-edition cities San Francisco per long-standing venue; exact past dates not
+  fetched, left null.'

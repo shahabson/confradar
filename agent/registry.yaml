@@ -1,0 +1,71 @@
+# Which community feed carries which of our venues, and under which key.
+# Keys: ai_deadlines -> src/data/conferences/{key}.yml in huggingface/ai-deadlines
+#       ccfddl       -> conference/{key}.yml in ccfddl/ccf-deadlines
+#       sec_deadlines-> the `name:` field in sec-deadlines' conferences.yml
+# Venues without any feed (tacl) are simply never proposed against by v1.
+
+feeds:
+  ai_deadlines: https://raw.githubusercontent.com/huggingface/ai-deadlines/main/src/data/conferences/{key}.yml
+  ccfddl: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/{key}.yml
+  sec_deadlines: https://raw.githubusercontent.com/sec-deadlines/sec-deadlines.github.io/master/_data/conferences.yml
+  arr: https://raw.githubusercontent.com/acl-org/aclrollingreview/main/dates.md
+
+venues:
+  acl:            {ai_deadlines: acl,     ccfddl: AI/acl}
+  emnlp:          {ai_deadlines: emnlp,   ccfddl: AI/emnlp}
+  naacl:          {ai_deadlines: naacl,   ccfddl: AI/naacl}
+  eacl:           {ccfddl: AI/eacl}
+  tacl:           {}
+  arr:            {}          # covered by the dedicated ARR source
+  neurips:        {ai_deadlines: neurips, ccfddl: AI/nips}
+  icml:           {ai_deadlines: icml,    ccfddl: AI/icml}
+  iclr:           {ai_deadlines: iclr,    ccfddl: AI/iclr}
+  aistats:        {ai_deadlines: aistats, ccfddl: AI/aistats}
+  uai:            {ai_deadlines: uai,     ccfddl: AI/uai}
+  aaai:           {ai_deadlines: aaai,    ccfddl: AI/aaai}
+  ijcai:          {ai_deadlines: ijcai,   ccfddl: AI/ijcai}
+  kdd:            {ai_deadlines: kdd}     # not in ccf-deadlines at the moment
+  sigir:          {ai_deadlines: sigir,   ccfddl: DB/sigir}
+  thewebconf:     {ai_deadlines: www,     ccfddl: MX/www}
+  ieee-sp:        {sec_deadlines: "S&P (Oakland)",   ccfddl: SC/sp}
+  usenix-security: {sec_deadlines: "USENIX Security", ccfddl: SC/uss}
+  ccs:            {sec_deadlines: "CCS",  ccfddl: SC/ccs}
+  ndss:           {sec_deadlines: "NDSS", ccfddl: SC/ndss}
+  pets:           {sec_deadlines: "PETS", ccfddl: SC/pets}
+  satml:          {sec_deadlines: "SaTML", ccfddl: SC/satml}
+
+# ARR venue-commitment table names -> our slugs (rows with other names are ignored)
+arr_venue_slugs:
+  EMNLP: emnlp
+  EACL: eacl
+  NAACL: naacl
+  ACL: acl
+
+# Official pages the LLM step reads (Phase 4). `year` hints which edition the
+# page describes; `js: true` marks pages that need a headless browser
+# (requires the optional playwright dependency). Update URLs as new edition
+# sites appear — this file is the agent's crawl list.
+official:
+  acl:             [{url: "https://2027.aclweb.org/", year: 2027}]
+  emnlp:           [{url: "https://2026.emnlp.org/", year: 2026}]
+  naacl:           [{url: "https://naacl.org/", year: 2027}]
+  eacl:            [{url: "https://2027.eacl.org/", year: 2027}]
+  tacl:            [{url: "https://direct.mit.edu/tacl/pages/submission-guidelines", year: null}]
+  arr:             [{url: "https://aclrollingreview.org/dates", year: null}]
+  neurips:         [{url: "https://neurips.cc/Conferences/2026/Dates", year: 2026}]
+  icml:            [{url: "https://icml.cc/", year: 2027}]
+  iclr:            [{url: "https://iclr.cc/Conferences/2027/Dates", year: 2027}]
+  aistats:         [{url: "https://aistats.org/", year: 2027}]
+  uai:             [{url: "https://www.auai.org/", year: 2027}]
+  aaai:            [{url: "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/", year: 2027}]
+  ijcai:           [{url: "https://www.ijcai.org/future_conferences", year: 2027}]
+  kdd:             [{url: "https://kdd2027.kdd.org/research-track-call-for-papers/", year: 2027}]
+  sigir:           [{url: "https://sigir2027.org/", year: 2027}]
+  thewebconf:      [{url: "https://acmweb2027.org/important-dates/", year: 2027}]
+  ieee-sp:         [{url: "https://www.sp2027.ieee-security.org/cfpapers.html", year: 2027}]
+  usenix-security: [{url: "https://www.usenix.org/conference/usenixsecurity27/call-for-papers", year: 2027}]
+  ccs:             [{url: "https://www.sigsac.org/ccs/CCS2026/call-for/call-for-papers.html", year: 2026},
+                    {url: "https://www.sigsac.org/ccs/CCS2027/", year: 2027}]
+  ndss:            [{url: "https://www.ndss-symposium.org/ndss2027/submissions/call-for-papers/", year: 2027}]
+  pets:            [{url: "https://petsymposium.org/cfp27.php", year: 2027}]
+  satml:           [{url: "https://satml.org/call-for-papers/", year: 2027}]

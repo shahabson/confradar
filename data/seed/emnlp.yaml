@@ -1,0 +1,147 @@
+slug: emnlp
+acronym: EMNLP
+name: Conference on Empirical Methods in Natural Language Processing
+kind: conference
+field_tags:
+- NLP
+organizer: SIGDAT (ACL Special Interest Group on Linguistic Data and Corpus-based
+  Approaches to NLP), Association for Computational Linguistics
+series_url: https://2026.emnlp.org/
+uses_arr: true
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE (current portal, 2026); via myhuiban mirror
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/424
+editions:
+- label: EMNLP 2026
+  year: 2026
+  city: Budapest
+  country: Hungary
+  start_date: 2026-10-24
+  end_date: 2026-10-29
+  website_url: https://2026.emnlp.org/
+  status: upcoming
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/venues/emnlp/
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Commitment (via ARR May 2026 cycle)
+    cycle_type: arr_commitment
+    abstract_deadline: null
+    submission_deadline: 2026-05-25
+    notification: 2026-08-20
+    camera_ready: 2026-08-30
+    commitment_deadline: 2026-08-02
+    tz_label: AoE
+    cfp_url: https://2026.emnlp.org/
+    status: decided
+    source_url: https://2026.emnlp.org/
+    last_verified: 2026-08-22
+- label: EMNLP 2025
+  year: 2025
+  city: Suzhou
+  country: China
+  start_date: 2025-11-05
+  end_date: 2025-11-09
+  website_url: https://2025.emnlp.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/emnlp-2025/
+  proceedings_published_on: 2025-11-01
+  acceptance:
+  - track: main
+    submissions: 8174
+    accepted: 1811
+    rate: 22.2
+    source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  cycles: []
+- label: EMNLP 2024
+  year: 2024
+  city: Miami
+  country: United States
+  start_date: 2024-11-12
+  end_date: 2024-11-16
+  website_url: https://2024.emnlp.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/emnlp-2024/
+  proceedings_published_on: 2024-11-01
+  acceptance:
+  - track: main
+    submissions: 6105
+    accepted: 1271
+    rate: 20.8
+    source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  cycles: []
+- label: EMNLP 2023
+  year: 2023
+  city: Singapore
+  country: Singapore
+  start_date: 2023-12-06
+  end_date: 2023-12-10
+  website_url: https://2023.emnlp.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/emnlp-2023/
+  proceedings_published_on: 2023-12-01
+  acceptance:
+  - track: main
+    submissions: 4909
+    accepted: 1047
+    rate: 21.3
+    source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  cycles: []
+- label: EMNLP 2022
+  year: 2022
+  city: Abu Dhabi
+  country: United Arab Emirates
+  start_date: 2022-12-07
+  end_date: 2022-12-11
+  website_url: https://2022.emnlp.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/emnlp-2022/
+  proceedings_published_on: 2022-12-01
+  acceptance:
+  - track: main
+    submissions: 4190
+    accepted: 829
+    rate: 19.8
+    source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  cycles: []
+- label: EMNLP 2021
+  year: 2021
+  city: Punta Cana
+  country: Dominican Republic
+  start_date: 2021-11-07
+  end_date: 2021-11-11
+  website_url: https://2021.emnlp.org/
+  status: completed
+  proceedings_venue: ACL Anthology
+  proceedings_url: https://aclanthology.org/events/emnlp-2021/
+  proceedings_published_on: 2021-11-01
+  acceptance:
+  - track: main
+    submissions: 3600
+    accepted: 840
+    rate: 23.3
+    source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  cycles: []
+cycles: []
+sources:
+- https://2026.emnlp.org/
+- https://aclrollingreview.org/dates
+- https://csconfstats.xoveexu.com/conferences/emnlp/
+- https://www.myhuiban.com/conference/424
+notes: 'EMNLP 2026: Budapest (Hungexpo), Oct 24-29, 2026; all deadlines AoE (UTC-12)
+  per official site. Both the ARR March 2026 (submission 2026-03-16) and May 2026
+  (submission 2026-05-25) cycles could feed the EMNLP 2026 commitment (deadline 2026-08-02,
+  now passed; notifications released 2026-08-20; camera-ready due 2026-08-30). Industry
+  track had separate timeline (submission June 16, notification Aug 20). Workshop/tutorial
+  dates TBD as of 2026-08-22. Acceptance counts are main-conference only (Findings
+  excluded); csconfstats notes *ACL submission counts reflect original ARR submissions.
+  No official series-root site; yearly sites (YYYY.emnlp.org) are official. CORE A*
+  via myhuiban mirror; portal.core.edu.au blocks automated fetching (portal page https://portal.core.edu.au/conf-ranks/448/).'

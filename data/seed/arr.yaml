@@ -1,0 +1,74 @@
+slug: arr
+acronym: ARR
+name: ACL Rolling Review
+kind: platform
+field_tags:
+- NLP
+organizer: Association for Computational Linguistics
+series_url: https://aclrollingreview.org/
+uses_arr: true
+rankings: []
+editions: []
+cycles:
+- name: March 2026 cycle (fed EMNLP 2026 / AACL 2026 commitments)
+  cycle_type: direct
+  abstract_deadline: null
+  submission_deadline: 2026-03-16
+  notification: 2026-05-21
+  camera_ready: null
+  commitment_deadline: 2026-08-02
+  tz_label: AoE
+  cfp_url: https://aclrollingreview.org/dates
+  status: closed
+  source_url: https://aclrollingreview.org/dates
+  last_verified: 2026-08-22
+- name: May 2026 cycle (fed EMNLP 2026 / AACL 2026 commitments)
+  cycle_type: direct
+  abstract_deadline: null
+  submission_deadline: 2026-05-25
+  notification: 2026-07-30
+  camera_ready: null
+  commitment_deadline: 2026-08-02
+  tz_label: AoE
+  cfp_url: https://aclrollingreview.org/dates
+  status: closed
+  source_url: https://aclrollingreview.org/dates
+  last_verified: 2026-08-22
+- name: August 2026 cycle (feeds EACL 2027 commitment)
+  cycle_type: direct
+  abstract_deadline: null
+  submission_deadline: 2026-08-03
+  notification: 2026-10-08
+  camera_ready: null
+  commitment_deadline: 2026-10-11
+  tz_label: AoE
+  cfp_url: https://aclrollingreview.org/dates
+  status: open
+  source_url: https://aclrollingreview.org/dates
+  last_verified: 2026-08-22
+- name: October 2026 cycle (feeds NAACL 2027 / COLING 2027 commitments)
+  cycle_type: direct
+  abstract_deadline: null
+  submission_deadline: 2026-10-12
+  notification: null
+  camera_ready: null
+  commitment_deadline: 2026-12-20
+  tz_label: AoE
+  cfp_url: https://aclrollingreview.org/dates
+  status: announced
+  source_url: https://aclrollingreview.org/dates
+  last_verified: 2026-08-22
+sources:
+- https://aclrollingreview.org/dates
+- https://github.com/acl-org/aclrollingreview/blob/main/dates.md
+notes: 'ARR is a centralized review platform, not a conference; papers are reviewed
+  in ARR then committed to ACL-family venues. Since May 2025 ARR runs ~5 ten-week
+  cycles/year, always starting Mondays. ''notification'' above = meta-reviews released
+  date. August 2026 cycle detail: reviews due 2026-09-07, author response 2026-09-14
+  to 2026-09-24, cycle end 2026-10-11. October 2026 cycle: intermediate dates TBA;
+  cycle end 2026-12-20. No 2027 cycles published yet as of 2026-08-22 (ACL 2027 feeder
+  cycles not announced; ACL 2027 ''Final ARR Submission Date'' announced only as ''January
+  2027''). Live site (aclrollingreview.org/dates) states March+May 2026 both fed EMNLP
+  2026/AACL 2026 (commitment 2026-08-02) and October 2026 feeds NAACL 2027 + COLING
+  2027 (commitment 2026-12-20); the GitHub mirror omitted the NAACL/COLING mapping
+  — live site treated as authoritative. tz AoE assumed per ARR/*ACL convention.'

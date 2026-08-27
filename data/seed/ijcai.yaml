@@ -1,0 +1,157 @@
+slug: ijcai
+acronym: IJCAI
+name: International Joint Conference on Artificial Intelligence
+kind: conference
+field_tags:
+- AI
+organizer: International Joint Conferences on Artificial Intelligence Organization
+  (IJCAI Organization)
+series_url: https://www.ijcai.org
+uses_arr: false
+rankings:
+- system: CORE
+  value: A*
+  system_edition: ICORE2026 (value via myhuiban mirror)
+  retrieved_at: 2026-08-22
+  source_url: https://www.myhuiban.com/conference/405
+editions:
+- label: IJCAI 2027
+  year: 2027
+  city: null
+  country: null
+  start_date: null
+  end_date: null
+  website_url: null
+  status: announced
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/all_proceedings
+  proceedings_published_on: null
+  acceptance: []
+  cycles: []
+- label: IJCAI-ECAI 2026
+  year: 2026
+  city: Bremen
+  country: Germany
+  start_date: 2026-08-15
+  end_date: 2026-08-21
+  website_url: https://2026.ijcai.org/
+  status: completed
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/all_proceedings
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 712
+    rate: null
+    source_url: https://2026.ijcai.org/accepted-papers/
+    note: 989 papers accepted across all tracks, 712 in Main Track; total submission
+      count not stated on that page
+  - track: all-tracks
+    submissions: 6342
+    accepted: 858
+    rate: 13.5
+    source_url: https://2026.ijcai.org/press/
+    note: 'official press page: 858 accepted of 6,342 submissions across all tracks
+      (main track alone: 712 accepted)'
+  cycles:
+  - name: Main track
+    cycle_type: direct
+    abstract_deadline: 2026-01-12
+    submission_deadline: 2026-01-19
+    notification: 2026-04-29
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/
+    status: decided
+    source_url: https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/
+    last_verified: 2026-08-22
+- label: IJCAI 2025
+  year: 2025
+  city: Montreal
+  country: Canada
+  start_date: 2025-08-16
+  end_date: 2025-08-22
+  website_url: https://2025.ijcai.org/
+  status: completed
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/proceedings/2025/
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 5806
+    accepted: 1023
+    rate: 17.6
+    source_url: https://x.com/IJCAIconf/status/1957803857347490245
+  cycles: []
+- label: IJCAI 2024
+  year: 2024
+  city: Jeju
+  country: South Korea
+  start_date: 2024-08-03
+  end_date: 2024-08-09
+  website_url: null
+  status: completed
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/all_proceedings
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 5651
+    accepted: 791
+    rate: 14.0
+    source_url: https://x.com/IJCAIconf/status/1957803857347490245
+  cycles: []
+- label: IJCAI 2023
+  year: 2023
+  city: Macau
+  country: China
+  start_date: 2023-08-19
+  end_date: 2023-08-25
+  website_url: null
+  status: completed
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/all_proceedings
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 4566
+    accepted: 643
+    rate: 14.1
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+- label: IJCAI-ECAI 2022
+  year: 2022
+  city: Vienna
+  country: Austria
+  start_date: 2022-07-23
+  end_date: 2022-07-29
+  website_url: null
+  status: completed
+  proceedings_venue: IJCAI Proceedings (ijcai.org)
+  proceedings_url: https://www.ijcai.org/all_proceedings
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: 4535
+    accepted: 679
+    rate: 15.0
+    source_url: https://github.com/lixin4ever/Conference-Acceptance-Rate
+  cycles: []
+cycles: []
+sources:
+- https://www.ijcai.org/future_conferences
+- https://2026.ijcai.org/at-a-glance2/
+- https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/
+- https://2026.ijcai.org/accepted-papers/
+- https://x.com/IJCAIconf/status/1957803857347490245
+- https://github.com/lixin4ever/Conference-Acceptance-Rate
+- https://www.myhuiban.com/conference/405
+notes: 'IJCAI-ECAI 2026 (Bremen) ended 2026-08-21, the day before verification — no
+  next edition has open CFP data yet. IJCAI 2027 host: ijcai.org/future_conferences
+  (fetched 2026-08-22) lists IJCAI-2027 but says hosts of 2027/2028 ''will be announced
+  at preceding conferences''; no city/dates/site published yet. IJCAI 2025/2024 stats
+  from the official @IJCAIconf X post. CORE A* via myhuiban mirror (portal blocks
+  automated fetch); that mirror page oddly shows ''CCF: B'' for its IJCAI 2026 entry
+  — CORE value corroborated but treat mirror with mild caution.'

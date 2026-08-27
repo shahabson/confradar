@@ -1,0 +1,133 @@
+slug: satml
+acronym: SaTML
+name: IEEE Conference on Secure and Trustworthy Machine Learning
+kind: conference
+field_tags:
+- SEC
+- ML
+organizer: IEEE Computer Society (TC on Security and Privacy)
+series_url: https://satml.org/
+uses_arr: false
+rankings: []
+editions:
+- label: IEEE SaTML 2027
+  year: 2027
+  city: Reykjavik
+  country: Iceland
+  start_date: null
+  end_date: null
+  website_url: https://satml.org/
+  status: announced
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/1849652/all-proceedings
+  proceedings_published_on: null
+  acceptance: []
+  cycles:
+  - name: Main cycle
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2026-09-29
+    notification: 2026-12-16
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://satml.org/call-for-papers/
+    status: open
+    source_url: https://satml.org/call-for-papers/
+    last_verified: 2026-08-22
+- label: IEEE SaTML 2026
+  year: 2026
+  city: Munich
+  country: Germany
+  start_date: 2026-03-23
+  end_date: 2026-03-25
+  website_url: https://satml.org/2026/
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/1849652/all-proceedings
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 62
+    rate: null
+    source_url: https://satml.org/2026/accepted-papers/
+    note: 52 research + 6 SoK + 4 position, counted from the official page; submissions
+      not published
+  cycles: []
+- label: IEEE SaTML 2025
+  year: 2025
+  city: Copenhagen
+  country: Denmark
+  start_date: 2025-04-09
+  end_date: 2025-04-11
+  website_url: https://satml.org/2025/
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/10992312/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 53
+    rate: null
+    source_url: https://satml.org/2025/accepted-papers/
+    note: 46 research + 4 SoK + 3 position, counted from the official page; submissions
+      not published
+  cycles: []
+- label: IEEE SaTML 2024
+  year: 2024
+  city: Toronto
+  country: Canada
+  start_date: 2024-04-09
+  end_date: 2024-04-11
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/10516617/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 34
+    rate: null
+    source_url: https://satml.org/2024/accepted-papers/
+    note: 30 research + 4 SoK, counted from the official accepted-papers page; submissions
+      not published
+  cycles: []
+- label: IEEE SaTML 2023
+  year: 2023
+  city: Raleigh
+  country: USA
+  start_date: 2023-02-08
+  end_date: 2023-02-10
+  website_url: null
+  status: completed
+  proceedings_venue: IEEE Xplore
+  proceedings_url: https://ieeexplore.ieee.org/xpl/conhome/10135546/proceeding
+  proceedings_published_on: null
+  acceptance:
+  - track: main
+    submissions: null
+    accepted: 40
+    rate: null
+    source_url: https://satml.org/2023/accepted-papers/
+    note: 35 research + 3 SoK + 2 position, counted from the official accepted-papers
+      page (matches DBLP); submissions not published
+  cycles: []
+cycles: []
+sources:
+- https://satml.org/
+- https://satml.org/call-for-papers/
+- https://satml.org/past/
+- https://satml.org/2026/
+- https://sec-deadlines.github.io/
+notes: 'First held 2023, so only 4 completed editions exist. 2027: Reykjavik, Iceland,
+  dates announced only as ''Early May, 2027'' — start/end left null. Single submission
+  cycle; CFP timeline also includes early-reject 2026-11-04, interactive discussion/revision
+  2026-11-25 to 2026-12-09, and revisions due 2027-01-21 (final decision 2026-12-16);
+  no separate abstract or camera-ready date stated. The archived /2026/ page still
+  says ''looking for a host for SaTML 2027'' — stale text superseded by the current
+  homepage. No acceptance statistics published on pages fetched; none in the security
+  aggregators used. No CORE entry found for SaTML — rankings empty. sec-deadlines
+  agrees: Sep 29 2026 AoE, Reykjavik.'

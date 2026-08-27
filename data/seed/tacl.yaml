@@ -1,0 +1,37 @@
+slug: tacl
+acronym: TACL
+name: Transactions of the Association for Computational Linguistics
+kind: journal
+field_tags:
+- NLP
+organizer: Association for Computational Linguistics (ACL-sponsored journal, published
+  by MIT Press)
+series_url: https://transacl.org/
+uses_arr: false
+rankings: []
+editions: []
+cycles:
+- name: Rolling submission (monthly, due the 1st)
+  cycle_type: journal_rolling
+  abstract_deadline: null
+  submission_deadline: null
+  notification: null
+  camera_ready: null
+  commitment_deadline: null
+  tz_label: Honolulu
+  cfp_url: https://direct.mit.edu/tacl/pages/submission-guidelines
+  status: open
+  source_url: https://direct.mit.edu/tacl/pages/submission-guidelines
+  last_verified: 2026-08-22
+sources:
+- https://transacl.org/
+- https://direct.mit.edu/tacl/pages/submission-guidelines
+- https://aclanthology.org/venues/tacl/
+notes: 'Journal, not a conference — no editions. Mechanics per MIT Press submission
+  guidelines: ''The next submission deadline for TACL is the first (1st) of the next
+  month in the calendar, by 11:59pm Honolulu time'' — submissions batched monthly,
+  no advantage to early submission; reviews due 3 weeks after review request; action-editor
+  decision ~7 days after reviews; timeline not guaranteed. Published by MIT Press
+  (https://direct.mit.edu/tacl); also archived in the ACL Anthology (https://aclanthology.org/venues/tacl/).
+  TACL papers can be presented at ACL conferences. No sourced acceptance-rate statistics
+  found — omitted. Journal, so no CORE conference rank (rankings intentionally empty).'
