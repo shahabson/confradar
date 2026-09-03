@@ -103,7 +103,10 @@ def collect_facts(only: set[str] | None, errors: list[str]) -> list:
                 text = _fetch_xml(f"{year}.{cfg['code']}")
                 if text is not None:
                     try:
-                        facts.extend(anthology.parse_collection(text, slug, year))
+                        if cfg.get("journal"):
+                            facts.extend(anthology.parse_journal(text, slug, year, today))
+                        else:
+                            facts.extend(anthology.parse_collection(text, slug, year))
                         feeds_ok += 1
                     except Exception as exc:  # noqa: BLE001
                         errors.append(f"anthology/{slug}/{year}: {exc}")

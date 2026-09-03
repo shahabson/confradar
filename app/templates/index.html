@@ -84,7 +84,7 @@
       {% if r.event and r.event.start_date %}
         <div class="ev-dates">{{ r.event.start_date | drange(r.event.end_date) }}</div>
         <div class="ev-city">{{ r.event.city or '' }}</div>
-      {% elif r.event %}
+      {% elif r.event and conf.kind == "conference" %}
         <div class="ev-dates">{{ r.event.label }}</div>
         <div class="ev-city">dates TBA</div>
       {% endif %}

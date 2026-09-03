@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<collection id="2025.tacl">
+  <volume id="1" type="journal">
+    <meta>
+      <booktitle>Transactions of the Association for Computational Linguistics, Volume 13</booktitle>
+      <publisher>MIT Press</publisher>
+      <address>Cambridge, MA</address>
+      <year>2025</year>
+      <venue>tacl</venue>
+      <journal-volume>13</journal-volume>
+    </meta>
+    <paper id="1"><title>T1</title></paper>
+    <paper id="2"><title>T2</title></paper>
+    <paper id="3"><title>T3</title></paper>
+  </volume>
+</collection>

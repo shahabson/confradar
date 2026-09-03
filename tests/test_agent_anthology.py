@@ -1,4 +1,5 @@
 """ACL Anthology source: parsing, diffing, and applying its proposal types."""
+import json
 from datetime import date
 from pathlib import Path
 
@@ -30,13 +31,21 @@ def test_parse_collection_proceedings_and_main_count():
     p = proc[0]
     assert p.data["proceedings_url"] == "https://aclanthology.org/volumes/2026.eacl-long/"
     assert p.data["proceedings_venue"] == "ACL Anthology"
-    assert p.data["proceedings_published_on"] == date(2026, 3, 1)
+    # exact release day from the volume's ingest-date, not the nominal month
+    assert p.data["proceedings_published_on"] == date(2026, 3, 5)
     assert p.source == "official:aclanthology"
 
     s = stat[0]
     # long (3) + short (2); the demo volume must NOT be counted
     assert s.data == {"track": "main", "accepted": 5,
                       "note": "papers in ACL Anthology volume(s) 2026.eacl-long+short"}
+
+
+def test_release_date_falls_back_to_month_without_ingest_date():
+    xml = EACL_XML.replace(' ingest-date="2026-03-05"', "")
+    facts = anthology.parse_collection(xml, "eacl", 2026)
+    p = [f for f in facts if f.kind == "proceedings"][0]
+    assert p.data["proceedings_published_on"] == date(2026, 3, 1)
 
 
 def test_parse_findings_counts_only_the_requested_venue():
@@ -134,6 +143,76 @@ def test_diff_ignores_ancient_years():
     conf.editions[0].year = 2020
     facts = anthology.parse_collection(EACL_XML, "eacl", 2020)
     assert build_drafts(facts, {"eacl": conf}, TODAY) == []
+
+
+# --- TACL (journal volumes) ------------------------------------------------
+
+TACL_XML = (FIX / "anthology_2025.tacl.xml").read_text()
+
+
+def _tacl(**edition_kwargs) -> Conference:
+    conf = Conference(slug="tacl", acronym="TACL", name="TACL", kind="journal",
+                      field_tags=["NLP"], is_active=True)
+    if edition_kwargs:
+        conf.editions.append(Edition(conference=conf, **edition_kwargs))
+    return conf
+
+
+def test_parse_journal_completed_year_carries_article_count():
+    facts = anthology.parse_journal(TACL_XML, "tacl", 2025, today=date(2026, 9, 3))
+    assert len(facts) == 1
+    d = facts[0].data
+    assert d["proceedings_url"] == "https://aclanthology.org/volumes/2025.tacl-1/"
+    assert d["journal_volume"] == "13"
+    assert d["track"] == "articles" and d["accepted"] == 3
+
+
+def test_parse_journal_current_year_has_no_count_yet():
+    facts = anthology.parse_journal(TACL_XML, "tacl", 2025, today=date(2025, 9, 3))
+    assert "accepted" not in facts[0].data  # volume still filling
+
+
+def test_diff_proposes_new_volume_edition_with_bundled_stat():
+    conf = _tacl()
+    facts = anthology.parse_journal(TACL_XML, "tacl", 2025, today=TODAY)
+    drafts = build_drafts(facts, {"tacl": conf}, TODAY)
+    assert len(drafts) == 1 and drafts[0].field == "new_edition"
+    payload = json.loads(drafts[0].new_value)
+    assert payload["label"] == "TACL 2025 (Vol. 13)"
+    assert payload["status"] == "completed"
+    assert payload["proceedings_venue"] == "ACL Anthology"
+    assert payload["stat"] == {"track": "articles", "accepted": 3,
+                               "note": "articles in ACL Anthology volume 2025.tacl-1"}
+
+
+def test_diff_fills_existing_volume_edition():
+    conf = _tacl(label="TACL 2025 (Vol. 13)", year=2025, status="completed")
+    facts = anthology.parse_journal(TACL_XML, "tacl", 2025, today=TODAY)
+    drafts = build_drafts(facts, {"tacl": conf}, TODAY)
+    assert {d.field for d in drafts} == {"proceedings_url", "proceedings_venue", "new_stat"}
+
+
+def test_approve_new_edition_creates_volume_and_stat(db_session):
+    conf = Conference(slug="tacl", acronym="TACL", name="TACL", kind="journal",
+                      field_tags=["NLP"], is_active=True)
+    db_session.add(conf)
+    db_session.commit()
+    payload = {"label": "TACL 2025 (Vol. 13)", "year": 2025, "status": "completed",
+               "proceedings_url": "https://aclanthology.org/volumes/2025.tacl-1/",
+               "proceedings_venue": "ACL Anthology",
+               "stat": {"track": "articles", "accepted": 3, "note": "counted"}}
+    p = Proposal(entity_ref=f"conference:{conf.id}", field="new_edition",
+                 new_value=json.dumps(payload, sort_keys=True),
+                 source_url="https://aclanthology.org/volumes/2025.tacl-1/")
+    db_session.add(p)
+    db_session.commit()
+    approve(db_session, p, actor="agent-test")
+
+    ed = db_session.scalars(select(Edition)).one()
+    assert ed.label == "TACL 2025 (Vol. 13)"
+    assert ed.proceedings_url.endswith("2025.tacl-1/")
+    stat = db_session.scalars(select(AcceptanceStat)).one()
+    assert (stat.track, stat.accepted, stat.rate) == ("articles", 3, None)
 
 
 # --- apply -----------------------------------------------------------------

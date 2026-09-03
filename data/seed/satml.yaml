@@ -8,7 +8,12 @@ field_tags:
 organizer: IEEE Computer Society (TC on Security and Privacy)
 series_url: https://satml.org/
 uses_arr: false
-rankings: []
+rankings:
+- system: CORE
+  value: N
+  system_edition: community feeds 2026
+  retrieved_at: 2026-09-03
+  source_url: https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/SC/satml.yml
 editions:
 - label: IEEE SaTML 2027
   year: 2027

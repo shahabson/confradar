@@ -31,14 +31,14 @@ editions:
     cycle_type: direct
     abstract_deadline: 2026-07-21
     submission_deadline: 2026-07-28
-    notification: 2026-11-30
+    notification: 2026-09-24
     camera_ready: 2026-12-14
     commitment_deadline: null
     tz_label: AoE
     cfp_url: https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
     status: closed
-    source_url: https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
-    last_verified: 2026-08-22
+    source_url: https://aaai.org/conference/aaai/aaai-27/
+    last_verified: 2026-09-03
 - label: AAAI 2026 (AAAI-26)
   year: 2026
   city: Singapore

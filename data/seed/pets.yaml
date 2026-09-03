@@ -75,6 +75,18 @@ editions:
     status: announced
     source_url: https://petsymposium.org/cfp27.php
     last_verified: 2026-08-22
+  - name: cycle 1 (year 2027)
+    cycle_type: direct
+    abstract_deadline: null
+    submission_deadline: 2027-05-31
+    notification: null
+    camera_ready: null
+    commitment_deadline: null
+    tz_label: AoE
+    cfp_url: https://www.petsymposium.org/cfp27.php
+    status: announced
+    source_url: https://www.petsymposium.org/cfp27.php
+    last_verified: 2026-09-03
 - label: PETS 2026
   year: 2026
   city: Calgary

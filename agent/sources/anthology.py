@@ -6,7 +6,8 @@ file per collection: `{year}.{code}.xml` holds the venue's own volumes, and
 (volume id == venue code). From those files we derive, per edition:
 
 - proceedings facts: the main-volume URL on aclanthology.org, the publisher
-  venue ("ACL Anthology"), and the publication month;
+  venue ("ACL Anthology"), and the release date — the volume's `ingest-date`
+  (the exact day it went online) when present, else the nominal month;
 - accepted-paper counts: papers in the main volumes ("long"+"short", or
   "main"/"1"), and in the venue's Findings volume — a citable *accepted*
   number. The Anthology never knows submission counts, so no rate is ever
@@ -50,6 +51,18 @@ def _paper_count(vol: ET.Element) -> int:
     return sum(1 for p in vol.findall("paper") if p.get("id") != "0")
 
 
+def _earliest_ingest(vols) -> date | None:
+    """min ingest-date over the given volumes — the day proceedings appeared."""
+    days = []
+    for vol in vols:
+        raw = vol.get("ingest-date") or ""
+        try:
+            days.append(date.fromisoformat(raw))
+        except ValueError:
+            continue
+    return min(days) if days else None
+
+
 def parse_collection(xml_text: str, slug: str, year: int) -> list[Fact]:
     """Facts from a venue's own collection file ({year}.{code}.xml)."""
     root = ET.fromstring(xml_text)
@@ -73,7 +86,10 @@ def parse_collection(xml_text: str, slug: str, year: int) -> list[Fact]:
     except ValueError:
         meta_year = year
     data: dict = {"proceedings_url": url, "proceedings_venue": "ACL Anthology"}
-    if month:
+    released = _earliest_ingest(v for _, v in main_vols)
+    if released is not None:
+        data["proceedings_published_on"] = released  # exact day it went online
+    elif month:
         data["proceedings_published_on"] = date(meta_year, month, 1)
     facts.append(Fact(slug=slug, kind="proceedings", source=SOURCE,
                       source_url=url, year=year, data=data))
@@ -87,6 +103,31 @@ def parse_collection(xml_text: str, slug: str, year: int) -> list[Fact]:
                   "note": f"papers in ACL Anthology volume(s) {coll_id}-{vols}"},
         ))
     return facts
+
+
+def parse_journal(xml_text: str, slug: str, year: int, today: date) -> list[Fact]:
+    """One fact per journal volume-year (TACL): the volume link plus — for
+    COMPLETED years only, since the current volume keeps filling — the number
+    of articles published. Emitted as kind 'journal_volume'; the diff turns it
+    into a new-edition proposal (volume row) or fills an existing one."""
+    root = ET.fromstring(xml_text)
+    coll_id = root.get("id") or ""
+    vol = root.find("volume")
+    if vol is None:
+        return []
+    vid = vol.get("id") or "1"
+    meta = vol.find("meta")
+    jvol = (meta.findtext("journal-volume") or "").strip() if meta is not None else ""
+    url = volume_url(coll_id, vid)
+    data: dict = {"proceedings_url": url, "proceedings_venue": "ACL Anthology",
+                  "journal_volume": jvol or None}
+    if year < today.year:
+        n = _paper_count(vol)
+        if n:
+            data.update(track="articles", accepted=n,
+                        note=f"articles in ACL Anthology volume {coll_id}-{vid}")
+    return [Fact(slug=slug, kind="journal_volume", source=SOURCE,
+                 source_url=url, year=year, data=data)]
 
 
 def parse_findings(xml_text: str, slug: str, year: int, code: str) -> list[Fact]:

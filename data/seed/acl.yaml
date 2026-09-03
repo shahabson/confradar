@@ -49,7 +49,7 @@ editions:
   status: completed
   proceedings_venue: ACL Anthology
   proceedings_url: https://aclanthology.org/events/acl-2026/
-  proceedings_published_on: 2026-07-01
+  proceedings_published_on: 2026-06-22
   acceptance:
   - track: main
     submissions: 12145

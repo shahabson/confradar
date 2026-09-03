@@ -50,7 +50,7 @@ editions:
   status: completed
   proceedings_venue: ACL Anthology
   proceedings_url: https://aclanthology.org/events/emnlp-2025/
-  proceedings_published_on: 2025-11-01
+  proceedings_published_on: 2025-10-29
   acceptance:
   - track: main
     submissions: 8174

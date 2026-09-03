@@ -42,7 +42,7 @@ def _iso(d: date | None) -> str | None:
 def _relevant(fact: Fact, today: date) -> bool:
     if fact.kind == "rank":
         return True
-    if fact.kind in ("proceedings", "stat"):
+    if fact.kind in ("proceedings", "stat", "journal_volume"):
         # proceedings/accepted facts describe PAST editions by nature — keep a
         # small recency window so ancient editions don't churn
         return fact.year is not None and today.year - 2 <= fact.year <= today.year + 1
@@ -198,6 +198,29 @@ def _stat_draft(fact: Fact, conf: Conference, edition: Edition) -> Draft | None:
     )
 
 
+def _new_journal_edition_draft(fact: Fact, conf: Conference, today: date) -> Draft:
+    """A journal volume-year with no edition row yet: one proposal creating the
+    edition (volume link included) and, for completed years, its article count."""
+    jvol = fact.data.get("journal_volume")
+    label = f"{conf.acronym} {fact.year}" + (f" (Vol. {jvol})" if jvol else "")
+    payload: dict = {
+        "label": label, "year": fact.year,
+        "status": "completed" if fact.year < today.year else "upcoming",
+        "proceedings_url": fact.data.get("proceedings_url"),
+        "proceedings_venue": fact.data.get("proceedings_venue"),
+    }
+    if fact.data.get("accepted"):
+        payload["stat"] = {"track": fact.data.get("track", "articles"),
+                           "accepted": fact.data["accepted"],
+                           "note": fact.data.get("note")}
+    return Draft(
+        entity_ref=f"conference:{conf.id}", field="new_edition",
+        old_value=None, new_value=json.dumps(payload, sort_keys=True),
+        context=f"{conf.acronym} · new volume {fact.year}",
+        sources=[fact.source], source_urls=[fact.source_url],
+    )
+
+
 def _new_cycle_draft(fact: Fact, conf: Conference, edition: Edition | None) -> Draft | None:
     dates = {f: _iso(fact.data.get(f)) for f in CYCLE_FIELDS if isinstance(fact.data.get(f), date)}
     if not dates:
@@ -272,6 +295,16 @@ def build_drafts(facts: list[Fact], conferences: dict[str, Conference], today: d
                 d = _stat_draft(fact, conf, edition)
                 if d is not None:
                     drafts.append(d)
+        elif fact.kind == "journal_volume":
+            edition = _edition_for(conf, fact.year)
+            if edition is None:
+                drafts.append(_new_journal_edition_draft(fact, conf, today))
+            else:
+                drafts.extend(_proceedings_drafts(fact, conf, edition))
+                if fact.data.get("accepted"):
+                    d = _stat_draft(fact, conf, edition)
+                    if d is not None:
+                        drafts.append(d)
         elif fact.kind == "cycle":
             edition = _edition_for(conf, fact.year)
             cycle = _match_cycle(fact, _candidate_cycles(conf, edition))

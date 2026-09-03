@@ -33,7 +33,7 @@
 {% if conf.kind == "journal" %}
 <div class="callout">
   <span class="kicker">Why this page looks different</span>
-  <span>{{ conf.acronym }} is a <strong>journal</strong>, not a conference: submissions are reviewed on a rolling basis, so there are no yearly editions, event dates or camera-ready deadlines — and, like most journals, it does not publish acceptance statistics, so no rate is shown anywhere on this site. The submission rhythm is in the cycles below; accepted papers can be presented at ACL-family conferences.</span>
+  <span>{{ conf.acronym }} is a <strong>journal</strong>, not a conference: submissions are reviewed on a rolling basis, so there are no event dates or camera-ready deadlines — and, like most journals, it does not publish acceptance statistics, so no rate is shown anywhere on this site. Papers appear continuously in yearly volumes{% if editions %} (listed below with their article counts){% endif %}; the submission rhythm is in the cycles table, and accepted papers can be presented at ACL-family conferences.</span>
 </div>
 {% endif %}
 
@@ -98,17 +98,19 @@
   {% endif %}
   {% if editions %}
   <div class="card-surface">
-    <div class="section-head"><h4>Editions</h4></div>
+    <div class="section-head"><h4>{{ "Volumes" if conf.kind == "journal" else "Editions" }}</h4></div>
     <table class="table">
-      <thead><tr><th>Year</th><th>Dates</th><th>Location</th><th class="num">Acc. rate</th><th>Proceedings</th></tr></thead>
+      <thead><tr><th>Year</th>{% if conf.kind != "journal" %}<th>Dates</th><th>Location</th>{% endif %}<th class="num">{{ "Articles" if conf.kind == "journal" else "Acc. rate" }}</th><th>Proceedings</th></tr></thead>
       <tbody>
       {% for e in editions %}
         {% set stat = (e.acceptance_stats | selectattr("track", "equalto", track) | list | first) if track else none %}
         <tr>
           <td class="num"><strong>{{ e.year }}</strong></td>
+          {% if conf.kind != "journal" %}
           <td class="num">{{ e.start_date | drange(e.end_date) if e.start_date else "TBA" }}</td>
           <td>{{ e.city or "—" }}</td>
-          <td class="num">{% if stat and stat.rate is not none %}<span title="{{ stat.accepted }}/{{ stat.submissions }}">{{ "%.1f" | format(stat.rate) }}%</span>{% else %}—{% endif %}</td>
+          {% endif %}
+          <td class="num">{% if stat and stat.rate is not none %}<span title="{{ stat.accepted }}/{{ stat.submissions }}">{{ "%.1f" | format(stat.rate) }}%</span>{% elif stat and stat.accepted is not none %}<span title="{{ stat.note or 'accepted/published papers — no submission count released, so no rate' }}">{{ stat.accepted }} papers</span>{% else %}—{% endif %}</td>
           <td>
             {% if e.proceedings_url %}<a href="{{ e.proceedings_url | safe_url }}" target="_blank" rel="noopener">{{ e.proceedings_venue or "link" }}</a>{% elif e.proceedings_venue %}<span class="muted">{{ e.proceedings_venue }}</span>{% else %}—{% endif %}
             {% if e.proceedings_published_on %}<span class="muted"> · {{ e.proceedings_published_on | pmonth }}</span>{% endif %}

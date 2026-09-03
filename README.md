@@ -85,8 +85,11 @@ The agent keeps the deadline/date data fresh. It has two layers:
 3. **ACL Anthology (free, no key)** — for the *ACL venues, reads the
    Anthology's authoritative metadata repo
    ([acl-org/acl-anthology](https://github.com/acl-org/acl-anthology)) and
-   proposes proceedings links, publication months, and **accepted**-paper
-   counts for the main and Findings tracks. The Anthology never publishes
+   proposes proceedings links, release dates (the exact day a volume went
+   online, from its `ingest-date`), and **accepted**-paper counts for the
+   main and Findings tracks. For TACL it maps each yearly Anthology volume
+   to a "Volumes" row on the journal's page — volume link plus article count
+   (counted only once a year's volume is complete). The Anthology never publishes
    submission counts, so this can never invent an acceptance rate; small
    count drifts (withdrawn papers) and equivalent existing links are
    auto-suppressed so only genuine gaps reach the queue.

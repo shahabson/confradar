@@ -30,16 +30,16 @@ editions:
   cycles:
   - name: Research & Industry track
     cycle_type: direct
-    abstract_deadline: 2026-10-11
+    abstract_deadline: 2026-10-18
     submission_deadline: 2026-10-18
-    notification: 2026-12-10
+    notification: 2027-01-04
     camera_ready: 2027-01-31
     commitment_deadline: null
     tz_label: AoE
     cfp_url: https://acmweb2027.org/important-dates/
     status: announced
-    source_url: https://acmweb2027.org/important-dates/
-    last_verified: 2026-08-22
+    source_url: https://www2027.thewebconf.org/
+    last_verified: 2026-09-03
 - label: The Web Conference 2026
   year: 2026
   city: Dubai

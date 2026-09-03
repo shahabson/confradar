@@ -48,6 +48,14 @@ def test_static_assets_cache_busted(client):
     assert f'/static/app.js?v={m.group(1)}' in html
 
 
+def test_accepted_only_stats_render_on_edition_table(client):
+    """SaTML publishes accepted counts but no submissions — show the count,
+    never a rate."""
+    page = client.get("/conference/satml").text
+    assert "62 papers" in page  # SaTML 2026 accepted count
+    assert "papers</span>" in page
+
+
 def test_collect_shapes(client):
     from app.db import get_session
     from app.main import app

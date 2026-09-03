@@ -98,15 +98,26 @@ def approve(session: Session, proposal: Proposal, actor: str = "ahmad") -> None:
             ))
         elif proposal.field == "new_edition":
             payload = json.loads(proposal.new_value)
-            session.add(Edition(
+            new_ed = Edition(
                 conference=conf,
                 label=payload["label"], year=int(payload["year"]),
                 city=payload.get("city"), country=payload.get("country"),
                 start_date=date.fromisoformat(payload["start_date"]) if payload.get("start_date") else None,
                 end_date=date.fromisoformat(payload["end_date"]) if payload.get("end_date") else None,
                 website_url=payload.get("website_url"),
+                proceedings_url=payload.get("proceedings_url"),
+                proceedings_venue=payload.get("proceedings_venue"),
+                proceedings_published_on=date.fromisoformat(payload["proceedings_published_on"]) if payload.get("proceedings_published_on") else None,
                 status=payload.get("status", "announced"),
-            ))
+            )
+            session.add(new_ed)
+            st = payload.get("stat")
+            if st:  # journal volumes bundle their article count
+                session.add(AcceptanceStat(
+                    edition=new_ed, track=st.get("track", "articles"),
+                    accepted=int(st["accepted"]), submissions=None, rate=None,
+                    source_url=proposal.source_url, note=st.get("note"),
+                ))
         else:
             raise ValueError(f"unexpected conference field {proposal.field}")
     else:
