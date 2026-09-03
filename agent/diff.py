@@ -42,6 +42,10 @@ def _iso(d: date | None) -> str | None:
 def _relevant(fact: Fact, today: date) -> bool:
     if fact.kind == "rank":
         return True
+    if fact.kind in ("proceedings", "stat"):
+        # proceedings/accepted facts describe PAST editions by nature — keep a
+        # small recency window so ancient editions don't churn
+        return fact.year is not None and today.year - 2 <= fact.year <= today.year + 1
     if fact.year is not None and fact.year < today.year:
         return False
     dates = [v for v in fact.data.values() if isinstance(v, date)]
@@ -132,6 +136,68 @@ def _edition_drafts(fact: Fact, conf: Conference, edition: Edition, today: date)
     return out
 
 
+PROCEEDINGS_FIELDS = ("proceedings_url", "proceedings_venue", "proceedings_published_on")
+
+
+def _proceedings_drafts(fact: Fact, conf: Conference, edition: Edition) -> list[Draft]:
+    out = []
+    ctx = f"{conf.acronym} · {edition.label} · proceedings"
+    for f in PROCEEDINGS_FIELDS:
+        new = fact.data.get(f)
+        if new is None:
+            continue
+        old = getattr(edition, f)
+        if f == "proceedings_url" and old and "aclanthology.org" in str(old):
+            continue  # an existing Anthology link (event or volume page) is fine
+        if f == "proceedings_published_on":
+            # both sides are month-grain in practice — same month = no change
+            if old is not None and isinstance(new, date) and (old.year, old.month) == (new.year, new.month):
+                continue
+            new_s, old_s = new.isoformat(), _iso(old)
+        else:
+            new_s = str(new).rstrip("/")
+            old_s = str(old).rstrip("/") if old else None
+            if old_s == new_s:
+                continue
+        if old_s == new_s:
+            continue
+        out.append(Draft(
+            entity_ref=f"edition:{edition.id}", field=f,
+            old_value=old_s, new_value=new_s,
+            context=ctx, sources=[fact.source], source_urls=[fact.source_url],
+        ))
+    return out
+
+
+def _stat_draft(fact: Fact, conf: Conference, edition: Edition) -> Draft | None:
+    track = fact.data.get("track") or "main"
+    accepted = fact.data.get("accepted")
+    if not isinstance(accepted, int) or accepted <= 0:
+        return None
+    ctx = f"{conf.acronym} · {edition.label} · {track} accepted"
+    stat = next((s for s in edition.acceptance_stats if s.track == track), None)
+    if stat is None:
+        payload = {"track": track, "accepted": accepted, "note": fact.data.get("note")}
+        return Draft(
+            entity_ref=f"edition:{edition.id}", field="new_stat",
+            old_value=None, new_value=json.dumps(payload, sort_keys=True),
+            context=ctx, sources=[fact.source], source_urls=[fact.source_url],
+        )
+    if stat.accepted == accepted:
+        return None
+    if stat.accepted is not None and abs(accepted - stat.accepted) <= max(3, 0.03 * stat.accepted):
+        # papers *published* in the Anthology run a touch below papers
+        # *accepted* (withdrawals) — a small drift is expected, not an error
+        return None
+    return Draft(
+        entity_ref=f"stat:{stat.id}", field="accepted",
+        old_value=str(stat.accepted) if stat.accepted is not None else None,
+        new_value=str(accepted),
+        context=ctx, sources=[fact.source], source_urls=[fact.source_url],
+        evidence=fact.data.get("note"),
+    )
+
+
 def _new_cycle_draft(fact: Fact, conf: Conference, edition: Edition | None) -> Draft | None:
     dates = {f: _iso(fact.data.get(f)) for f in CYCLE_FIELDS if isinstance(fact.data.get(f), date)}
     if not dates:
@@ -196,6 +262,16 @@ def build_drafts(facts: list[Fact], conferences: dict[str, Conference], today: d
                 drafts.append(_new_edition_draft(fact, conf))
             else:
                 drafts.extend(_edition_drafts(fact, conf, edition, today))
+        elif fact.kind == "proceedings":
+            edition = _edition_for(conf, fact.year)
+            if edition is not None:
+                drafts.extend(_proceedings_drafts(fact, conf, edition))
+        elif fact.kind == "stat":
+            edition = _edition_for(conf, fact.year)
+            if edition is not None:
+                d = _stat_draft(fact, conf, edition)
+                if d is not None:
+                    drafts.append(d)
         elif fact.kind == "cycle":
             edition = _edition_for(conf, fact.year)
             cycle = _match_cycle(fact, _candidate_cycles(conf, edition))

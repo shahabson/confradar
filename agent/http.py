@@ -25,6 +25,8 @@ OFFLINE_MAP = {
         "sec-deadlines.github.io/_data/conferences.yml",
     "raw.githubusercontent.com/acl-org/aclrollingreview/main/dates.md":
         "aclrollingreview/dates.md",
+    "raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/":
+        "acl-anthology/data/xml/",
 }
 
 

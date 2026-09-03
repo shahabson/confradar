@@ -82,6 +82,12 @@ editions:
     accepted: 226
     rate: 20.3
     source_url: https://openaccept.org/c/ai/eacl/
+  - track: findings
+    submissions: null
+    accepted: 158
+    rate: null
+    source_url: https://aclanthology.org/volumes/2024.findings-eacl/
+    note: papers in ACL Anthology volume 2024.findings-eacl
   cycles: []
 - label: EACL 2023
   year: 2023

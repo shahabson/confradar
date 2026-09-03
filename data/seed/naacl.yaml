@@ -59,6 +59,12 @@ editions:
     accepted: 719
     rate: 22.6
     source_url: https://openaccept.org/c/ai/naacl/
+  - track: findings
+    submissions: null
+    accepted: 475
+    rate: null
+    source_url: https://aclanthology.org/volumes/2025.findings-naacl/
+    note: papers in ACL Anthology volume 2025.findings-naacl
   cycles: []
 - label: NAACL 2024
   year: 2024
@@ -77,6 +83,12 @@ editions:
     accepted: 565
     rate: 23.2
     source_url: https://openaccept.org/c/ai/naacl/
+  - track: findings
+    submissions: null
+    accepted: 296
+    rate: null
+    source_url: https://aclanthology.org/volumes/2024.findings-naacl/
+    note: papers in ACL Anthology volume 2024.findings-naacl
   cycles: []
 - label: NAACL 2022
   year: 2022

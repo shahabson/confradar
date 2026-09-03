@@ -57,6 +57,12 @@ editions:
     accepted: 1811
     rate: 22.2
     source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  - track: findings
+    submissions: null
+    accepted: 1405
+    rate: null
+    source_url: https://aclanthology.org/volumes/2025.findings-emnlp/
+    note: papers in ACL Anthology volume 2025.findings-emnlp
   cycles: []
 - label: EMNLP 2024
   year: 2024
@@ -75,6 +81,12 @@ editions:
     accepted: 1271
     rate: 20.8
     source_url: https://csconfstats.xoveexu.com/conferences/emnlp/
+  - track: findings
+    submissions: null
+    accepted: 1003
+    rate: null
+    source_url: https://aclanthology.org/volumes/2024.findings-emnlp/
+    note: papers in ACL Anthology volume 2024.findings-emnlp
   cycles: []
 - label: EMNLP 2023
   year: 2023

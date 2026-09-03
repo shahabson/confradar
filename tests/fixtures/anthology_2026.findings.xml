@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<collection id="2026.findings">
+  <volume id="eacl" type="proceedings">
+    <meta>
+      <booktitle>Findings of the Association for Computational Linguistics: EACL 2026</booktitle>
+      <publisher>Association for Computational Linguistics</publisher>
+      <month>March</month>
+      <year>2026</year>
+      <venue>eacl</venue>
+    </meta>
+    <paper id="1"><title>F1</title></paper>
+    <paper id="2"><title>F2</title></paper>
+    <paper id="3"><title>F3</title></paper>
+    <paper id="4"><title>F4</title></paper>
+  </volume>
+  <volume id="emnlp" type="proceedings">
+    <meta>
+      <booktitle>Findings of the Association for Computational Linguistics: EMNLP 2026</booktitle>
+      <month>November</month>
+      <year>2026</year>
+      <venue>emnlp</venue>
+    </meta>
+    <paper id="1"><title>Other venue (must not be counted for EACL)</title></paper>
+  </volume>
+</collection>

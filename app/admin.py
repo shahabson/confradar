@@ -25,7 +25,15 @@ from sqlalchemy.orm import Session
 from app.auth import COOKIE, admin_token as _token, is_admin as _authed
 from app.config import settings
 from app.db import get_session
-from app.models import AgentRun, CfpCycle, ChangeLog, Conference, Edition, Proposal
+from app.models import (
+    AcceptanceStat,
+    AgentRun,
+    CfpCycle,
+    ChangeLog,
+    Conference,
+    Edition,
+    Proposal,
+)
 from app.pages import templates
 from app.queries import load_conferences
 
@@ -100,6 +108,10 @@ def _context(session: Session, p: Proposal) -> str:
             e = session.get(Edition, int(ident))
             if e:
                 return f"{e.conference.acronym} · {e.label}"
+        elif kind == "stat":
+            s = session.get(AcceptanceStat, int(ident))
+            if s:
+                return f"{s.edition.conference.acronym} · {s.edition.label} · {s.track}"
         elif kind == "conference":
             c = session.get(Conference, int(ident))
             if c:

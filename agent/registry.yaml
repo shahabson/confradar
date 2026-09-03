@@ -34,6 +34,20 @@ venues:
   pets:           {sec_deadlines: "PETS", ccfddl: SC/pets}
   satml:          {sec_deadlines: "SaTML", ccfddl: SC/satml}
 
+# ACL Anthology (github.com/acl-org/acl-anthology): the authoritative
+# proceedings metadata for the *ACL venues. One XML file per collection:
+# {year}.{code}.xml holds the venue's own volumes; {year}.findings.xml holds
+# that year's Findings volumes for every venue (volume id == the code).
+# Gives proceedings URL + publication month and ACCEPTED paper counts — never
+# submissions, so no rate is ever derived from it. TACL is not mapped: it is
+# a journal with no editions in our model.
+anthology_xml: https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/{collection}.xml
+anthology:
+  acl:   {code: acl,   findings: true}
+  emnlp: {code: emnlp, findings: true}
+  naacl: {code: naacl, findings: true}
+  eacl:  {code: eacl,  findings: true}
+
 # ARR venue-commitment table names -> our slugs (rows with other names are ignored)
 arr_venue_slugs:
   EMNLP: emnlp

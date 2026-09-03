@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<collection id="2026.eacl">
+  <volume id="long" ingest-date="2026-03-05" type="proceedings">
+    <meta>
+      <booktitle>Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)</booktitle>
+      <publisher>Association for Computational Linguistics</publisher>
+      <address>Athens, Greece</address>
+      <month>March</month>
+      <year>2026</year>
+      <venue>eacl</venue>
+    </meta>
+    <frontmatter>
+      <url hash="aaaa1111">2026.eacl-long.0</url>
+      <bibkey>eacl-2026-long</bibkey>
+    </frontmatter>
+    <paper id="1"><title>Paper One</title></paper>
+    <paper id="2"><title>Paper Two</title></paper>
+    <paper id="3"><title>Paper Three</title></paper>
+  </volume>
+  <volume id="short" type="proceedings">
+    <meta>
+      <booktitle>Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 2: Short Papers)</booktitle>
+      <publisher>Association for Computational Linguistics</publisher>
+      <address>Athens, Greece</address>
+      <month>March</month>
+      <year>2026</year>
+      <venue>eacl</venue>
+    </meta>
+    <paper id="1"><title>Short One</title></paper>
+    <paper id="2"><title>Short Two</title></paper>
+  </volume>
+  <volume id="demo" type="proceedings">
+    <meta>
+      <booktitle>Proceedings of the 18th EACL: System Demonstrations</booktitle>
+      <month>March</month>
+      <year>2026</year>
+      <venue>eacl</venue>
+    </meta>
+    <paper id="1"><title>A Demo (must not be counted)</title></paper>
+  </volume>
+</collection>

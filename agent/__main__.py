@@ -31,7 +31,7 @@ from agent.apply import approve, reject
 from agent.diff import build_drafts, confidence
 from agent.pages import PageState, fetch_page
 from agent.report import write_report
-from agent.sources import ai_deadlines, arr, ccfddl, sec_deadlines
+from agent.sources import ai_deadlines, anthology, arr, ccfddl, sec_deadlines
 from agent.validate import validate_extraction
 
 REGISTRY = yaml.safe_load((Path(__file__).parent / "registry.yaml").read_text())
@@ -77,6 +77,45 @@ def collect_facts(only: set[str] | None, errors: list[str]) -> list:
             feeds_ok += 1
         except Exception as exc:  # noqa: BLE001
             errors.append(f"arr-dates: {exc}")
+
+    # ACL Anthology: proceedings metadata + accepted counts (*ACL venues)
+    anth = {s: cfg for s, cfg in REGISTRY.get("anthology", {}).items()
+            if only is None or s in only}
+    if anth:
+        tmpl = REGISTRY["anthology_xml"]
+        today = date.today()
+        years = range(today.year - anthology.YEARS_BACK, today.year + 1)
+        findings_xml: dict[int, str | None] = {}
+
+        def _fetch_xml(collection: str) -> str | None:
+            """One collection file; a 404 just means 'not ingested yet'."""
+            try:
+                # big files, and missing ones are routine: no snapshot, 1 try
+                return http.fetch(tmpl.format(collection=collection),
+                                  snapshot=False, retries=1, pause=0.5)
+            except Exception as exc:  # noqa: BLE001
+                if "404" not in str(exc):
+                    errors.append(f"anthology/{collection}: {exc}")
+                return None
+
+        for slug, cfg in anth.items():
+            for year in years:
+                text = _fetch_xml(f"{year}.{cfg['code']}")
+                if text is not None:
+                    try:
+                        facts.extend(anthology.parse_collection(text, slug, year))
+                        feeds_ok += 1
+                    except Exception as exc:  # noqa: BLE001
+                        errors.append(f"anthology/{slug}/{year}: {exc}")
+                if cfg.get("findings"):
+                    if year not in findings_xml:
+                        findings_xml[year] = _fetch_xml(f"{year}.findings")
+                    if findings_xml[year] is not None:
+                        try:
+                            facts.extend(anthology.parse_findings(
+                                findings_xml[year], slug, year, cfg["code"]))
+                        except Exception as exc:  # noqa: BLE001
+                            errors.append(f"anthology-findings/{slug}/{year}: {exc}")
 
     return facts, feeds_ok
 

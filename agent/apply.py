@@ -6,7 +6,15 @@ from datetime import date, datetime, timezone
 
 from sqlalchemy.orm import Session
 
-from app.models import CfpCycle, ChangeLog, Conference, Edition, Proposal, RankingSnapshot
+from app.models import (
+    AcceptanceStat,
+    CfpCycle,
+    ChangeLog,
+    Conference,
+    Edition,
+    Proposal,
+    RankingSnapshot,
+)
 
 from agent.facts import CYCLE_FIELDS
 
@@ -38,12 +46,31 @@ def approve(session: Session, proposal: Proposal, actor: str = "ahmad") -> None:
         edition = session.get(Edition, int(ident))
         if edition is None:
             raise ValueError(f"edition {ident} no longer exists")
-        if proposal.field in ("start_date", "end_date"):
+        if proposal.field in ("start_date", "end_date", "proceedings_published_on"):
             setattr(edition, proposal.field, date.fromisoformat(proposal.new_value))
-        elif proposal.field == "city":
-            edition.city = proposal.new_value
+        elif proposal.field in ("city", "proceedings_url", "proceedings_venue"):
+            setattr(edition, proposal.field, proposal.new_value)
+        elif proposal.field == "new_stat":
+            payload = json.loads(proposal.new_value)
+            session.add(AcceptanceStat(
+                edition=edition, track=payload["track"],
+                accepted=int(payload["accepted"]), submissions=None, rate=None,
+                source_url=proposal.source_url, note=payload.get("note"),
+            ))
         else:
             raise ValueError(f"unexpected edition field {proposal.field}")
+
+    elif kind == "stat":
+        stat = session.get(AcceptanceStat, int(ident))
+        if stat is None:
+            raise ValueError(f"acceptance stat {ident} no longer exists")
+        if proposal.field != "accepted":
+            raise ValueError(f"unexpected stat field {proposal.field}")
+        stat.accepted = int(proposal.new_value)
+        if stat.submissions:
+            stat.rate = round(stat.accepted / stat.submissions * 100, 1)
+        if proposal.source_url:
+            stat.source_url = proposal.source_url
 
     elif kind == "conference":
         conf = session.get(Conference, int(ident))
