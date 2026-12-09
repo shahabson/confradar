@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("CONFRADAR_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"),
     )
-    extract_model: str = "claude-sonnet-4-5"  # model for official-page extraction
+    extract_model: str = "claude-sonnet-5-5"  # model for official-page extraction
     verify_model: str | None = None  # model for the official-page check (default: extract_model)
     # What may go live without a click once the official page confirms it:
     auto_apply_new: bool = True       # brand-new facts (empty -> value)
