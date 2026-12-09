@@ -272,6 +272,8 @@ def build_drafts(facts: list[Fact], conferences: dict[str, Conference], today: d
             snaps = [r for r in conf.rankings if r.system == "CORE"]
             current = snaps[-1].value if snaps else None
             new = fact.data.get("core")
+            if new and str(new).strip().lower() in ("n", "unranked", "-"):
+                continue  # feed notation for "not ranked by CORE" — never a proposal
             if new and new != current:
                 drafts.append(Draft(
                     entity_ref=f"conference:{conf.id}", field="core_rank",

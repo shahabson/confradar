@@ -26,8 +26,12 @@ def load_conferences(session: Session) -> list[Conference]:
     return list(session.scalars(stmt).unique())
 
 
+UNRANKED_VALUES = {"n", "unranked", "-", ""}  # feed notations for "no CORE rank"
+
+
 def core_rank(conf: Conference) -> dict | None:
-    snaps = [r for r in conf.rankings if r.system == "CORE"]
+    snaps = [r for r in conf.rankings
+             if r.system == "CORE" and (r.value or "").strip().lower() not in UNRANKED_VALUES]
     if not snaps:
         return None
     snap = snaps[-1]

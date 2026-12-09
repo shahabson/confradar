@@ -145,6 +145,25 @@ def test_diff_ignores_ancient_years():
     assert build_drafts(facts, {"eacl": conf}, TODAY) == []
 
 
+def test_unranked_core_values_never_proposed_or_shown():
+    from app.models import RankingSnapshot
+    from app.queries import core_rank
+    from agent.facts import Fact
+
+    conf = _conf()
+    # feed says "N" (= not ranked) -> no proposal, ever
+    fact = Fact(slug="eacl", kind="rank", source="ccfddl", source_url="u",
+                data={"core": "N"})
+    assert build_drafts([fact], {"eacl": conf}, TODAY) == []
+    # and even if an "N" snapshot exists in the DB, the site shows no badge
+    conf.rankings.append(RankingSnapshot(system="CORE", value="N",
+                                         system_edition="community feeds 2026"))
+    assert core_rank(conf) is None
+    conf.rankings.insert(0, RankingSnapshot(system="CORE", value="A",
+                                            system_edition="ICORE2026"))
+    assert core_rank(conf)["value"] == "A"
+
+
 # --- TACL (journal volumes) ------------------------------------------------
 
 TACL_XML = (FIX / "anthology_2025.tacl.xml").read_text()
