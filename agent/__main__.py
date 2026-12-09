@@ -204,41 +204,46 @@ def cmd_run(args) -> int:
         drafts, rule_notes = verify.apply_rules(drafts, conferences)
         notes.extend(rule_notes)
 
-        pending = set(
-            session.execute(
-                select(Proposal.entity_ref, Proposal.field, Proposal.new_value)
-                .where(Proposal.status == "pending")
-            ).all()
-        )
-        fresh = [d for d in drafts if (d.entity_ref, d.field, d.new_value) not in pending]
-        skipped = len(drafts) - len(fresh)
+        pending = {
+            (p.entity_ref, p.field, p.new_value): p
+            for p in session.scalars(select(Proposal).where(Proposal.status == "pending"))
+        }
+        fresh = [d for d in drafts if d.key not in pending]
+        # proposals still waiting from earlier runs are checked again too, so
+        # the queue never keeps an old "not confirmed" verdict
+        again = [d for d in drafts if d.key in pending]
+        skipped = len(again)
+        checked = fresh + again
 
         # second check: the official page, then the policy
         vclient = None if (args.no_llm or args.no_verify) else extract.get_client()
         verdicts = verify.verify_drafts(
             vclient, settings.verify_model or settings.extract_model,
-            fresh, conferences, page_texts, errors)
+            checked, conferences, page_texts, errors)
         decisions = [verify.decide(d, verdicts[i], settings.auto_apply_new,
                                    settings.auto_apply_changes)
-                     for i, d in enumerate(fresh)]
+                     for i, d in enumerate(checked)]
         if args.no_verify:
-            decisions = ["review"] * len(fresh)
+            decisions = ["review"] * len(checked)
         n_auto = decisions.count("auto")
 
         report_rows = [
             {"context": d.context, "field": d.field, "old": d.old_value,
              "new": d.new_value, "sources": d.sources,
              "confidence": verify.adjusted_confidence(confidence(d), verdicts[i]),
-             "evidence": verify.annotation(d, verdicts[i]), "decision": decisions[i]}
-            for i, d in enumerate(fresh)
+             "evidence": verify.annotation(d, verdicts[i]), "decision": decisions[i],
+             "recheck": i >= len(fresh)}
+            for i, d in enumerate(checked)
         ]
 
         if args.dry_run:
             run_id: int | str = "dry"
-            print(f"[dry run] {len(fresh)} proposal(s): {n_auto} would apply on their own, "
-                  f"{len(fresh) - n_auto} would wait for review ({skipped} already pending):")
+            print(f"[dry run] {len(fresh)} new + {skipped} already pending proposal(s) checked: "
+                  f"{n_auto} would apply on their own, {len(checked) - n_auto} would wait:")
             for r in report_rows:
                 tag = "auto  " if r["decision"] == "auto" else "review"
+                if r["recheck"]:
+                    tag += " (pending)"
                 print(f"  [{tag}] {r['context']} {r['field']}: {r['old'] or '∅'} -> {r['new']}")
                 print(f"           {r['evidence'][:300]}")
         else:
@@ -256,6 +261,11 @@ def cmd_run(args) -> int:
                 )
                 session.add(p)
                 created.append((p, decisions[i]))
+            for j, d in enumerate(again, start=len(fresh)):
+                p = pending[d.key]                       # refresh its verdict
+                p.confidence = report_rows[j]["confidence"]
+                p.evidence_quote = report_rows[j]["evidence"]
+                created.append((p, decisions[j]))
             run.finished_at = datetime.now(timezone.utc)
             run.status = "ok" if not errors else ("ok" if fresh or feeds_ok else "failed")
             run.pages_changed = len(fresh)
