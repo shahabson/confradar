@@ -121,6 +121,46 @@ def apply_rules(drafts: list[Draft], conferences: dict,
     return kept, notes
 
 
+def already_done(session, p) -> bool:
+    """Is what this pending proposal asks for already in the database?
+    (Applied another way: by a later proposal, a merged cycle, a manual edit.)"""
+    from app.models import AcceptanceStat, CfpCycle, Conference, Edition
+
+    kind, _, ident = (p.entity_ref or "").partition(":")
+    try:
+        payload = json.loads(p.new_value) if p.field.startswith("new_") else {}
+        if kind == "edition" and p.field == "new_stat":
+            ed = session.get(Edition, int(ident))
+            return ed is not None and any(s.track == payload.get("track")
+                                          for s in ed.acceptance_stats)
+        if kind in ("cycle", "edition", "stat"):
+            model = {"cycle": CfpCycle, "edition": Edition, "stat": AcceptanceStat}[kind]
+            obj = session.get(model, int(ident))
+            if obj is None or not hasattr(obj, p.field):
+                return False
+            cur = getattr(obj, p.field)
+            if cur is None:
+                return False
+            cur = cur.isoformat() if isinstance(cur, date) else str(cur)
+            return cur.rstrip("/") == str(p.new_value).rstrip("/")
+        if kind == "conference":
+            conf = session.get(Conference, int(ident))
+            if conf is None:
+                return False
+            if p.field == "new_cycle":
+                return any(
+                    c.edition_id == payload.get("edition_id")
+                    and getattr(c, f) is not None
+                    and getattr(c, f).isoformat() == payload.get(f)
+                    for c in conf.cycles
+                    for f in ("submission_deadline", "commitment_deadline"))
+            if p.field == "new_edition":
+                return any(e.year == payload.get("year") for e in conf.editions)
+    except (ValueError, TypeError, KeyError):
+        return False
+    return False
+
+
 # --- 2. what a proposal claims, and whether a quote supports it ---------------
 
 def claim_values(d: Draft) -> list[tuple[str, str]]:

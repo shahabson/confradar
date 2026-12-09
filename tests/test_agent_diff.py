@@ -112,3 +112,21 @@ def test_approve_new_cycle(session):
     session.refresh(ed)
     assert any(c.name == "cycle 2" and c.submission_deadline == date(2027, 2, 1)
                for c in ed.cycles)
+
+
+def test_already_done_closes_covered_proposals(session):
+    from agent.verify import already_done
+    conf = session.scalars(select(Conference)).first()
+    cyc = session.scalars(select(CfpCycle)).first()
+    same = Proposal(entity_ref=f"cycle:{cyc.id}", field="submission_deadline",
+                    old_value=None, new_value="2026-09-09")
+    other = Proposal(entity_ref=f"cycle:{cyc.id}", field="submission_deadline",
+                     old_value=None, new_value="2026-09-16")
+    dup_cycle = Proposal(entity_ref=f"conference:{conf.id}", field="new_cycle", old_value=None,
+                         new_value=json.dumps({"edition_id": cyc.edition_id,
+                                               "submission_deadline": "2026-09-09"}))
+    new_cycle = Proposal(entity_ref=f"conference:{conf.id}", field="new_cycle", old_value=None,
+                         new_value=json.dumps({"edition_id": cyc.edition_id,
+                                               "submission_deadline": "2027-01-15"}))
+    assert already_done(session, same) and already_done(session, dup_cycle)
+    assert not already_done(session, other) and not already_done(session, new_cycle)

@@ -219,6 +219,16 @@ def cmd_run(args) -> int:
             for p in stale:
                 p.evidence_quote = f"Rejected by rule · {p.evidence_quote or ''}"
                 reject(session, p)
+        # ...and ones whose change is already in the database by another route
+        done = [pending.pop(k) for k, p in list(pending.items())
+                if verify.already_done(session, p)]
+        if done:
+            notes.append(f"{len(done)} pending proposal(s) {'would be ' if args.dry_run else ''}"
+                         "closed: the change is already in the database")
+        if done and not args.dry_run:
+            for p in done:
+                p.evidence_quote = f"Already in the database · {p.evidence_quote or ''}"
+                reject(session, p)
         fresh = [d for d in drafts if d.key not in pending]
         # proposals still waiting from earlier runs are checked again too, so
         # the queue never keeps an old "not confirmed" verdict
