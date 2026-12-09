@@ -7,7 +7,7 @@ services:
   web:
     build: ..
     env_file: ../.env
-    user: "1000:1000"
+    user: "1009:1009"
     volumes:
       - ..:/app
     restart: unless-stopped
@@ -29,7 +29,7 @@ services:
   agent:
     build: ..
     env_file: ../.env
-    user: "1000:1000"
+    user: "1009:1009"
     volumes:
       - ..:/app
     command: ["python", "-m", "agent", "run"]
