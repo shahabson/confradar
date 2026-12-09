@@ -320,6 +320,10 @@ h1, h2, h3, h4 { line-height: 1.15; margin: 0; }
 .prop-change .old { color: var(--muted); text-decoration: line-through; }
 .prop-change .payload { font-size: 11.5px; background: var(--n100); padding: 2px 6px; word-break: break-all; }
 .prop-meta { font-size: 11.5px; margin-top: 4px; }
+.verdict { font-size: 11.5px; font-weight: 700; margin-top: 6px; }
+.verdict-ok { color: #1a7f37; }
+.verdict-bad { color: var(--accent-700); }
+.verdict-unknown { color: var(--muted); }
 .prop-actions { display: flex; gap: 8px; flex-shrink: 0; }
 .prop-actions form { margin: 0; }
 .login-form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }

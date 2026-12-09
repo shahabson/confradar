@@ -1,7 +1,7 @@
 """ConfRadar update agent v1 — community-feed sync into a review queue.
 
 Usage:
-  python -m agent run [--dry-run] [--only acl,ccs] [--offline DIR]
+  python -m agent run [--dry-run] [--only acl,ccs] [--offline DIR] [--no-verify]
   python -m agent review
 
 run: fetch feeds -> extract facts -> diff against the DB -> pending proposals.
@@ -9,6 +9,10 @@ run: fetch feeds -> extract facts -> diff against the DB -> pending proposals.
      --only      restrict to specific venue slugs (comma-separated)
      --offline   read feeds from a local directory of cloned repos instead of
                  the network (see agent/http.py OFFLINE_MAP)
+     Every proposal is then checked against the venue's official page
+     (agent/verify.py). Confirmed brand-new facts are applied on their own;
+     everything else waits in the review queue, with the check's verdict.
+     --no-verify skip that check; nothing is applied on its own
 review: approve/reject pending proposals from the terminal.
 """
 from __future__ import annotations
@@ -22,11 +26,12 @@ import yaml
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.db import engine
 from app.models import AgentRun, Proposal
 from app.queries import load_conferences
 
-from agent import extract, http
+from agent import extract, http, verify
 from agent.apply import approve, reject
 from agent.diff import build_drafts, confidence
 from agent.pages import PageState, fetch_page
@@ -124,15 +129,18 @@ def collect_facts(only: set[str] | None, errors: list[str]) -> list:
 
 
 def collect_official(only: set[str] | None, conferences: dict, errors: list[str],
-                     notes: list[str], force: bool) -> tuple[list, dict]:
-    """Phase 4: read official pages, LLM-extract changed ones, validate hard."""
+                     notes: list[str], force: bool, dry_run: bool = False
+                     ) -> tuple[list, dict, dict[str, list[tuple[str, str]]]]:
+    """Phase 4: read official pages, LLM-extract changed ones, validate hard.
+    Also returns every fetched page's text per slug, for the verification step."""
     stats = {"pages": 0, "unchanged": 0, "extracted": 0}
+    texts: dict[str, list[tuple[str, str]]] = {}
     pages_cfg: dict = REGISTRY.get("official", {})
     client = extract.get_client()
     if client is None:
         notes.append("official-page step skipped — CONFRADAR_ANTHROPIC_API_KEY not set "
                      "(feeds still checked)")
-        return [], stats
+        return [], stats, texts
 
     state = PageState()
     facts: list = []
@@ -149,6 +157,7 @@ def collect_official(only: set[str] | None, conferences: dict, errors: list[str]
                 errors.append(f"official/{slug}: fetch {url}: {exc}")
                 continue
             stats["pages"] += 1
+            texts.setdefault(slug, []).append((url, text))
             if not state.changed(url, text) and not force:
                 stats["unchanged"] += 1
                 continue
@@ -163,8 +172,10 @@ def collect_official(only: set[str] | None, conferences: dict, errors: list[str]
                 notes.append(f"{acronym}: model notes: {cleaned['notes']}")
             facts.extend(extract.facts_from_extraction(cleaned, slug, page.get("year"), url))
             stats["extracted"] += 1
-    state.save()
-    return facts, stats
+            state.mark(url, text)  # only now: a failed extraction is retried next run
+    if not dry_run:
+        state.save()
+    return facts, stats, texts
 
 
 def cmd_run(args) -> int:
@@ -180,12 +191,18 @@ def cmd_run(args) -> int:
     with Session(engine) as session:
         conferences = {c.slug: c for c in load_conferences(session)}
         llm_stats: dict = {}
+        page_texts: dict = {}
         if not args.no_llm:
-            official_facts, llm_stats = collect_official(
-                only, conferences, errors, notes, force=args.force_pages
+            official_facts, llm_stats, page_texts = collect_official(
+                only, conferences, errors, notes, force=args.force_pages,
+                dry_run=args.dry_run,
             )
             facts.extend(official_facts)
         drafts = build_drafts(facts, conferences, today)
+        # noise rules first (they also merge duplicate new cycles), so the
+        # "already pending" check below compares like with like
+        drafts, rule_notes = verify.apply_rules(drafts, conferences)
+        notes.extend(rule_notes)
 
         pending = set(
             session.execute(
@@ -196,42 +213,72 @@ def cmd_run(args) -> int:
         fresh = [d for d in drafts if (d.entity_ref, d.field, d.new_value) not in pending]
         skipped = len(drafts) - len(fresh)
 
+        # second check: the official page, then the policy
+        vclient = None if (args.no_llm or args.no_verify) else extract.get_client()
+        verdicts = verify.verify_drafts(
+            vclient, settings.verify_model or settings.extract_model,
+            fresh, conferences, page_texts, errors)
+        decisions = [verify.decide(d, verdicts[i], settings.auto_apply_new,
+                                   settings.auto_apply_changes)
+                     for i, d in enumerate(fresh)]
+        if args.no_verify:
+            decisions = ["review"] * len(fresh)
+        n_auto = decisions.count("auto")
+
         report_rows = [
             {"context": d.context, "field": d.field, "old": d.old_value,
-             "new": d.new_value, "confidence": confidence(d), "sources": d.sources,
-             "evidence": d.evidence}
-            for d in fresh
+             "new": d.new_value, "sources": d.sources,
+             "confidence": verify.adjusted_confidence(confidence(d), verdicts[i]),
+             "evidence": verify.annotation(d, verdicts[i]), "decision": decisions[i]}
+            for i, d in enumerate(fresh)
         ]
 
         if args.dry_run:
             run_id: int | str = "dry"
-            print(f"[dry run] {len(fresh)} proposal(s) would be created "
-                  f"({skipped} already pending):")
+            print(f"[dry run] {len(fresh)} proposal(s): {n_auto} would apply on their own, "
+                  f"{len(fresh) - n_auto} would wait for review ({skipped} already pending):")
             for r in report_rows:
-                print(f"  - {r['context']} {r['field']}: {r['old'] or '∅'} -> {r['new']} "
-                      f"({', '.join(r['sources'])})")
+                tag = "auto  " if r["decision"] == "auto" else "review"
+                print(f"  [{tag}] {r['context']} {r['field']}: {r['old'] or '∅'} -> {r['new']}")
+                print(f"           {r['evidence'][:300]}")
         else:
             run = AgentRun(status="running", pages_fetched=feeds_ok)
             session.add(run)
             session.flush()
-            for d in fresh:
-                quote = f' · "{d.evidence[:220]}"' if d.evidence else ""
-                session.add(Proposal(
+            created = []
+            for i, d in enumerate(fresh):
+                p = Proposal(
                     run_id=run.id, entity_ref=d.entity_ref, field=d.field,
                     old_value=d.old_value, new_value=d.new_value,
-                    confidence=confidence(d),
-                    evidence_quote=f"{d.context} · sources: {', '.join(d.sources)}{quote}",
+                    confidence=report_rows[i]["confidence"],
+                    evidence_quote=report_rows[i]["evidence"],
                     source_url=d.source_urls[0] if d.source_urls else None,
-                ))
+                )
+                session.add(p)
+                created.append((p, decisions[i]))
             run.finished_at = datetime.now(timezone.utc)
             run.status = "ok" if not errors else ("ok" if fresh or feeds_ok else "failed")
             run.pages_changed = len(fresh)
             run.proposals_created = len(fresh)
             session.commit()
             run_id = run.id
+            n_auto = 0
+            for p, decision in created:
+                if decision != "auto":
+                    continue
+                try:
+                    approve(session, p, actor="agent")
+                    p.status = "auto_applied"
+                    session.commit()
+                    n_auto += 1
+                except Exception as exc:  # noqa: BLE001 - leave it for a human
+                    session.rollback()
+                    notes.append(f"could not auto-apply {p.field} on {p.entity_ref}: {exc} "
+                                 "(left in the review queue)")
 
         summary = {"feeds_ok": feeds_ok, "facts": len(facts),
                    "proposals": len(fresh), "skipped_pending": skipped,
+                   "auto_applied": n_auto,
                    **{f"llm_{k}": v for k, v in llm_stats.items()}}
         path = write_report(run_id, summary, report_rows, errors, args.dry_run, notes)
         if not args.dry_run:
@@ -244,6 +291,7 @@ def cmd_run(args) -> int:
                 f"({llm_stats.get('unchanged', 0)} unchanged, "
                 f"{llm_stats.get('extracted', 0)} sent to LLM)") if llm_stats else ""
     print(f"feeds ok: {feeds_ok} · facts: {len(facts)} · new proposals: {len(fresh)}"
+          f" ({n_auto} {'would be ' if args.dry_run else ''}applied on their own)"
           f" · already pending: {skipped} · errors: {len(errors)}{llm_line}")
     for n in notes:
         print(f"  * {n}")
@@ -288,6 +336,8 @@ def main() -> int:
                      help="skip the official-page LLM step")
     run.add_argument("--force-pages", action="store_true",
                      help="send pages to the LLM even if unchanged since last run")
+    run.add_argument("--no-verify", action="store_true",
+                     help="skip the official-page check of proposals (nothing is auto-applied)")
     run.set_defaults(fn=cmd_run)
     review = sub.add_parser("review", help="review pending proposals in the terminal")
     review.set_defaults(fn=cmd_review)

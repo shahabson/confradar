@@ -20,7 +20,8 @@ def write_report(run_id: int | str, summary: dict, proposals: list[dict],
         "",
         f"- feeds fetched: {summary.get('feeds_ok', 0)} ok, {len(errors)} failed",
         f"- facts extracted: {summary.get('facts', 0)}",
-        f"- proposals: {summary.get('proposals', 0)} new, "
+        f"- proposals: {summary.get('proposals', 0)} new "
+        f"({summary.get('auto_applied', 0)} applied on their own after the official-page check), "
         f"{summary.get('skipped_pending', 0)} already pending",
         f"- official pages: {summary.get('llm_pages', 0)} fetched, "
         f"{summary.get('llm_unchanged', 0)} unchanged, "
@@ -31,9 +32,10 @@ def write_report(run_id: int | str, summary: dict, proposals: list[dict],
         lines.append("## Proposals")
         lines.append("")
         for p in proposals:
-            quote = f" — “{p['evidence'][:160]}”" if p.get("evidence") else ""
+            quote = f" — {p['evidence'][:300]}" if p.get("evidence") else ""
+            tag = "[auto] " if p.get("decision") == "auto" else ""
             lines.append(
-                f"- **{p['context']}** — `{p['field']}`: "
+                f"- {tag}**{p['context']}** — `{p['field']}`: "
                 f"{p['old'] or '∅'} → **{p['new']}** "
                 f"(confidence {p['confidence']}, sources: {', '.join(p['sources'])}){quote}"
             )

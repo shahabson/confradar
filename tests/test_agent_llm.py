@@ -87,6 +87,9 @@ def test_page_state_cache(tmp_path):
     state = PageState(tmp_path / "state.json")
     assert state.changed("https://x", "hello") is True
     state.save()
+    assert PageState(tmp_path / "state.json").changed("https://x", "hello") is True  # not marked yet
+    state.mark("https://x", "hello")
+    state.save()
     state2 = PageState(tmp_path / "state.json")
     assert state2.changed("https://x", "hello") is False
     assert state2.changed("https://x", "hello CHANGED") is True

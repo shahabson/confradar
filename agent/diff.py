@@ -29,6 +29,8 @@ class Draft:
     sources: list[str] = field(default_factory=list)
     source_urls: list[str] = field(default_factory=list)
     evidence: str | None = None       # verbatim page quote (official sources)
+    slug: str | None = None           # conference slug (set by build_drafts)
+    flags: list[str] = field(default_factory=list)  # reasons a human must look
 
     @property
     def key(self) -> tuple:
@@ -268,6 +270,7 @@ def build_drafts(facts: list[Fact], conferences: dict[str, Conference], today: d
         conf = conferences.get(fact.slug)
         if conf is None or not _relevant(fact, today):
             continue
+        n0 = len(drafts)
         if fact.kind == "rank":
             snaps = [r for r in conf.rankings if r.system == "CORE"]
             current = snaps[-1].value if snaps else None
@@ -316,6 +319,8 @@ def build_drafts(facts: list[Fact], conferences: dict[str, Conference], today: d
                 d = _new_cycle_draft(fact, conf, edition)
                 if d is not None:
                     drafts.append(d)
+        for d in drafts[n0:]:
+            d.slug = conf.slug
     return merge(drafts)
 
 

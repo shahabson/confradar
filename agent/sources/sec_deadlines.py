@@ -17,6 +17,9 @@ SOURCE = "sec-deadlines"
 def parse(text: str, wanted: dict[str, str], feed_url: str, today: date) -> list[Fact]:
     """wanted: {feed name -> our slug}."""
     facts: list[Fact] = []
+    # The community file sometimes gains a stray TAB (YAML forbids tabs and
+    # would reject the WHOLE file). A tab never carries meaning here.
+    text = text.replace("\t", " ")
     for entry in yaml.safe_load(text) or []:
         slug = wanted.get(entry.get("name", ""))
         if slug is None:

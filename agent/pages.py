@@ -66,18 +66,25 @@ class PageState:
         except (OSError, json.JSONDecodeError):
             self.state = {}
 
+    @staticmethod
+    def _digest(text: str) -> str:
+        return hashlib.sha256(text.encode()).hexdigest()
+
     def changed(self, url: str, text: str) -> bool:
-        digest = hashlib.sha256(text.encode()).hexdigest()
+        """Has the page changed since it was last processed successfully?
+        Only asks — the new hash is stored by mark(), after extraction worked,
+        so a failed extraction (no API credit, timeout) is retried next run."""
         entry = self.state.get(url)
-        if entry and entry.get("hash") == digest:
+        if entry and entry.get("hash") == self._digest(text):
             entry["last_checked"] = date.today().isoformat()
             return False
-        self.state[url] = {
-            "hash": digest,
-            "last_checked": date.today().isoformat(),
-            "last_changed": date.today().isoformat(),
-        }
         return True
+
+    def mark(self, url: str, text: str) -> None:
+        """Record a page as processed: its hash is now the baseline."""
+        today = date.today().isoformat()
+        self.state[url] = {"hash": self._digest(text),
+                           "last_checked": today, "last_changed": today}
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)

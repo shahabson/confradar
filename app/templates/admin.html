@@ -5,7 +5,7 @@
 <div class="page-narrow" style="max-width: 1100px;">
   <h1 class="page-title">Review queue</h1>
   {% if auth_off %}<div class="flash">Admin is open (no password set) — fine on localhost. Before deploying, set CONFRADAR_ADMIN_PASSWORD in .env.</div>{% endif %}
-  <p class="lede">Changes the agent found in the community feeds and on official pages. Nothing goes live without your approval; approvals land in the <a href="/changes">changelog</a>. Need to fix something yourself? <a href="/admin/edit">Manual edit →</a></p>
+  <p class="lede">Changes the agent found in the community feeds and on official pages. Each one was checked against the venue's official page first: brand-new facts it could confirm went live on their own; everything here still needs your decision. Every applied change lands in the <a href="/changes">changelog</a>. Need to fix something yourself? <a href="/admin/edit">Manual edit →</a></p>
 
   {% if rows %}
   <div class="proposals">
@@ -24,6 +24,10 @@
             <strong>{{ p.new_value }}</strong>
           {% endif %}
         </div>
+        {% set q = p.evidence_quote or "" %}
+        {% if q.startswith("✓") %}<div class="verdict verdict-ok">Confirmed by the official source</div>
+        {% elif q.startswith("✗") %}<div class="verdict verdict-bad">Official page disagrees</div>
+        {% elif q %}<div class="verdict verdict-unknown">Not confirmed yet</div>{% endif %}
         <div class="prop-meta muted">
           confidence {{ "%.2f" | format(p.confidence or 0) }}
           {% if p.evidence_quote %} · {{ p.evidence_quote }}{% endif %}
@@ -68,7 +72,7 @@
       <tr>
         <td>{{ p.evidence_quote or p.entity_ref }}</td>
         <td class="num">{{ p.field }}</td>
-        <td><span class="status-{{ 'open' if p.status == 'approved' else 'closed' }}">{{ p.status }}</span></td>
+        <td><span class="status-{{ 'open' if p.status in ('approved', 'auto_applied') else 'closed' }}">{{ p.status | replace('_', ' ') }}</span></td>
       </tr>
     {% endfor %}
     </tbody>
