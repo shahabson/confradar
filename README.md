@@ -42,7 +42,7 @@ what you need:
 | Variable | Needed for | Notes |
 |---|---|---|
 | `CONFRADAR_DB_PATH` | always | default `data/tracker.db` is fine |
-| `CONFRADAR_ADMIN_PASSWORD` | locking the admin | **unset = `/admin` and `/changes` are open** (OK on your own laptop, mandatory before exposing the site) |
+| `CONFRADAR_ADMIN_PASSWORD` | locking the admin | unset = `/admin` and `/changes` are open, but only to requests from this machine (localhost) and only while `CONFRADAR_DOMAIN` is unset. With a domain set, the site refuses to start without a password. Use 20+ random characters |
 | `CONFRADAR_ANTHROPIC_API_KEY` | agent's LLM layer only | create at console.anthropic.com, set a low spend limit; everything else works without it |
 | `CONFRADAR_EXTRACT_MODEL` | optional | override the extraction model |
 | `CONFRADAR_DOMAIN`, `CONFRADAR_CONTACT_EMAIL` | deployment | cookie security + polite crawler User-Agent |
@@ -60,7 +60,9 @@ what you need:
   ARR two-step "submit to ARR → commit" is rendered explicitly), editions
   history, acceptance-rate trend chart, proceedings links, per-fact sources.
 - `/api/…` — JSON: `/api/conferences`, `/api/conferences/<slug>`,
-  `/api/deadlines?within_days=90`, `/healthz`; interactive docs at `/docs`.
+  `/api/deadlines?within_days=90`, `/healthz`; the OpenAPI spec is at
+  `/openapi.json` (the `/docs` and `/redoc` pages are off: they load
+  third-party scripts).
 - `/admin` — the review queue (see below). `/changes`, the audit changelog,
   is part of the admin area.
 
@@ -117,7 +119,9 @@ The venue ↔ feed mapping and the official-page crawl list live in
 ## Admin
 
 Set `CONFRADAR_ADMIN_PASSWORD` in `.env`, restart, and log in at
-`/admin/login` (rate-limited; session cookie). Then:
+`/admin/login` (rate-limited; a random session that lasts
+`CONFRADAR_SESSION_HOURS`, default 8, and ends with **Log out** in the header
+or a restart). Then:
 
 - **`/admin`** — the review queue: each proposal shows old → new, its
   confidence, sources, and (for official pages) the verbatim quote. Approve
@@ -161,10 +165,13 @@ scripts/      one-off maintenance scripts (kept for provenance)
 
 ## Deployment
 
-Currently designed to run locally. Production deployment (Docker Compose +
-Caddy with automatic HTTPS, a systemd timer for the monthly agent run,
-nightly SQLite backups) is the next planned phase; until then, treat this as
-a localhost app — and never expose it without `CONFRADAR_ADMIN_PASSWORD` set.
+`deploy/compose.yaml` runs the site behind Caddy (automatic HTTPS). The
+containers run as a normal user with a read-only file system; only `data/`
+is writable, and the code is mounted read-only from the repo. Secrets live
+outside the repo, one env file per container (`web.env`, `caddy.env`,
+`agent.env` in `../confradar-secrets/`); `deploy/split-env.sh` creates them
+once from an existing `.env`. The app sets the browser security headers
+itself (CSP, HSTS when a domain is set, no framing).
 
 ## Data & credits
 

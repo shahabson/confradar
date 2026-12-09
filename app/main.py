@@ -1,23 +1,77 @@
 """FastAPI application: server-rendered pages + JSON API."""
 from __future__ import annotations
 
+import logging
+import sys
 from datetime import date
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.db import get_session
 from app.deadlines import next_deadline, upcoming_deadlines
 from app.models import CfpCycle, Conference
 from app.admin import router as admin_router
 from app.pages import router as pages_router
+from app.pages import safe_url as _u
 from app.queries import core_rank as _rank
 from app.queries import latest_acceptance as _latest_acceptance
 from app.queries import load_conferences as _load_conferences
 
-app = FastAPI(title="ConfRadar", version="0.2.0")
+# --- startup checks --------------------------------------------------------
+# A deployed site (domain set) must have an admin password: refuse to start
+# rather than run with a locked-but-unusable or misconfigured admin.
+if settings.domain and not settings.admin_password:
+    raise RuntimeError("CONFRADAR_DOMAIN is set but CONFRADAR_ADMIN_PASSWORD is empty: "
+                       "set a password (20+ random characters) before starting the site")
+
+# security events (login_ok / login_fail / logout) go to stderr -> docker logs
+_seclog = logging.getLogger("confradar.security")
+if not _seclog.handlers:
+    _h = logging.StreamHandler(sys.stderr)
+    _h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    _seclog.addHandler(_h)
+    _seclog.setLevel(logging.INFO)
+    _seclog.propagate = False
+if settings.admin_password and len(settings.admin_password) < 20:
+    _seclog.warning("admin password is shorter than 20 characters: use a long random one")
+
+# /docs and /redoc are off: they load scripts from cdn.jsdelivr.net (and
+# /redoc Google Fonts) on the same origin as /admin. /openapi.json stays.
+app = FastAPI(title="ConfRadar", version="0.2.0", docs_url=None, redoc_url=None)
+
+# Browser security headers. The site has no inline scripts and no third-party
+# assets, so the policy is strict. style-src keeps 'unsafe-inline' for the
+# style="..." attributes in a few templates; img-src allows data: for the
+# inline SVG favicon.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+       "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+SECURITY_HEADERS = {
+    "Content-Security-Policy": CSP,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "X-Frame-Options": "DENY",
+}
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    for k, v in SECURITY_HEADERS.items():
+        response.headers.setdefault(k, v)
+    if settings.domain:  # HSTS only when served over HTTPS under a real domain
+        response.headers.setdefault("Strict-Transport-Security",
+                                    "max-age=31536000; includeSubDomains")
+    if request.url.path.startswith("/admin") or request.url.path == "/changes":
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
 app.mount("/static", StaticFiles(directory=str(Path(__file__).resolve().parent / "static")), name="static")
 app.include_router(pages_router)
 app.include_router(admin_router)
@@ -34,8 +88,8 @@ def _cycle_dict(cycle: CfpCycle) -> dict:
         "commitment_deadline": cycle.commitment_deadline,
         "tz": cycle.tz_label,
         "status": cycle.status,
-        "cfp_url": cycle.cfp_url,
-        "source_url": cycle.source_url,
+        "cfp_url": _u(cycle.cfp_url) or None,
+        "source_url": _u(cycle.source_url) or None,
         "last_verified": cycle.last_verified,
     }
 
@@ -67,7 +121,7 @@ def list_conferences(
                 "kind": conf.kind,
                 "field_tags": conf.field_tags,
                 "uses_arr": conf.uses_arr,
-                "series_url": conf.series_url,
+                "series_url": _u(conf.series_url) or None,
                 "core_rank": core,
                 "next_deadline": next_deadline(conf, today),
                 "latest_acceptance": _latest_acceptance(conf),
@@ -91,14 +145,14 @@ def conference_detail(slug: str, session: Session = Depends(get_session)) -> dic
         "kind": conf.kind,
         "field_tags": conf.field_tags,
         "organizer": conf.organizer,
-        "series_url": conf.series_url,
+        "series_url": _u(conf.series_url) or None,
         "uses_arr": conf.uses_arr,
         "rankings": [
             {
                 "system": r.system,
                 "value": r.value,
                 "edition": r.system_edition,
-                "source_url": r.source_url,
+                "source_url": _u(r.source_url) or None,
             }
             for r in conf.rankings
         ],
@@ -113,9 +167,9 @@ def conference_detail(slug: str, session: Session = Depends(get_session)) -> dic
                 "start_date": e.start_date,
                 "end_date": e.end_date,
                 "status": e.status,
-                "website_url": e.website_url,
+                "website_url": _u(e.website_url) or None,
                 "proceedings_venue": e.proceedings_venue,
-                "proceedings_url": e.proceedings_url,
+                "proceedings_url": _u(e.proceedings_url) or None,
                 "proceedings_published_on": e.proceedings_published_on,
                 "acceptance": [
                     {
@@ -123,7 +177,7 @@ def conference_detail(slug: str, session: Session = Depends(get_session)) -> dic
                         "submissions": s.submissions,
                         "accepted": s.accepted,
                         "rate": s.rate,
-                        "source_url": s.source_url,
+                        "source_url": _u(s.source_url) or None,
                     }
                     for s in e.acceptance_stats
                 ],
@@ -132,7 +186,7 @@ def conference_detail(slug: str, session: Session = Depends(get_session)) -> dic
             for e in conf.editions
         ],
         "notes": conf.notes,
-        "sources": conf.sources,
+        "sources": None if conf.sources is None else [u for u in conf.sources if _u(u)],
     }
 
 

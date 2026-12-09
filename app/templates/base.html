@@ -15,6 +15,7 @@
     <a href="/" {% if active == "conferences" %}aria-current="page"{% endif %}>Conferences</a>
     <a href="/map" {% if active == "map" %}aria-current="page"{% endif %}>Map</a>
     <a href="/about" {% if active == "about" %}aria-current="page"{% endif %}>About</a>
+    {% if show_logout(request) %}<form class="nav-logout" method="post" action="/admin/logout"><button type="submit">Log out</button></form>{% endif %}
   </nav>
 </header>
 

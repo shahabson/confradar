@@ -10,9 +10,9 @@ stamped — same guarantees as agent-proposed changes.
 """
 from __future__ import annotations
 
-import hmac
+import logging
 import time
-from collections import defaultdict, deque
+from collections import deque
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote, urlparse
@@ -22,7 +22,14 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.auth import COOKIE, admin_token as _token, is_admin as _authed
+from app.auth import (
+    COOKIE,
+    SESSION_S,
+    end_session,
+    is_admin as _authed,
+    new_session,
+    password_ok,
+)
 from app.config import settings
 from app.db import get_session
 from app.models import (
@@ -34,10 +41,12 @@ from app.models import (
     Edition,
     Proposal,
 )
-from app.pages import templates
+from app.pages import safe_url, templates
 from app.queries import load_conferences
 
 router = APIRouter(prefix="/admin")
+log = logging.getLogger("confradar.security")
+URL_FIELDS = {"cfp_url", "source_url", "website_url", "proceedings_url"}
 
 CYCLE_FIELDS_EDIT = [
     ("name", "text"), ("cycle_type", "text"), ("status", "text"),
@@ -79,20 +88,43 @@ def guard_admin_post(request: Request) -> None:
 
 
 # --- login rate limiting (in-memory; single-process deployment) -------------
-_attempts: dict[str, deque] = defaultdict(deque)
+# Per IP: 5 failures a minute. Across all IPs: 100 failures an hour, which caps
+# a spread-out guessing attack. (A flood of failures can lock the login for up
+# to an hour; restarting the web container clears it.) The client IP is the
+# real one because Caddy overwrites X-Forwarded-For and port 8000 is not
+# published, so only Caddy can reach uvicorn.
+_attempts: dict[str, deque] = {}
+_global: deque = deque()
 MAX_ATTEMPTS, WINDOW_S = 5, 60.0
+GLOBAL_MAX, GLOBAL_WINDOW_S = 100, 3600.0
+
+
+def _prune_attempts(now: float) -> None:
+    for ip in list(_attempts):
+        q = _attempts[ip]
+        while q and now - q[0] > WINDOW_S:
+            q.popleft()
+        if not q:
+            del _attempts[ip]
+    while _global and now - _global[0] > GLOBAL_WINDOW_S:
+        _global.popleft()
 
 
 def _rate_limited(ip: str) -> bool:
-    q = _attempts[ip]
     now = time.monotonic()
-    while q and now - q[0] > WINDOW_S:
-        q.popleft()
-    return len(q) >= MAX_ATTEMPTS
+    _prune_attempts(now)
+    return len(_attempts.get(ip, ())) >= MAX_ATTEMPTS or len(_global) >= GLOBAL_MAX
 
 
 def _record_attempt(ip: str) -> None:
-    _attempts[ip].append(time.monotonic())
+    now = time.monotonic()
+    _attempts.setdefault(ip, deque()).append(now)
+    _global.append(now)
+
+
+def reset_rate_limits() -> None:
+    _attempts.clear()
+    _global.clear()
 
 
 def _context(session: Session, p: Proposal) -> str:
@@ -153,10 +185,14 @@ def decide(pid: int, action: str, request: Request,
 
     p = session.get(Proposal, pid)
     if p is not None and p.status == "pending":
-        if action == "approve":
-            approve(session, p)
-        elif action == "reject":
-            reject(session, p)
+        try:
+            if action == "approve":
+                approve(session, p)
+            elif action == "reject":
+                reject(session, p)
+        except ValueError as exc:  # e.g. target row gone, value not a valid URL
+            session.rollback()
+            log.warning("proposal %s not applied: %s", pid, exc)
     return RedirectResponse("/admin", status_code=303)
 
 
@@ -172,6 +208,9 @@ def _parse(value: str, kind: str, field: str, problems: list[str]):
         except ValueError:
             problems.append(f"{field}: not a date (use YYYY-MM-DD): {value!r}")
             return "__INVALID__"
+    if field in URL_FIELDS and not safe_url(value):
+        problems.append(f"{field}: must start with http:// or https://")
+        return "__INVALID__"
     return value
 
 
@@ -195,7 +234,7 @@ def _apply_edits(session: Session, obj, spec, form, entity_ref: str,
             entity_ref=entity_ref, field=field,
             old_value=str(old) if old is not None else None,
             new_value=str(new) if new is not None else None,
-            source_url=(form.get("edit_source") or "").strip() or None,
+            source_url=safe_url(form.get("edit_source")) or None,
             applied_by="ahmad",
         ))
         changed += 1
@@ -285,7 +324,14 @@ async def add_cycle(slug: str, request: Request, session: Session = Depends(get_
     name = (form.get("name") or "").strip()
     if not name:
         return _back(slug, "new cycle needs a name")
-    edition_id = int(form["edition_id"]) if form.get("edition_id") else None
+    edition_id = None
+    if form.get("edition_id"):
+        try:
+            edition_id = int(form["edition_id"])
+        except ValueError:
+            return _back(slug, "edition id must be a number")
+        if not any(e.id == edition_id for e in conf.editions):
+            return _back(slug, f"edition {edition_id} does not belong to {conf.acronym}")
     cycle = CfpCycle(conference=conf, edition_id=edition_id, name=name,
                      cycle_type=form.get("cycle_type") or "direct",
                      status=form.get("status") or "announced",
@@ -338,20 +384,33 @@ def login(request: Request, password: str = Form("")):
     guard_admin_post(request)
     ip = request.client.host if request.client else "?"
     if _rate_limited(ip):
+        log.warning("login_blocked ip=%s (rate limit)", ip)
         return templates.TemplateResponse(
             request, "admin_login.html",
             {"error": "Too many attempts — wait a minute.", "active": "admin"},
             status_code=429,
         )
-    if settings.admin_password and hmac.compare_digest(password, settings.admin_password):
+    if password_ok(password):
+        log.info("login_ok ip=%s", ip)
         resp = RedirectResponse("/admin", status_code=303)
         resp.set_cookie(
-            COOKIE, _token(), httponly=True, samesite="lax", max_age=86400 * 14,
+            COOKIE, new_session(), httponly=True, samesite="lax", max_age=SESSION_S,
             secure=bool(settings.domain),  # HTTPS-only cookie once deployed
         )
         return resp
     _record_attempt(ip)
+    log.warning("login_fail ip=%s", ip)
     return templates.TemplateResponse(
         request, "admin_login.html", {"error": "Wrong password.", "active": "admin"},
         status_code=401,
     )
+
+
+@router.post("/logout", include_in_schema=False)
+def logout(request: Request):
+    guard_admin_post(request)
+    end_session(request.cookies.get(COOKIE))
+    log.info("logout ip=%s", request.client.host if request.client else "?")
+    resp = RedirectResponse("/admin/login", status_code=303)
+    resp.delete_cookie(COOKIE, httponly=True, samesite="lax", secure=bool(settings.domain))
+    return resp

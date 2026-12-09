@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app import viz
 from app.auth import is_admin
+from app.config import settings
 from app.db import get_session
 from app.deadlines import MILESTONES, next_deadline
 from app.models import ChangeLog, Conference
@@ -44,6 +45,16 @@ def _asset_stamp() -> str:
 
 
 templates.env.globals["asset_v"] = _asset_stamp()
+
+
+def _show_logout(request) -> bool:
+    """Log-out button in the header: admin pages, logged in with a password."""
+    path = request.url.path
+    in_admin = (path.startswith("/admin") and path != "/admin/login") or path == "/changes"
+    return in_admin and bool(settings.admin_password) and is_admin(request)
+
+
+templates.env.globals["show_logout"] = _show_logout
 
 MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 

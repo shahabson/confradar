@@ -88,7 +88,7 @@ def test_proposal_decide_guarded(env):
 def test_login_rate_limit(env, monkeypatch):
     maker, client = env
     monkeypatch.setattr(settings, "admin_password", "s3cret")
-    admin_mod._attempts.clear()
+    admin_mod.reset_rate_limits()
     for _ in range(5):
         r = client.post("/admin/login", data={"password": "wrong"})
         assert r.status_code == 401
@@ -97,7 +97,7 @@ def test_login_rate_limit(env, monkeypatch):
     # even the RIGHT password is blocked while limited (prevents oracle timing)
     r = client.post("/admin/login", data={"password": "s3cret"})
     assert r.status_code == 429
-    admin_mod._attempts.clear()
+    admin_mod.reset_rate_limits()
     r = client.post("/admin/login", data={"password": "s3cret"},
                     follow_redirects=False)
     assert r.status_code == 303 and admin_mod.COOKIE in r.headers.get("set-cookie", "")
@@ -106,7 +106,7 @@ def test_login_rate_limit(env, monkeypatch):
 def test_changes_requires_login_when_password_set(env, monkeypatch):
     _, client = env
     monkeypatch.setattr(settings, "admin_password", "s3cret")
-    admin_mod._attempts.clear()  # earlier rate-limit tests share the window
+    admin_mod.reset_rate_limits()  # earlier rate-limit tests share the window
     r = client.get("/changes", follow_redirects=False)
     assert r.status_code == 303 and "/admin/login" in r.headers["location"]
     client.post("/admin/login", data={"password": "s3cret"})

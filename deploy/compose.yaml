@@ -1,15 +1,38 @@
 # ConfRadar production stack. Run from this folder:
 #   docker compose up -d                         start site + Caddy
 #   docker compose run --rm agent                one agent run (monthly timer)
-# The repo folder is mounted at /app, so the database and agent state in data/
-# stay on the host and survive rebuilds. `git pull` + restart updates the code.
+#
+# Code is mounted read-only from the repo; only data/ (database, agent state,
+# reports, seed export) is writable, so `git pull` + restart still updates the
+# code, but a compromised process cannot rewrite it.
+#
+# Secrets live OUTSIDE the repo, one env file per container, so each one only
+# gets what it needs (Caddy: domain + email, web: admin password, agent: API
+# key). Default folder: a sibling of the repo called confradar-secrets/.
+# Create it once from an old .env with deploy/split-env.sh.
+
+x-app: &app
+  build: ..
+  user: "1009:1009"
+  volumes:
+    - ..:/app:ro
+    - ../data:/app/data
+  read_only: true
+  tmpfs:
+    - /tmp
+  environment:
+    HOME: /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - "no-new-privileges:true"
+  pids_limit: 200
+
 services:
   web:
-    build: ..
-    env_file: ../.env
-    user: "1009:1009"
-    volumes:
-      - ..:/app
+    <<: *app
+    env_file: ${CONFRADAR_SECRETS_DIR:-../../confradar-secrets}/web.env
+    mem_limit: 512m
     restart: unless-stopped
 
   caddy:
@@ -17,7 +40,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
-    env_file: ../.env
+    env_file: ${CONFRADAR_SECRETS_DIR:-../../confradar-secrets}/caddy.env
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -27,11 +50,9 @@ services:
     restart: unless-stopped
 
   agent:
-    build: ..
-    env_file: ../.env
-    user: "1009:1009"
-    volumes:
-      - ..:/app
+    <<: *app
+    env_file: ${CONFRADAR_SECRETS_DIR:-../../confradar-secrets}/agent.env
+    mem_limit: 1g
     command: ["python", "-m", "agent", "run"]
     profiles: ["agent"]
 

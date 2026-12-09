@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     auto_apply_new: bool = True       # brand-new facts (empty -> value)
     auto_apply_changes: bool = False  # changes to an existing value
     admin_password: str | None = None
+    session_hours: int = 8            # admin login lifetime
     domain: str | None = None
     contact_email: str | None = None
 

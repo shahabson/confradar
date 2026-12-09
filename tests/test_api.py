@@ -26,7 +26,7 @@ def client(tmp_path_factory):
             s.close()
 
     app.dependency_overrides[get_session] = override
-    yield TestClient(app)
+    yield TestClient(app, client=("127.0.0.1", 50000))  # local dev: open admin is localhost-only
     app.dependency_overrides.clear()
 
 

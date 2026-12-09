@@ -28,7 +28,7 @@ def env(tmp_path):
             s.close()
 
     app.dependency_overrides[get_session] = override
-    yield engine, maker, TestClient(app)
+    yield engine, maker, TestClient(app, client=("127.0.0.1", 50000))  # localhost-only open admin
     app.dependency_overrides.clear()
 
 
