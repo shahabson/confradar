@@ -234,16 +234,11 @@ def ask_model(client, model: str, acronym: str, claims: list[tuple[int, Draft]],
     page_txt = "\n".join(f'<page url="{u}">\n{t[:MAX_PAGE_CHARS]}\n</page>' for u, t in pages)
     prompt = (f"Today is {date.today().isoformat()}. Venue: {acronym}.\n"
               f"Claims to check:\n{body}\n\nOfficial page text:\n{page_txt}")
-    resp = client.messages.create(
-        model=model, max_tokens=3000, system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-        tools=[TOOL], tool_choice={"type": "tool", "name": "report_verdicts"},
-    )
-    for block in resp.content:
-        if getattr(block, "type", None) == "tool_use":
-            return {int(v["id"]): v for v in block.input.get("verdicts", [])
-                    if isinstance(v, dict) and "id" in v}
-    raise RuntimeError("model returned no tool_use block")
+    from agent.extract import call_tool
+
+    out = call_tool(client, model, SYSTEM, prompt, TOOL)
+    return {int(v["id"]): v for v in out.get("verdicts", [])
+            if isinstance(v, dict) and "id" in v}
 
 
 def precheck(d: Draft, pages: list[tuple[str, str]]) -> Verdict | None:

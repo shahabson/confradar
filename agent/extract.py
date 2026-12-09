@@ -77,25 +77,41 @@ def get_client():
     return Anthropic(api_key=settings.anthropic_api_key)
 
 
+def call_tool(client, model: str, system: str, prompt: str, tool: dict,
+              max_tokens: int = 8000) -> dict:
+    """One request answered through `tool`; returns the tool input.
+
+    Current models (Claude Sonnet 5.5 and later) reject a forced tool_choice
+    ("tool"/"any"), so the tool is offered with tool_choice "auto" and the
+    prompt says to use it. Up-front thinking is kept at its lowest setting
+    ("between_tools") and effort at medium: this is a reading job, and every
+    answer still goes through the code's own quote checks."""
+    resp = client.messages.create(
+        model=model,
+        max_tokens=max_tokens,
+        system=system,
+        messages=[{"role": "user", "content":
+                   f"{prompt}\n\nAnswer only by calling the {tool['name']} tool."}],
+        tools=[tool],
+        tool_choice={"type": "auto"},
+        thinking={"type": "between_tools"},
+        output_config={"effort": "medium"},
+    )
+    for block in resp.content:
+        if getattr(block, "type", None) == "tool_use":
+            return dict(block.input)
+    raise RuntimeError(f"model did not call {tool['name']} "
+                       f"(stop_reason: {getattr(resp, 'stop_reason', '?')})")
+
+
 def extract_page(client, acronym: str, year_hint: int | None, page_text: str) -> dict:
-    """One forced tool call -> the raw extraction dict (unvalidated)."""
+    """One tool call -> the raw extraction dict (unvalidated)."""
     hint = f" The page most likely concerns the {year_hint} edition." if year_hint else ""
     prompt = (
         f"Today is {date.today().isoformat()}. Venue: {acronym}.{hint}\n"
         f"Page text follows between the markers.\n<page>\n{page_text}\n</page>"
     )
-    resp = client.messages.create(
-        model=settings.extract_model,
-        max_tokens=2000,
-        system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-        tools=[TOOL],
-        tool_choice={"type": "tool", "name": "report_extraction"},
-    )
-    for block in resp.content:
-        if getattr(block, "type", None) == "tool_use":
-            return dict(block.input)
-    raise RuntimeError("model returned no tool_use block")
+    return call_tool(client, settings.extract_model, SYSTEM, prompt, TOOL)
 
 
 def facts_from_extraction(result: dict, slug: str, year_hint: int | None, url: str) -> list[Fact]:
