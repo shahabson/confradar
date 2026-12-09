@@ -89,8 +89,10 @@ def _merge_new_cycles(drafts: list[Draft]) -> list[Draft]:
     return out
 
 
-def apply_rules(drafts: list[Draft], conferences: dict) -> tuple[list[Draft], list[str]]:
-    """Returns (kept drafts, notes about what was dropped)."""
+def apply_rules(drafts: list[Draft], conferences: dict,
+                dropped: list[Draft] | None = None) -> tuple[list[Draft], list[str]]:
+    """Returns (kept drafts, notes about what was dropped). Dropped drafts are
+    also appended to `dropped`, so older pending copies can be retired."""
     notes: list[str] = []
     survivors = []
     for d in drafts:
@@ -99,6 +101,8 @@ def apply_rules(drafts: list[Draft], conferences: dict) -> tuple[list[Draft], li
                 and set(d.sources) <= FEED_SOURCES):
             notes.append(f"dropped {d.context}: {conf.acronym} takes submissions only "
                          "through ARR, so a feed's 'direct' cycle is the ARR date mislabelled")
+            if dropped is not None:
+                dropped.append(d)
             continue
         survivors.append(d)
     drafts = _merge_new_cycles(survivors)

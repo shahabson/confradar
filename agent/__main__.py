@@ -201,13 +201,24 @@ def cmd_run(args) -> int:
         drafts = build_drafts(facts, conferences, today)
         # noise rules first (they also merge duplicate new cycles), so the
         # "already pending" check below compares like with like
-        drafts, rule_notes = verify.apply_rules(drafts, conferences)
+        dropped: list = []
+        drafts, rule_notes = verify.apply_rules(drafts, conferences, dropped)
         notes.extend(rule_notes)
 
         pending = {
             (p.entity_ref, p.field, p.new_value): p
             for p in session.scalars(select(Proposal).where(Proposal.status == "pending"))
         }
+        # pending proposals from older runs that a rule now drops are wrong in
+        # kind: reject them, so the queue only holds real questions
+        stale = [pending.pop(d.key) for d in dropped if d.key in pending]
+        if stale:
+            notes.append(f"{len(stale)} older pending proposal(s) "
+                         f"{'would be ' if args.dry_run else ''}rejected by the rules above")
+        if stale and not args.dry_run:
+            for p in stale:
+                p.evidence_quote = f"Rejected by rule · {p.evidence_quote or ''}"
+                reject(session, p)
         fresh = [d for d in drafts if d.key not in pending]
         # proposals still waiting from earlier runs are checked again too, so
         # the queue never keeps an old "not confirmed" verdict

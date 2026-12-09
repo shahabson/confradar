@@ -77,8 +77,9 @@ def test_rules_drop_feed_direct_cycle_for_arr_venue():
               new=json.dumps({"submission_deadline": "2027-01-04"}))
     keep = draft(field="new_cycle", slug="acl", entity="conference:7", sources=("arr-dates",),
                  new=json.dumps({"commitment_deadline": "2027-03-15"}))
-    kept, notes = apply_rules([d, keep], CONFS)
-    assert kept == [keep] and "ARR" in notes[0]
+    dropped = []
+    kept, notes = apply_rules([d, keep], CONFS, dropped)
+    assert kept == [keep] and "ARR" in notes[0] and dropped == [d]
 
 
 def test_rules_flag_venue_as_city_and_disagreement():
