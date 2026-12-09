@@ -38,3 +38,18 @@ def test_next_deadline_none_when_everything_past():
     conf = Conference(slug="x", acronym="X", name="X Conf")
     conf.cycles = [make_cycle(submission_deadline=date(2026, 1, 1))]
     assert next_deadline(conf, date(2026, 8, 22)) is None
+
+
+def test_platform_next_deadline_is_the_next_submission_not_a_commitment():
+    from app.models import CfpCycle, Conference
+    arr = Conference(slug="arr", acronym="ARR", name="ACL Rolling Review", kind="platform")
+    arr.cycles = [
+        CfpCycle(name="October 2026 cycle", submission_deadline=date(2026, 10, 12),
+                 notification=date(2026, 12, 17), commitment_deadline=date(2026, 12, 23)),
+        CfpCycle(name="January 2027 cycle", submission_deadline=date(2027, 1, 4),
+                 commitment_deadline=date(2027, 3, 15)),
+    ]
+    nd = next_deadline(arr, date(2026, 12, 9))
+    assert nd["cycle"] == "January 2027 cycle" and nd["kind"] == "Submission"
+    arr.kind = "conference"
+    assert next_deadline(arr, date(2026, 12, 9))["kind"] == "Commitment"

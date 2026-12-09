@@ -223,13 +223,20 @@ def _new_journal_edition_draft(fact: Fact, conf: Conference, today: date) -> Dra
     )
 
 
+def _cycle_name(label: str, year: int | None) -> str:
+    """'January 2027 cycle' stays as is; 'main' becomes 'main (year 2027)'."""
+    if year is None or str(year) in label:
+        return label
+    return f"{label} (year {year})"
+
+
 def _new_cycle_draft(fact: Fact, conf: Conference, edition: Edition | None) -> Draft | None:
     dates = {f: _iso(fact.data.get(f)) for f in CYCLE_FIELDS if isinstance(fact.data.get(f), date)}
     if not dates:
         return None
     payload = {
         "edition_id": edition.id if edition else None,
-        "name": f"{fact.data.get('label', 'cycle')} (year {fact.year})",
+        "name": _cycle_name(fact.data.get("label", "cycle"), fact.year),
         "cycle_type": "direct",
         "tz_label": fact.data.get("tz", "AoE"),
         "cfp_url": fact.source_url,
