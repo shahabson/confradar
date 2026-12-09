@@ -1,12 +1,15 @@
 """FastAPI application: server-rendered pages + JSON API."""
 from __future__ import annotations
 
+import ipaddress
 import logging
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
@@ -60,9 +63,37 @@ SECURITY_HEADERS = {
 }
 
 
+def _parse_networks(raw: str | None) -> list:
+    """'134.147.0.0/16, 2a05:3e00::/44' -> ip_network list. A bad entry stops
+    the start-up, so a typo can never silently open (or close) the admin."""
+    return [ipaddress.ip_network(n, strict=False) for n in re.split(r"[,\s]+", raw or "") if n]
+
+
+ADMIN_NETWORKS = _parse_networks(settings.admin_networks)
+
+
+def _admin_path(path: str) -> bool:
+    p = path.lower()
+    return p == "/admin" or p.startswith("/admin/") or p == "/changes" or p.startswith("/changes/")
+
+
+def _from_allowed_network(request: Request) -> bool:
+    try:
+        ip = ipaddress.ip_address(request.client.host if request.client else "")
+    except ValueError:
+        return False
+    return any(ip in net for net in ADMIN_NETWORKS)
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
-    response = await call_next(request)
+    # second line of defence behind Caddy: the admin area only from allowed networks
+    if ADMIN_NETWORKS and _admin_path(request.url.path) and not _from_allowed_network(request):
+        response = PlainTextResponse(
+            "The admin area is only reachable from the RUB network (campus or RUB VPN).",
+            status_code=403)
+    else:
+        response = await call_next(request)
     for k, v in SECURITY_HEADERS.items():
         response.headers.setdefault(k, v)
     if settings.domain:  # HSTS only when served over HTTPS under a real domain

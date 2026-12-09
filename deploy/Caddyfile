@@ -4,5 +4,17 @@
 
 {$CONFRADAR_DOMAIN} {
 	encode gzip
+
+	# Admin area (/admin, /admin/..., /changes) only from the RUB network:
+	# campus, eduroam and the RUB VPN (which gives a university address).
+	# Default ranges: those announced by RUB's network AS29484, plus the IPv6
+	# space the NOC lists as in use. Override with CONFRADAR_ADMIN_NETWORKS
+	# (space-separated) in caddy.env. The app checks the same again.
+	@admin_outside_rub {
+		path /admin /admin/* /changes /changes/*
+		not remote_ip {$CONFRADAR_ADMIN_NETWORKS:134.147.0.0/16 185.73.20.0/22 192.35.72.0/24 2a05:3e00::/44 2a05:3e04::/32 2a05:3e05::/32 2a05:3e07:801::/48}
+	}
+	respond @admin_outside_rub "The admin area is only reachable from the RUB network (campus or RUB VPN)." 403
+
 	reverse_proxy web:8000
 }

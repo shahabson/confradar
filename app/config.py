@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     auto_apply_changes: bool = False  # changes to an existing value
     admin_password: str | None = None
     session_hours: int = 8            # admin login lifetime
+    # Networks allowed to reach /admin and /changes (comma or space separated
+    # CIDRs). Unset = no network limit (local development).
+    admin_networks: str | None = None
     domain: str | None = None
     contact_email: str | None = None
 

@@ -255,3 +255,49 @@ def test_api_never_returns_non_http_links(maker):
         s.commit()
     body = TestClient(app, client=LOCAL).get("/api/conferences/uai").text
     assert "javascript:" not in body and "data:text" not in body
+
+
+# --- admin area only from allowed networks (RUB) ------------------------------
+
+RUB_NETS = "134.147.0.0/16, 185.73.20.0/22 192.35.72.0/24 2a05:3e00::/44"
+
+
+def test_admin_only_from_allowed_networks(maker, monkeypatch):
+    import app.main as main_mod
+
+    monkeypatch.setattr(main_mod, "ADMIN_NETWORKS", main_mod._parse_networks(RUB_NETS))
+    monkeypatch.setattr(settings, "admin_password", "s3cret-password")
+    outside = TestClient(app, client=("203.0.113.7", 1))
+    for path in ("/admin", "/admin/", "/admin/login", "/admin/edit", "/admin/edit/acl",
+                 "/changes", "/ADMIN/login"):
+        r = outside.get(path, follow_redirects=False)
+        assert r.status_code == 403 and "RUB network" in r.text, path
+        assert "content-security-policy" in r.headers            # headers still set
+    assert _login(outside).status_code == 403                    # no guessing from outside
+    assert outside.post("/admin/logout", headers=ORIGIN).status_code == 403
+    # public pages are not affected
+    for path in ("/", "/map", "/about", "/conference/acl", "/api/conferences", "/healthz"):
+        assert outside.get(path).status_code == 200, path
+    # campus / VPN addresses, IPv4 and IPv6, reach the normal login
+    for ip in ("134.147.10.20", "185.73.21.5", "192.35.72.9", "2a05:3e00:c:5::1234"):
+        inside = TestClient(app, client=(ip, 1))
+        assert inside.get("/admin/login").status_code == 200, ip
+        assert inside.get("/admin", follow_redirects=False).headers["location"] == "/admin/login"
+    inside = TestClient(app, client=("134.147.10.20", 1))
+    assert _login(inside).status_code == 303
+    assert inside.get("/admin", follow_redirects=False).status_code == 200
+
+
+def test_admin_networks_unset_means_no_limit(maker, monkeypatch):
+    import app.main as main_mod
+
+    monkeypatch.setattr(main_mod, "ADMIN_NETWORKS", [])
+    monkeypatch.setattr(settings, "admin_password", "s3cret-password")
+    assert TestClient(app, client=("203.0.113.7", 1)).get("/admin/login").status_code == 200
+
+
+def test_admin_networks_typo_stops_startup():
+    import app.main as main_mod
+
+    with pytest.raises(ValueError):
+        main_mod._parse_networks("134.147.0.0/16, 134.147.0/16x")

@@ -172,6 +172,9 @@ outside the repo, one env file per container (`web.env`, `caddy.env`,
 `agent.env` in `../confradar-secrets/`); `deploy/split-env.sh` creates them
 once from an existing `.env`. The app sets the browser security headers
 itself (CSP, HSTS when a domain is set, no framing).
+The admin area (`/admin`, `/changes`) answers only requests from the RUB
+network (campus, eduroam, RUB VPN): Caddy blocks everyone else, and the app
+checks again when `CONFRADAR_ADMIN_NETWORKS` is set.
 
 ## Data & credits
 
