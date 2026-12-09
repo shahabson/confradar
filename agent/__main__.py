@@ -356,6 +356,37 @@ def cmd_review(_args) -> int:
     return 0
 
 
+def cmd_prune_tracks(args) -> int:
+    """List (and with --apply, delete) cycles that belong to side tracks
+    (short papers, workshops, PhD symposia, ...): the deadline table is for
+    the main paper track only. Each deletion is written to the changelog."""
+    from app.models import CfpCycle, ChangeLog
+
+    from agent.validate import is_minor_track
+
+    with Session(engine) as session:
+        cycles = [c for c in session.scalars(select(CfpCycle).order_by(CfpCycle.id))
+                  if is_minor_track(c.name)]
+        if not cycles:
+            print("no side-track cycles found.")
+            return 0
+        for c in cycles:
+            print(f"  cycle:{c.id}  {c.conference.acronym} · {c.name} · "
+                  f"submission {c.submission_deadline or '—'}")
+        if not args.apply:
+            print(f"{len(cycles)} side-track cycle(s). Re-run with --apply to delete them.")
+            return 0
+        for c in cycles:
+            session.add(ChangeLog(
+                entity_ref=f"cycle:{c.id}", field="deleted",
+                old_value=f"{c.conference.acronym} · {c.name}", new_value=None,
+                source_url=c.source_url, applied_by="ahmad"))
+            session.delete(c)
+        session.commit()
+        print(f"deleted {len(cycles)} side-track cycle(s); logged in /changes.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="agent")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -372,6 +403,11 @@ def main() -> int:
     run.set_defaults(fn=cmd_run)
     review = sub.add_parser("review", help="review pending proposals in the terminal")
     review.set_defaults(fn=cmd_review)
+    prune = sub.add_parser("prune-tracks",
+                           help="list side-track cycles (workshops, short papers, ...); "
+                                "--apply deletes them")
+    prune.add_argument("--apply", action="store_true", help="actually delete them")
+    prune.set_defaults(fn=cmd_prune_tracks)
     args = parser.parse_args()
     return args.fn(args)
 

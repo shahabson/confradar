@@ -98,3 +98,20 @@ def test_page_state_cache(tmp_path):
 def test_html_to_text_strips_markup():
     text = html_to_text("<html><script>evil()</script><body><h1>CFP</h1><p>Due Aug 25, 2026</p></body></html>")
     assert "CFP" in text and "Due Aug 25, 2026" in text and "evil" not in text
+
+
+def test_validate_drops_side_tracks_keeps_main():
+    from agent.validate import is_minor_track
+    assert is_minor_track("Short Papers", "Short Papers")
+    assert is_minor_track("Industry Innovation Forum", None)
+    assert is_minor_track("PhD Symposium", "PhD Symposium")
+    assert is_minor_track("Full Submission", "Web4All")
+    assert not is_minor_track("Research & Industry track", "Research & Industry Track Papers")
+    assert not is_minor_track("Cycle 2", "Important Dates")
+    assert not is_minor_track("PoPETs Issue 3", None)
+    r = {"edition_year": 2027, "cycles": [
+        {"name": "Short papers", "section": "Short Papers",
+         "submission_deadline": "2026-08-25",
+         "evidence": {"submission_deadline": "Paper submissions due Tuesday, August 25, 2026"}}]}
+    cleaned, issues = validate_extraction(r, PAGE, TODAY, "USENIX")
+    assert cleaned["cycles"] == [] and "not the main paper track" in issues[0]

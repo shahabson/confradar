@@ -30,6 +30,9 @@ TOOL = {
                     "properties": {
                         "name": {"type": "string",
                                  "description": "e.g. 'Main track', 'Cycle 2', 'PoPETs Issue 3'"},
+                        "section": {"type": "string",
+                                    "description": "the exact heading of the table or section "
+                                                   "these dates appear under on the page"},
                         **{f: {"type": ["string", "null"],
                                "description": "ISO date YYYY-MM-DD or null if not stated"}
                            for f in CYCLE_FIELDS},
@@ -40,7 +43,7 @@ TOOL = {
                             "additionalProperties": {"type": "string"},
                         },
                     },
-                    "required": ["name", "evidence"],
+                    "required": ["name", "section", "evidence"],
                 },
             },
             "event_start": {"type": ["string", "null"]},
@@ -65,7 +68,14 @@ Rules, in order of importance:
 4. One cycles[] entry per submission round (conferences may have several
    cycles, PoPETs has quarterly issues, ARR-fed venues have commitment
    deadlines). Abstract-registration deadlines go in abstract_deadline.
-5. Deadlines are almost always 23:59 AoE; timezone differences go in notes."""
+5. Deadlines are almost always 23:59 AoE; timezone differences go in notes.
+6. Report ONLY the main paper track: the venue's primary call for full research
+   papers, with each of its submission cycles or rounds (and journal-style
+   issues such as PoPETs). Skip every other track even if its dates are on the
+   page: short papers, workshops, tutorials, demos, posters, industry or
+   showcase tracks, PhD or doctoral symposia, artifacts, resources, proposals,
+   competitions. Pages often have one table per track: take each date from the
+   main track's table only, and put that table's heading in `section`."""
 
 
 def get_client():

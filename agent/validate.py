@@ -33,6 +33,20 @@ def _quote_in_page(quote: str, page_text: str) -> bool:
     return q in _norm(page_text)
 
 
+# Cycles from a side track are dropped even if the model reported them.
+# "Research & Industry Track Papers" stays: a main-track word wins.
+MINOR_TRACK = re.compile(
+    r"\b(short|workshops?|tutorials?|demos?|demonstrations?|posters?|industry|"
+    r"showcase|forum|phd|doctoral|student|artifacts?|resources?|proposals?|"
+    r"competitions?|challenges?|web4all|position)\b", re.I)
+MAIN_TRACK = re.compile(r"\b(research|main|technical)\b", re.I)
+
+
+def is_minor_track(*labels: str | None) -> bool:
+    text = " ".join(x for x in labels if x)
+    return bool(MINOR_TRACK.search(text)) and not MAIN_TRACK.search(text)
+
+
 def validate_extraction(result: dict, page_text: str, today: date,
                         context: str) -> tuple[dict, list[str]]:
     """Returns (cleaned result, issues). Fields that fail a gate are nulled."""
@@ -41,6 +55,10 @@ def validate_extraction(result: dict, page_text: str, today: date,
     cleaned_cycles = []
 
     for cyc in result.get("cycles") or []:
+        if is_minor_track(cyc.get("name"), cyc.get("section")):
+            issues.append(f"{context} · {cyc.get('name', '?')}: not the main paper track "
+                          f"({cyc.get('section') or 'no section'}) — dropped")
+            continue
         out = dict(cyc)
         evidence = dict(cyc.get("evidence") or {})
         for f in CYCLE_FIELDS:
