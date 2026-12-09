@@ -1,0 +1,40 @@
+# ConfRadar production stack. Run from this folder:
+#   docker compose up -d                         start site + Caddy
+#   docker compose run --rm agent                one agent run (monthly timer)
+# The repo folder is mounted at /app, so the database and agent state in data/
+# stay on the host and survive rebuilds. `git pull` + restart updates the code.
+services:
+  web:
+    build: ..
+    env_file: ../.env
+    user: "1000:1000"
+    volumes:
+      - ..:/app
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file: ../.env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  agent:
+    build: ..
+    env_file: ../.env
+    user: "1000:1000"
+    volumes:
+      - ..:/app
+    command: ["python", "-m", "agent", "run"]
+    profiles: ["agent"]
+
+volumes:
+  caddy_data:
+  caddy_config:

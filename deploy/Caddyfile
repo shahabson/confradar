@@ -1,0 +1,8 @@
+{
+	email {$CONFRADAR_CONTACT_EMAIL}
+}
+
+{$CONFRADAR_DOMAIN} {
+	encode gzip
+	reverse_proxy web:8000
+}

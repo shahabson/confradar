@@ -1,0 +1,19 @@
+.git
+.venv
+.env
+.DS_Store
+__pycache__
+.pytest_cache
+data/*.db
+data/*.db-*
+data/snapshots
+data/reports
+data/page_state.json
+data/seed_raw
+action-plan.md
+ADMIN.md
+design-prompt.md
+learning-path.md
+ConfRadar conference tracker
+_to_delete
+shots
